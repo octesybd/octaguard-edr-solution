@@ -175,36 +175,36 @@ Instead of cluttered legacy sidebars, OctaGuard delivers a full-viewport command
 
 ### Gallery Overview Grid (Click Any Thumbnail to Zoom)
 
-| 01 · Dashboard | 02 · Command Dock | 03 · Network Map | 04 · Endpoints & CVEs | 05 · Threat Defense |
-| :---: | :---: | :---: | :---: | :---: |
+|                                                                       01 · Dashboard                                                                        |                                                                       02 · Command Dock                                                                       |                                                                      03 · Network Map                                                                      |                                                                   04 · Endpoints & CVEs                                                                    |                                                                      05 · Threat Defense                                                                      |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | <a href="./public/screenshots/1.png"><img src="./public/screenshots/1.png" alt="01 Dashboard" width="190"/></a><br/><sub>Live posture &amp; USB alert</sub> | <a href="./public/screenshots/2.png"><img src="./public/screenshots/2.png" alt="02 Command Dock" width="190"/></a><br/><sub>Hover sub-menus &amp; pills</sub> | <a href="./public/screenshots/3.png"><img src="./public/screenshots/3.png" alt="03 Network Map" width="190"/></a><br/><sub>LAN topology &amp; rogues</sub> | <a href="./public/screenshots/4.png"><img src="./public/screenshots/4.png" alt="04 Endpoints" width="190"/></a><br/><sub>Fleet, IPs, MACs &amp; CVEs</sub> | <a href="./public/screenshots/5.png"><img src="./public/screenshots/5.png" alt="05 Threat Defense" width="190"/></a><br/><sub>Malware &amp; brute force</sub> |
 
-| 06 · Remote Control | 07 · Add Endpoint | 08 · Reports & Audit | 09 · Command Matrix | 10 · Web Blocker |
-| :---: | :---: | :---: | :---: | :---: |
+|                                                                       06 · Remote Control                                                                        |                                                                       07 · Add Endpoint                                                                        |                                                                     08 · Reports & Audit                                                                      |                                                                   09 · Command Matrix                                                                   |                                                                         10 · Web Blocker                                                                         |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | <a href="./public/screenshots/6.png"><img src="./public/screenshots/6.png" alt="06 Remote Control" width="190"/></a><br/><sub>Isolate, lock &amp; kill PID</sub> | <a href="./public/screenshots/7.png"><img src="./public/screenshots/7.png" alt="07 Add Endpoint" width="190"/></a><br/><sub>Static IP &amp; Browser mode</sub> | <a href="./public/screenshots/8.png"><img src="./public/screenshots/8.png" alt="08 Reports Studio" width="190"/></a><br/><sub>XLSX · PDF · PPTX + chain</sub> | <a href="./public/screenshots/9.png"><img src="./public/screenshots/9.png" alt="09 Command Matrix" width="190"/></a><br/><sub>All 14 modules (⌘G)</sub> | <a href="./public/screenshots/10.png"><img src="./public/screenshots/10.png" alt="10 Web Blocker" width="190"/></a><br/><sub>Feeds &amp; URL phishing scan</sub> |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
 ## Key Capabilities
 
-| Domain | Modules Included | Core Evaluations & Actions |
-| :--- | :--- | :--- |
-| **Observe** | Dashboard Overview, Analytics & SLA, MITRE ATT&CK Matrix, Network Map | Live risk charts, MTTR KPIs, technique hunting, ARP/TCP rogue host discovery |
-| **Protect** | Endpoints & CVEs, Zero-Trust USB Control, Web Blocker, Email Shield | LAN Static/Agent/Browser endpoints, health probes, USB holds (R/W, R/O, eject), URL phishing scanner, SPF/DKIM/DMARC |
-| **Respond** | Malware & Brute Force, Malicious IOC Intel, File Integrity Mon. (FIM), Remote Control | Ransomware defense, IOC blocklists, SHA-256 drift alerts, signed HMAC isolate/lock/restart/kill |
-| **Govern** | CIS Conf. Assessment, Reports Studio & Audit Chain | CIS hardening checks, **7 report types × 3 formats** (`.xlsx`, `.pdf`, `.pptx`), immutable SHA-256 ledger |
+| Domain      | Modules Included                                                                      | Core Evaluations & Actions                                                                                           |
+| :---------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
+| **Observe** | Dashboard Overview, Analytics & SLA, MITRE ATT&CK Matrix, Network Map                 | Live risk charts, MTTR KPIs, technique hunting, ARP/TCP rogue host discovery                                         |
+| **Protect** | Endpoints & CVEs, Zero-Trust USB Control, Web Blocker, Email Shield                   | LAN Static/Agent/Browser endpoints, health probes, USB holds (R/W, R/O, eject), URL phishing scanner, SPF/DKIM/DMARC |
+| **Respond** | Malware & Brute Force, Malicious IOC Intel, File Integrity Mon. (FIM), Remote Control | Ransomware defense, IOC blocklists, SHA-256 drift alerts, signed HMAC isolate/lock/restart/kill                      |
+| **Govern**  | CIS Conf. Assessment, Reports Studio & Audit Chain                                    | CIS hardening checks, **7 report types × 3 formats** (`.xlsx`, `.pdf`, `.pptx`), immutable SHA-256 ledger            |
 
 ### Official Octesy Zero-Red Design Tokens
 
-| Role | Color | Hex |
-| :--- | :--- | :--- |
-| Primary Background | Obsidian Charcoal | `#0B0E11` |
-| Surface / Cards | Slate Onyx | `#14191F` |
-| Borders / Dividers | Tactical Ash | `#232B35` |
-| Primary Accent | Cyber Emerald | `#10B981` |
-| Secondary Accent | Matrix Mint | `#34D399` |
-| Warning / Elevated | Signal Amber | `#F59E0B` |
-| Critical Alert (No Red) | Flare Orange | `#F97316` |
+| Role                     | Color                        | Hex                   |
+| :----------------------- | :--------------------------- | :-------------------- |
+| Primary Background       | Obsidian Charcoal            | `#0B0E11`             |
+| Surface / Cards          | Slate Onyx                   | `#14191F`             |
+| Borders / Dividers       | Tactical Ash                 | `#232B35`             |
+| Primary Accent           | Cyber Emerald                | `#10B981`             |
+| Secondary Accent         | Matrix Mint                  | `#34D399`             |
+| Warning / Elevated       | Signal Amber                 | `#F59E0B`             |
+| Critical Alert (No Red)  | Flare Orange                 | `#F97316`             |
 | Primary / Secondary Text | Crisp Platinum / Muted Steel | `#F3F4F6` / `#9CA3AF` |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
@@ -247,63 +247,6 @@ Instead of cluttered legacy sidebars, OctaGuard delivers a full-viewport command
 - **[Interactive Screenshot Carousel (`docs/GALLERY.html`)](./docs/GALLERY.html)** — Animated glassmorphic viewer for all 10 screenshots with keyboard navigation, autoplay, thumbnails & lightbox zoom.
 - **[Graphical Training Guidebook (`docs/OCTAGUARD_GUIDEBOOK.html`)](./docs/OCTAGUARD_GUIDEBOOK.html)** — Self-contained interactive manual with dock simulator, RBAC matrix, module breakdown & Print-to-PDF support.
 - **[Markdown Guidebook (`docs/GUIDEBOOK.md`)](./docs/GUIDEBOOK.md)** — Quick training guide on GitHub.
-
----
-
-## Demo Credentials
-
-The login screen features **1-click autofill** buttons for instant client demos:
-
-| Role | Email | Password | Scope |
-| :--- | :--- | :--- | :--- |
-| **Super Admin (Octesy SOC)** | `admin@octesy.com` | `OctaGuard@2026` | All organizations |
-| **Company IT Manager** | `it@dhakafintech.com` | `ClientPass@123` | Dhaka FinTech Ltd. |
-| **Home / Pro User** | `home@octaguard.io` | `HomeSafe@123` | Personal Home Network |
-
-<img src="./public/octaguard-divider.svg" alt="" width="100%" />
-
-## Local Setup (VSCode)
-
-### Prerequisites
-- **Node.js `20 LTS` or `22 LTS`** (with `npm 10+`)
-- **Git**
-- **Go `1.22+`** *(optional — only if compiling `agents/octaguard-agent`)*
-
-### Quick Start
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. (Optional) Configure persistent secrets
-cp .env.example .env
-
-# 3. Run unified console + Express API + WebSocket server on port 3000
-npm run dev
-```
-
-Open **http://localhost:3000** in your browser.
-
-### Verify & Build
-
-```bash
-npm run lint     # TypeScript check (tsc --noEmit)
-npm run build    # Production Vite frontend build -> dist/
-npm start        # Start server on port 3000
-```
-
-### Cross-Compile the Go Agent (Optional)
-
-```bash
-cd agents/octaguard-agent
-GOOS=windows GOARCH=amd64 go build -o dist/octaguard-agent-windows-amd64.exe .
-GOOS=darwin  GOARCH=arm64 go build -o dist/octaguard-agent-darwin-arm64 .
-GOOS=linux   GOARCH=amd64 go build -o dist/octaguard-agent-linux-amd64 .
-```
-
-> **Note:** If `firebase-applet-config.json` is excluded via `.gitignore`, place your local copy in the project root before running `npm run dev`.
-
----
 
 <div align="center">
 
