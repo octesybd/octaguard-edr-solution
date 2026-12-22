@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="OctaGuard — Powered by Octesy">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0E11"/>
+      <stop offset="55%" stop-color="#11161C"/>
+      <stop offset="100%" stop-color="#0B0E11"/>
+    </linearGradient>
+    <radialGradient id="glowCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bladeA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="bladeB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bannerClip">
+      <rect x="0" y="0" width="1200" height="300" rx="20"/>
+    </clipPath>
+    <style>
+      .spin-cw { transform-box: fill-box; transform-origin: center; animation: spinCw 16s linear infinite; }
+      .spin-ccw { transform-box: fill-box; transform-origin: center; animation: spinCcw 11s linear infinite; }
+      .core-pulse { transform-box: fill-box; transform-origin: center; animation: corePulse 2.6s ease-in-out infinite; }
+      .scan-sweep { animation: scanSweep 4.8s ease-in-out infinite; }
+      .dot-blink { animation: dotBlink 1.8s ease-in-out infinite; }
+      .title-text { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; }
+      .mono-text { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      @keyframes spinCw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinCcw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes corePulse {
+        0%, 100% { transform: scale(0.92); opacity: 0.85; }
+        50% { transform: scale(1.12); opacity: 1; }
+      }
+      @keyframes scanSweep {
+        0% { transform: translateX(-260px); opacity: 0; }
+        20% { opacity: 0.9; }
+        80% { opacity: 0.9; }
+        100% { transform: translateX(1260px); opacity: 0; }
+      }
+      @keyframes dotBlink {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <!-- Canvas -->
+    <rect x="0" y="0" width="1200" height="300" fill="url(#bgGrad)"/>
+
+    <!-- Ambient Emerald Glow -->
+    <circle cx="195" cy="150" r="220" fill="url(#glowCenter)"/>
+    <circle cx="1050" cy="40" r="180" fill="url(#glowCenter)" opacity="0.6"/>
+
+    <!-- Subtle constellation nodes (right side) -->
+    <g stroke="#232B35" stroke-width="1" opacity="0.7">
+      <line x1="880" y1="68" x2="985" y2="112"/>
+      <line x1="985" y1="112" x2="1085" y2="74"/>
+      <line x1="985" y1="112" x2="1030" y2="210"/>
+      <line x1="1030" y1="210" x2="1135" y2="178"/>
+      <line x1="910" y1="226" x2="1030" y2="210"/>
+    </g>
+    <g>
+      <circle cx="880" cy="68" r="3" fill="#34D399" class="dot-blink"/>
+      <circle cx="985" cy="112" r="4" fill="#10B981"/>
+      <circle cx="1085" cy="74" r="2.5" fill="#F59E0B" class="dot-blink"/>
+      <circle cx="1030" cy="210" r="3.5" fill="#34D399"/>
+      <circle cx="1135" cy="178" r="2.5" fill="#F97316" class="dot-blink"/>
+      <circle cx="910" cy="226" r="2.5" fill="#10B981" class="dot-blink"/>
+    </g>
+
+    <!-- Animated 8-Blade Kinetic OctaGuard Emblem -->
+    <g transform="translate(195,150)">
+      <!-- Outer Orbital Ring (CCW) -->
+      <circle r="86" fill="none" stroke="#232B35" stroke-width="1.5" stroke-dasharray="10 8" class="spin-ccw"/>
+      <circle r="76" fill="none" stroke="#10B981" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="28 18" class="spin-cw"/>
+
+      <!-- 8 Rotating Kinetic Aperture Blades -->
+      <g class="spin-cw" transform="scale(2.05)">
+        <path d="M 4,-26 L 17,-18 L 10,-6 L 2,-14 Z" fill="url(#bladeA)"/>
+        <path d="M 21,-15 L 26,0 L 14,5 L 11,-7 Z" fill="url(#bladeB)"/>
+        <path d="M 24,8 L 14,22 L 4,14 L 11,4 Z" fill="url(#bladeA)"/>
+        <path d="M 9,25 L -6,26 L -5,14 L 6,13 Z" fill="url(#bladeB)"/>
+        <path d="M -11,24 L -23,12 L -14,3 L -5,12 Z" fill="url(#bladeA)"/>
+        <path d="M -25,6 L -24,-10 L -12,-7 L -13,5 Z" fill="url(#bladeB)"/>
+        <path d="M -20,-15 L -7,-25 L -1,-14 L -11,-7 Z" fill="url(#bladeA)"/>
+        <path d="M -1,-26 L 12,-23 L 7,-12 L -2,-15 Z" fill="url(#bladeB)"/>
+      </g>
+
+      <!-- Fixed Core Node with Soft Pulse -->
+      <circle r="17" fill="#0B0E11" stroke="#34D399" stroke-width="2.5"/>
+      <circle r="7" fill="#34D399" class="core-pulse"/>
+    </g>
+
+    <!-- Brand Lockup Typography -->
+    <g transform="translate(328,118)">
+      <text x="0" y="-26" fill="#34D399" font-size="12" letter-spacing="4" class="mono-text">POWERED BY OCTESY · ZERO-TRUST XDR</text>
+      <text x="0" y="34" fill="#F3F4F6" font-size="68" letter-spacing="-2" class="title-text">Octa<tspan fill="#10B981">Guard</tspan></text>
+      <text x="2" y="68" fill="#9CA3AF" font-size="17" class="title-text" style="font-weight:500;">Endpoint Detection, Network Security, USB Control &amp; Remote Containment</text>
+
+      <!-- Status Chips Row -->
+      <g transform="translate(0,92)">
+        <rect x="0" y="0" width="142" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
+        <circle cx="15" cy="14" r="3.5" fill="#10B981" class="dot-blink"/>
+        <text x="27" y="18" fill="#F3F4F6" font-size="11" class="mono-text">14 SOC Modules</text>
+
+        <rect x="154" y="0" width="146" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
+        <circle cx="169" cy="14" r="3.5" fill="#34D399"/>
+        <text x="181" y="18" fill="#F3F4F6" font-size="11" class="mono-text">Live WebSockets</text>
+
+        <rect x="312" y="0" width="150" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
+        <circle cx="327" cy="14" r="3.5" fill="#F59E0B"/>
+        <text x="339" y="18" fill="#F3F4F6" font-size="11" class="mono-text">XLSX · PDF · PPTX</text>
+
+        <rect x="474" y="0" width="136" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
+        <circle cx="489" cy="14" r="3.5" fill="#F97316"/>
+        <text x="501" y="18" fill="#F3F4F6" font-size="11" class="mono-text">Go Split Agent</text>
+      </g>
+    </g>
+
+    <!-- Bottom Scanning Telemetry Beam -->
+    <rect x="0" y="295" width="240" height="3" fill="url(#scanLine)" class="scan-sweep"/>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="20" fill="none" stroke="#232B35" stroke-width="1.5"/>
+</svg>
