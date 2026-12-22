@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserPreference": {
+      "title": "User Preference",
+      "description": "Private operator UI preferences and security posture settings per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "selectedOrgId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "theme", "soundEnabled", "selectedOrgId", "updatedAt"]
+    },
+    "OrganizationPolicy": {
+      "title": "Organization Policy",
+      "description": "Saved organization-level USB default policy, white-label header, and alert threshold preferences.",
+      "type": "object",
+      "properties": {
+        "orgId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "usbDefaultPolicy": {
+          "type": "string",
+          "enum": ["block_all", "audit_only"]
+        },
+        "whiteLabelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["emerald", "cyan", "sky"]
+        },
+        "autoIsolateCritical": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orgId", "ownerId", "usbDefaultPolicy", "whiteLabelName", "accentColor", "autoIsolateCritical", "updatedAt"]
+    },
+    "AuditSnapshot": {
+      "title": "Audit Snapshot",
+      "description": "Append-only cryptographically chained compliance snapshot saved by an authenticated operator.",
+      "type": "object",
+      "properties": {
+        "orgId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chainHeadHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "entryCount": {
+          "type": "number"
+        },
+        "securityScore": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orgId", "ownerId", "chainHeadHash", "entryCount", "securityScore", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/userPreferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Per-user console preferences strictly isolated to the document owner."
+    },
+    "/orgPolicies/{policyId}": {
+      "schema": { "$ref": "#/entities/OrganizationPolicy" },
+      "description": "Saved organization-level security policy settings owned by an operator or admin."
+    },
+    "/auditSnapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/AuditSnapshot" },
+      "description": "Append-only SHA-256 chain head snapshots for compliance verification."
+    }
+  }
+}

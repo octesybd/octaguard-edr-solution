@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: var(--og-font-display);
+  --font-sans: var(--og-font-sans);
+  --font-mono: var(--og-font-mono);
+
+  /* Official Octesy / OctaGuard Brand Palette (No Red) */
+  --color-obsidian: #0B0E11;
+  --color-onyx: #14191F;
+  --color-tactical: #232B35;
+  --color-cyber: #10B981;
+  --color-mint: #34D399;
+  --color-amber-sig: #F59E0B;
+  --color-flare: #F97316;
+  --color-platinum: #F3F4F6;
+  --color-steel: #9CA3AF;
+}
+
+/* Switchable Free & Open-Source Font Vibes (OFL Google Fonts) */
+:root,
+html[data-font-vibe="enterprise"] {
+  --og-font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --og-font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --og-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-font-vibe="tactical"] {
+  --og-font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --og-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --og-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-font-vibe="soc"] {
+  --og-font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --og-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --og-font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--og-font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--og-font-display);
+  }
+
+  /* Strict numeric alignment across security dashboards & logs */
+  .tabular-nums,
+  .font-mono,
+  table td,
+  table th,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: var(--og-font-mono);
+    font-feature-settings: "zero" 1, "ss01" 1;
+  }
+
+  button, a, select, input, textarea {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #232B35;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #10B981;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+/* OctaLoader fluid orbital telemetry animations */
+@keyframes octa-orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes octa-orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes octa-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.88; filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.25)); }
+  50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5)); }
+}
+
+@keyframes octa-progress-slide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(65%); }
+  100% { transform: translateX(240%); }
+}
+
+@keyframes octa-pulse-ring {
+  0% { transform: scale(0.75); opacity: 0.55; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes octa-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.16; }
+  50% { transform: translate(24px, -18px) scale(1.08); opacity: 0.24; }
+}
+
+.animate-octa-cw {
+  animation: octa-orbit-cw 4.2s linear infinite;
+  transform-origin: center;
+}
+
+.animate-octa-cw-fast {
+  animation: octa-orbit-cw 2.1s linear infinite;
+  transform-origin: center;
+}
+
+.animate-octa-ccw {
+  animation: octa-orbit-ccw 3.1s linear infinite;
+  transform-origin: center;
+}
+
+.animate-octa-breathe {
+  animation: octa-breathe 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-octa-bar {
+  animation: octa-progress-slide 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-octa-pulse-ring {
+  animation: octa-pulse-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+}
+
+.animate-octa-aurora {
+  animation: octa-aurora 9s ease-in-out infinite;
+}
+
+/* Print-ready executive compliance report styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+}

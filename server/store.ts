@@ -1,0 +1,1335 @@
+import crypto from "node:crypto";
+import type {
+  AdminWarningMessage,
+  AuditLogEntry,
+  AuthUser,
+  Endpoint,
+  NetworkDevice,
+  Organization,
+  OrgPolicy,
+  Role,
+  TelemetryEvent,
+  ThreatFeed,
+  UsbEvent,
+  UsbSerialRule,
+  Vulnerability,
+  WebRule,
+  WorkspaceSnapshot,
+} from "../src/types.ts";
+import {
+  GENESIS_HASH,
+  computeAuditRowHash,
+  hashPassword,
+  sha256Hex,
+  verifyPassword,
+} from "./security.ts";
+
+interface StoredUser {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+  orgId: string | null;
+  orgName: string;
+  passwordHash: string;
+  twoFactorEnabled: boolean;
+}
+
+interface StoredEnrollmentToken {
+  id: string;
+  orgId: string;
+  tokenHash: string;
+  tokenPrefix: string;
+  createdBy: string;
+  createdAt: string;
+  expiresAt: string;
+  usedCount: number;
+}
+
+interface BufferedHeartbeat {
+  endpointId: string;
+  cpu: number;
+  ram: number;
+  disk: number;
+  receivedAt: string;
+}
+
+const isoAgo = (minutes: number) =>
+  new Date(Date.now() - minutes * 60_000).toISOString();
+
+class OctaGuardStore {
+  public organizations: Organization[] = [];
+  public endpoints: Endpoint[] = [];
+  public networkDevices: NetworkDevice[] = [];
+  public vulnerabilities: Vulnerability[] = [];
+  public usbEvents: UsbEvent[] = [];
+  public usbSerialRules: UsbSerialRule[] = [];
+  public webRules: WebRule[] = [];
+  public threatFeeds: ThreatFeed[] = [];
+  public telemetryEvents: TelemetryEvent[] = [];
+  public adminMessages: AdminWarningMessage[] = [];
+  // Strictly append-only ledger — no UPDATE or DELETE methods exist
+  private readonly auditLogs: AuditLogEntry[] = [];
+  private enrollmentTokens: StoredEnrollmentToken[] = [];
+  private users: StoredUser[] = [];
+
+  // Coalesced in-place heartbeat buffer (flushes every 20s to avoid write storms)
+  private heartbeatBuffer = new Map<string, BufferedHeartbeat>();
+  private lastHeartbeatFlushAt = new Date().toISOString();
+  public readonly heartbeatBatchIntervalSec = 20;
+
+  constructor() {
+    this.seedInitialState();
+  }
+
+  private seedInitialState(): void {
+    this.organizations = [
+      {
+        id: "org-dhaka-fintech",
+        name: "Dhaka FinTech Ltd.",
+        segment: "enterprise",
+        subnet: "10.42.10.0/24",
+        securityScore: 84,
+        policy: {
+          usbDefaultPolicy: "block_all",
+          alertSoundEnabled: true,
+          autoIsolateCritical: true,
+          whiteLabelName: "OctaGuard SOC",
+          accentColor: "emerald",
+          heartbeatBatchSeconds: 20,
+        },
+        createdAt: isoAgo(60 * 24 * 90),
+      },
+      {
+        id: "org-apex-garments",
+        name: "Apex Garments Buying House",
+        segment: "smb",
+        subnet: "192.168.40.0/24",
+        securityScore: 76,
+        policy: {
+          usbDefaultPolicy: "block_all",
+          alertSoundEnabled: true,
+          autoIsolateCritical: false,
+          whiteLabelName: "Apex Shield",
+          accentColor: "cyan",
+          heartbeatBatchSeconds: 20,
+        },
+        createdAt: isoAgo(60 * 24 * 45),
+      },
+      {
+        id: "org-personal-home",
+        name: "Personal Home Network",
+        segment: "home",
+        subnet: "192.168.1.0/24",
+        securityScore: 93,
+        policy: {
+          usbDefaultPolicy: "block_all",
+          alertSoundEnabled: true,
+          autoIsolateCritical: false,
+          whiteLabelName: "Home OctaGuard",
+          accentColor: "emerald",
+          heartbeatBatchSeconds: 30,
+        },
+        createdAt: isoAgo(60 * 24 * 120),
+      },
+    ];
+
+    this.users = [
+      {
+        id: "usr-super-admin",
+        email: "admin@octesy.com",
+        name: "Octesy SOC Lead",
+        role: "super_admin",
+        orgId: null,
+        orgName: "All Organizations",
+        passwordHash: hashPassword("OctaGuard@2026"),
+        twoFactorEnabled: false,
+      },
+      {
+        id: "usr-it-dhaka",
+        email: "it@dhakafintech.com",
+        name: "Rafiqul Islam",
+        role: "tenant_admin",
+        orgId: "org-dhaka-fintech",
+        orgName: "Dhaka FinTech Ltd.",
+        passwordHash: hashPassword("ClientPass@123"),
+        twoFactorEnabled: false,
+      },
+      {
+        id: "usr-home-pro",
+        email: "home@octaguard.io",
+        name: "Tanvir Rahman",
+        role: "home_user",
+        orgId: "org-personal-home",
+        orgName: "Personal Home Network",
+        passwordHash: hashPassword("HomeSafe@123"),
+        twoFactorEnabled: false,
+      },
+    ];
+
+    this.endpoints = [
+      {
+        id: "ep-fin-04",
+        orgId: "org-dhaka-fintech",
+        hostname: "FIN-LAPTOP-04",
+        os: "windows",
+        osVersion: "Windows 11 Pro 24H2",
+        ip: "10.42.10.24",
+        mac: "A4:5E:60:C1:44:08",
+        status: "online",
+        cpu: 34,
+        ram: 62,
+        disk: 48,
+        patchStatus: "up_to_date",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "BitLocker",
+        antivirusStatus: "active",
+        loggedInUser: "farhana.k@dhakafintech",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(1),
+        persistedAt: isoAgo(1),
+        processes: [
+          {
+            pid: 4120,
+            name: "chrome.exe",
+            user: "farhana.k",
+            cpu: 12.4,
+            memoryMb: 840,
+          },
+          {
+            pid: 1844,
+            name: "octaguard-worker.exe",
+            user: "OG_WORKER",
+            cpu: 0.8,
+            memoryMb: 42,
+          },
+          {
+            pid: 902,
+            name: "octaguard-parent.exe",
+            user: "SYSTEM",
+            cpu: 0.2,
+            memoryMb: 18,
+          },
+          {
+            pid: 6320,
+            name: "teams.exe",
+            user: "farhana.k",
+            cpu: 5.1,
+            memoryMb: 492,
+          },
+          {
+            pid: 7742,
+            name: "ps_dropper.tmp.exe",
+            user: "farhana.k",
+            cpu: 14.8,
+            memoryMb: 168,
+            suspicious: true,
+          },
+        ],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-srv-02",
+        orgId: "org-dhaka-fintech",
+        hostname: "SRV-LINUX-02",
+        os: "linux",
+        osVersion: "Ubuntu 24.04.1 LTS",
+        ip: "10.42.10.12",
+        mac: "00:1A:2B:9F:33:12",
+        status: "online",
+        cpu: 41,
+        ram: 58,
+        disk: 64,
+        patchStatus: "critical_missing",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "LUKS",
+        antivirusStatus: "active",
+        loggedInUser: "svc_ledger",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(1),
+        persistedAt: isoAgo(1),
+        processes: [
+          {
+            pid: 1204,
+            name: "nginx",
+            user: "www-data",
+            cpu: 6.2,
+            memoryMb: 128,
+          },
+          {
+            pid: 1490,
+            name: "node",
+            user: "svc_ledger",
+            cpu: 22.1,
+            memoryMb: 612,
+          },
+          {
+            pid: 604,
+            name: "octaguard-parent",
+            user: "root",
+            cpu: 0.1,
+            memoryMb: 14,
+          },
+          {
+            pid: 612,
+            name: "octaguard-worker",
+            user: "octaguard",
+            cpu: 0.6,
+            memoryMb: 36,
+          },
+          { pid: 2219, name: "sshd", user: "root", cpu: 0.3, memoryMb: 22 },
+        ],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-exec-mac",
+        orgId: "org-dhaka-fintech",
+        hostname: "EXEC-MBP-01",
+        os: "darwin",
+        osVersion: "macOS Sequoia 15.2",
+        ip: "10.42.10.31",
+        mac: "BC:D0:74:12:88:1A",
+        status: "online",
+        cpu: 18,
+        ram: 49,
+        disk: 37,
+        patchStatus: "up_to_date",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "FileVault",
+        antivirusStatus: "active",
+        loggedInUser: "ciso@dhakafintech",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(2),
+        persistedAt: isoAgo(2),
+        processes: [
+          {
+            pid: 814,
+            name: "WindowServer",
+            user: "_windowserver",
+            cpu: 9.0,
+            memoryMb: 512,
+          },
+          { pid: 2331, name: "Safari", user: "ciso", cpu: 4.5, memoryMb: 640 },
+          {
+            pid: 410,
+            name: "octaguard-parent",
+            user: "root",
+            cpu: 0.1,
+            memoryMb: 16,
+          },
+          {
+            pid: 418,
+            name: "octaguard-worker",
+            user: "_octaguard",
+            cpu: 0.4,
+            memoryMb: 31,
+          },
+        ],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-win-srv",
+        orgId: "org-dhaka-fintech",
+        hostname: "DC-WIN-01",
+        os: "windows",
+        osVersion: "Windows Server 2022",
+        ip: "10.42.10.5",
+        mac: "00:50:56:AA:10:05",
+        status: "offline",
+        cpu: 0,
+        ram: 0,
+        disk: 71,
+        patchStatus: "updates_pending",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "BitLocker",
+        antivirusStatus: "outdated",
+        loggedInUser: "administrator",
+        agentVersion: "2.4.0-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(47),
+        persistedAt: isoAgo(47),
+        processes: [],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-apex-01",
+        orgId: "org-apex-garments",
+        hostname: "MERCH-PC-11",
+        os: "windows",
+        osVersion: "Windows 11 Pro 23H2",
+        ip: "192.168.40.18",
+        mac: "D8:BB:C1:42:11:90",
+        status: "online",
+        cpu: 28,
+        ram: 54,
+        disk: 52,
+        patchStatus: "updates_pending",
+        firewallEnabled: true,
+        diskEncrypted: false,
+        encryptionType: "None",
+        antivirusStatus: "active",
+        loggedInUser: "nusrat.j@apex",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(1),
+        persistedAt: isoAgo(1),
+        processes: [
+          {
+            pid: 3112,
+            name: "EXCEL.EXE",
+            user: "nusrat.j",
+            cpu: 6.4,
+            memoryMb: 420,
+          },
+          {
+            pid: 4820,
+            name: "outlook.exe",
+            user: "nusrat.j",
+            cpu: 3.1,
+            memoryMb: 380,
+          },
+          {
+            pid: 1020,
+            name: "octaguard-worker.exe",
+            user: "OG_WORKER",
+            cpu: 0.7,
+            memoryMb: 38,
+          },
+        ],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-apex-02",
+        orgId: "org-apex-garments",
+        hostname: "DESIGN-MAC-02",
+        os: "darwin",
+        osVersion: "macOS Sonoma 14.7",
+        ip: "192.168.40.29",
+        mac: "F0:18:98:2C:71:44",
+        status: "online",
+        cpu: 52,
+        ram: 71,
+        disk: 66,
+        patchStatus: "up_to_date",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "FileVault",
+        antivirusStatus: "active",
+        loggedInUser: "sadman.s@apex",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(1),
+        persistedAt: isoAgo(1),
+        processes: [
+          {
+            pid: 1821,
+            name: "Illustrator",
+            user: "sadman.s",
+            cpu: 36.2,
+            memoryMb: 2140,
+          },
+          {
+            pid: 551,
+            name: "octaguard-worker",
+            user: "_octaguard",
+            cpu: 0.5,
+            memoryMb: 34,
+          },
+        ],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-home-01",
+        orgId: "org-personal-home",
+        hostname: "TANVIR-MBP-M3",
+        os: "darwin",
+        osVersion: "macOS Sequoia 15.2",
+        ip: "192.168.1.14",
+        mac: "A8:20:66:45:9D:12",
+        status: "online",
+        cpu: 15,
+        ram: 44,
+        disk: 39,
+        patchStatus: "up_to_date",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "FileVault",
+        antivirusStatus: "active",
+        loggedInUser: "tanvir",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(1),
+        persistedAt: isoAgo(1),
+        processes: [
+          { pid: 901, name: "Arc", user: "tanvir", cpu: 8.2, memoryMb: 920 },
+          {
+            pid: 342,
+            name: "octaguard-worker",
+            user: "_octaguard",
+            cpu: 0.3,
+            memoryMb: 29,
+          },
+        ],
+        pendingPowerAction: null,
+      },
+      {
+        id: "ep-home-02",
+        orgId: "org-personal-home",
+        hostname: "HOME-LAB-UBUNTU",
+        os: "linux",
+        osVersion: "Ubuntu 24.04 LTS",
+        ip: "192.168.1.40",
+        mac: "DC:A6:32:7E:41:09",
+        status: "online",
+        cpu: 21,
+        ram: 38,
+        disk: 27,
+        patchStatus: "up_to_date",
+        firewallEnabled: true,
+        diskEncrypted: true,
+        encryptionType: "LUKS",
+        antivirusStatus: "active",
+        loggedInUser: "tanvir",
+        agentVersion: "2.4.1-split",
+        privilegeSplitActive: true,
+        lastHeartbeatAt: isoAgo(1),
+        persistedAt: isoAgo(1),
+        processes: [
+          { pid: 720, name: "dockerd", user: "root", cpu: 7.5, memoryMb: 410 },
+          {
+            pid: 418,
+            name: "octaguard-worker",
+            user: "octaguard",
+            cpu: 0.4,
+            memoryMb: 26,
+          },
+        ],
+        pendingPowerAction: null,
+      },
+    ];
+
+    this.networkDevices = [
+      {
+        id: "nd-fin-fw",
+        orgId: "org-dhaka-fintech",
+        ip: "10.42.10.1",
+        mac: "00:09:0F:09:00:1A",
+        hostname: "FORTIGATE-100F",
+        vendor: "Fortinet Inc.",
+        category: "firewall",
+        openPorts: [443, 22],
+        riskLevel: "safe",
+        trusted: true,
+        rogue: false,
+        osGuess: "FortiOS 7.4",
+        lastSeenAt: isoAgo(2),
+      },
+      {
+        id: "nd-fin-srv",
+        orgId: "org-dhaka-fintech",
+        ip: "10.42.10.12",
+        mac: "00:1A:2B:9F:33:12",
+        hostname: "SRV-LINUX-02",
+        vendor: "Dell Technologies",
+        category: "server",
+        openPorts: [22, 80, 443, 5432],
+        riskLevel: "high",
+        trusted: true,
+        rogue: false,
+        osGuess: "Linux 6.8",
+        lastSeenAt: isoAgo(1),
+      },
+      {
+        id: "nd-fin-cam",
+        orgId: "org-dhaka-fintech",
+        ip: "10.42.10.88",
+        mac: "4C:BD:8F:21:44:72",
+        hostname: "LOBBY-CCTV-03",
+        vendor: "Hikvision Digital",
+        category: "camera",
+        openPorts: [80, 554, 8000],
+        riskLevel: "medium",
+        trusted: true,
+        rogue: false,
+        osGuess: "Embedded Linux",
+        lastSeenAt: isoAgo(3),
+      },
+      {
+        id: "nd-fin-rogue",
+        orgId: "org-dhaka-fintech",
+        ip: "10.42.10.194",
+        mac: "02:7F:4E:99:B1:0C",
+        hostname: "UNKNOWN-DEV-194",
+        vendor: "Randomized MAC (Unregistered)",
+        category: "rogue",
+        openPorts: [22, 445, 3389, 8080],
+        riskLevel: "critical",
+        trusted: false,
+        rogue: true,
+        osGuess: "Windows / Unknown",
+        lastSeenAt: isoAgo(1),
+      },
+      {
+        id: "nd-apex-rtr",
+        orgId: "org-apex-garments",
+        ip: "192.168.40.1",
+        mac: "CC:2D:E0:14:22:01",
+        hostname: "MIKROTIK-CORE",
+        vendor: "MikroTik",
+        category: "router",
+        openPorts: [80, 443, 8291],
+        riskLevel: "medium",
+        trusted: true,
+        rogue: false,
+        osGuess: "RouterOS 7.15",
+        lastSeenAt: isoAgo(4),
+      },
+      {
+        id: "nd-apex-prn",
+        orgId: "org-apex-garments",
+        ip: "192.168.40.62",
+        mac: "3C:D9:2B:88:1F:40",
+        hostname: "HP-LASERJET-FL2",
+        vendor: "HP Inc.",
+        category: "printer",
+        openPorts: [80, 9100],
+        riskLevel: "low",
+        trusted: true,
+        rogue: false,
+        osGuess: "JetDirect Firmware",
+        lastSeenAt: isoAgo(5),
+      },
+      {
+        id: "nd-home-rtr",
+        orgId: "org-personal-home",
+        ip: "192.168.1.1",
+        mac: "74:DA:88:11:02:FF",
+        hostname: "ASUS-AX86U-MESH",
+        vendor: "ASUSTek Computer",
+        category: "router",
+        openPorts: [443],
+        riskLevel: "safe",
+        trusted: true,
+        rogue: false,
+        osGuess: "AsusWrt Linux",
+        lastSeenAt: isoAgo(1),
+      },
+    ];
+
+    this.vulnerabilities = [
+      {
+        id: "vuln-01",
+        orgId: "org-dhaka-fintech",
+        endpointId: "ep-srv-02",
+        endpointHostname: "SRV-LINUX-02",
+        cveId: "CVE-2024-5535",
+        title: "Outdated OpenSSL 3.0.12 buffer overread exposure",
+        severity: "critical",
+        component: "openssl / libssl3",
+        exposedPort: 443,
+        remediationTip:
+          "Upgrade OpenSSL to 3.0.15+ and restart TLS-terminating services.",
+        remediationCmd:
+          "sudo apt update && sudo apt install --only-upgrade openssl libssl3 && sudo systemctl reload nginx",
+        resolved: false,
+        detectedAt: isoAgo(18),
+      },
+      {
+        id: "vuln-02",
+        orgId: "org-dhaka-fintech",
+        endpointId: "ep-fin-04",
+        endpointHostname: "FIN-LAPTOP-04",
+        cveId: "CFG-SMB-001",
+        title: "SMBv1 legacy protocol enabled on local adapter",
+        severity: "high",
+        component: "Windows SMB1Protocol",
+        exposedPort: 445,
+        remediationTip:
+          "Disable SMBv1 to block lateral ransomware propagation across LAN.",
+        remediationCmd:
+          "Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart",
+        resolved: false,
+        detectedAt: isoAgo(42),
+      },
+      {
+        id: "vuln-03",
+        orgId: "org-dhaka-fintech",
+        endpointId: "ep-win-srv",
+        endpointHostname: "DC-WIN-01",
+        cveId: "CFG-RDP-3389",
+        title: "RDP exposed without Network Level Authentication",
+        severity: "high",
+        component: "TermService / Port 3389",
+        exposedPort: 3389,
+        remediationTip:
+          "Enforce NLA and restrict RDP access strictly to VPN management subnet.",
+        remediationCmd:
+          'Set-ItemProperty -Path "HKLM:\\System\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp" -Name "UserAuthentication" -Value 1',
+        resolved: false,
+        detectedAt: isoAgo(95),
+      },
+      {
+        id: "vuln-04",
+        orgId: "org-apex-garments",
+        endpointId: "ep-apex-01",
+        endpointHostname: "MERCH-PC-11",
+        cveId: "CFG-ENC-004",
+        title: "Full-disk encryption (BitLocker) is disabled",
+        severity: "medium",
+        component: "OS Storage Volume C:",
+        remediationTip:
+          "Enable BitLocker TPM-backed encryption and escrow recovery key securely.",
+        remediationCmd:
+          'Enable-BitLocker -MountPoint "C:" -EncryptionMethod XtsAes256 -UsedSpaceOnly',
+        resolved: false,
+        detectedAt: isoAgo(120),
+      },
+      {
+        id: "vuln-05",
+        orgId: "org-personal-home",
+        endpointId: "ep-home-02",
+        endpointHostname: "HOME-LAB-UBUNTU",
+        cveId: "CFG-SSH-019",
+        title: "SSH password authentication permitted on LAN",
+        severity: "low",
+        component: "openssh-server",
+        exposedPort: 22,
+        remediationTip:
+          "Switch sshd_config to key-only auth (PasswordAuthentication no).",
+        remediationCmd:
+          'sudo sed -i "s/^#*PasswordAuthentication.*/PasswordAuthentication no/" /etc/ssh/sshd_config && sudo systemctl reload ssh',
+        resolved: false,
+        detectedAt: isoAgo(240),
+      },
+    ];
+
+    this.usbEvents = [
+      {
+        id: "usb-pending-01",
+        orgId: "org-dhaka-fintech",
+        endpointId: "ep-fin-04",
+        endpointHostname: "FIN-LAPTOP-04",
+        user: "farhana.k@dhakafintech",
+        deviceName: "SanDisk Ultra USB 3.0 (32GB)",
+        vendorId: "0781",
+        productId: "5581",
+        serialNumber: "4C530001180521104832",
+        deviceClass: "Mass Storage",
+        status: "pending",
+        timestamp: isoAgo(1),
+      },
+      {
+        id: "usb-pending-02",
+        orgId: "org-apex-garments",
+        endpointId: "ep-apex-01",
+        endpointHostname: "MERCH-PC-11",
+        user: "nusrat.j@apex",
+        deviceName: "Kingston DataTraveler Exodia (64GB)",
+        vendorId: "0951",
+        productId: "1666",
+        serialNumber: "E0D55EA57482E4C01944",
+        deviceClass: "Mass Storage",
+        status: "pending",
+        timestamp: isoAgo(3),
+      },
+      {
+        id: "usb-hist-01",
+        orgId: "org-dhaka-fintech",
+        endpointId: "ep-exec-mac",
+        endpointHostname: "EXEC-MBP-01",
+        user: "ciso@dhakafintech",
+        deviceName: "YubiKey 5C NFC Security Key",
+        vendorId: "1050",
+        productId: "0407",
+        serialNumber: "YK5C-22940118",
+        deviceClass: "FIDO / Smartcard",
+        status: "approved_rw",
+        signatureNonce: "a19c4b0e8211",
+        timestamp: isoAgo(180),
+        decidedBy: "admin@octesy.com",
+        decidedAt: isoAgo(179),
+      },
+      {
+        id: "usb-hist-02",
+        orgId: "org-personal-home",
+        endpointId: "ep-home-01",
+        endpointHostname: "TANVIR-MBP-M3",
+        user: "tanvir",
+        deviceName: "Samsung T7 Shield SSD (1TB)",
+        vendorId: "04E8",
+        productId: "61F5",
+        serialNumber: "S6S1NS0T811402K",
+        deviceClass: "External SSD",
+        status: "approved_ro",
+        signatureNonce: "7f11dc4099ab",
+        timestamp: isoAgo(320),
+        decidedBy: "home@octaguard.io",
+        decidedAt: isoAgo(319),
+      },
+    ];
+
+    this.usbSerialRules = [
+      {
+        id: "usbr-01",
+        orgId: "org-dhaka-fintech",
+        serialNumber: "YK5C-22940118",
+        deviceName: "YubiKey 5C NFC Security Key",
+        action: "allow",
+        createdBy: "admin@octesy.com",
+        createdAt: isoAgo(179),
+      },
+      {
+        id: "usbr-02",
+        orgId: "org-dhaka-fintech",
+        serialNumber: "BADUSB-UNKNOWN-9981",
+        deviceName: "Unverified HID Injector",
+        action: "blacklist",
+        createdBy: "admin@octesy.com",
+        createdAt: isoAgo(60 * 24 * 6),
+      },
+    ];
+
+    this.webRules = [
+      {
+        id: "wr-01",
+        orgId: "org-dhaka-fintech",
+        domain: "malicious-login-portal.xyz",
+        category: "phishing",
+        enabled: true,
+        hitCount: 42,
+        addedBy: "admin@octesy.com",
+        createdAt: isoAgo(60 * 14),
+        note: "Credential phishing lure reported by SOC triage",
+      },
+      {
+        id: "wr-02",
+        orgId: "org-dhaka-fintech",
+        domain: "mega.nz",
+        category: "file_sharing",
+        enabled: true,
+        hitCount: 19,
+        addedBy: "it@dhakafintech.com",
+        createdAt: isoAgo(60 * 24 * 5),
+        note: "DLP policy — prevent unauthorized uploads",
+      },
+      {
+        id: "wr-03",
+        orgId: "org-dhaka-fintech",
+        domain: "coinhive-cdn.top",
+        category: "crypto_mining",
+        enabled: true,
+        hitCount: 11,
+        addedBy: "admin@octesy.com",
+        createdAt: isoAgo(60 * 24 * 12),
+      },
+      {
+        id: "wr-04",
+        orgId: "org-apex-garments",
+        domain: "facebook.com",
+        category: "social_media",
+        enabled: true,
+        hitCount: 184,
+        addedBy: "admin@octesy.com",
+        createdAt: isoAgo(60 * 24 * 10),
+        note: "Work-hours focus policy",
+      },
+      {
+        id: "wr-05",
+        orgId: "org-personal-home",
+        domain: "free-crypto-bonus.click",
+        category: "phishing",
+        enabled: true,
+        hitCount: 7,
+        addedBy: "home@octaguard.io",
+        createdAt: isoAgo(60 * 24 * 3),
+      },
+    ];
+
+    this.threatFeeds = this.organizations.flatMap((org) => [
+      {
+        id: `tf-${org.id}-phishing`,
+        orgId: org.id,
+        key: "phishing" as const,
+        label: "Phishing & Malware",
+        description:
+          "Zero-day credential lures, ransomware C2 nodes, and dropper domains.",
+        domainCount: 48210,
+        enabled: true,
+        blockedHits:
+          org.id === "org-dhaka-fintech"
+            ? 68
+            : org.id === "org-apex-garments"
+              ? 31
+              : 14,
+      },
+      {
+        id: `tf-${org.id}-mining`,
+        orgId: org.id,
+        key: "crypto_mining" as const,
+        label: "Crypto-Mining",
+        description:
+          "Browser cryptojacking scripts and Stratum mining pool relays.",
+        domainCount: 6420,
+        enabled: true,
+        blockedHits: org.id === "org-dhaka-fintech" ? 12 : 4,
+      },
+      {
+        id: `tf-${org.id}-social`,
+        orgId: org.id,
+        key: "social_media" as const,
+        label: "Social Media",
+        description: "Major social networking and short-form video platforms.",
+        domainCount: 312,
+        enabled: org.id === "org-apex-garments",
+        blockedHits: org.id === "org-apex-garments" ? 215 : 0,
+      },
+      {
+        id: `tf-${org.id}-adult`,
+        orgId: org.id,
+        key: "adult_gambling" as const,
+        label: "Adult / Gambling",
+        description: "Explicit content hosts and unlicensed betting portals.",
+        domainCount: 19450,
+        enabled: org.id !== "org-apex-garments",
+        blockedHits: org.id === "org-personal-home" ? 9 : 2,
+      },
+      {
+        id: `tf-${org.id}-files`,
+        orgId: org.id,
+        key: "file_sharing" as const,
+        label: "File Sharing / Torrents",
+        description: "Anonymous dropboxes, torrent trackers, and P2P relays.",
+        domainCount: 4180,
+        enabled: org.id === "org-dhaka-fintech",
+        blockedHits: org.id === "org-dhaka-fintech" ? 27 : 0,
+      },
+    ]);
+
+    this.telemetryEvents = [
+      {
+        id: "tel-01",
+        orgId: "org-dhaka-fintech",
+        tag: "USB INSERTED",
+        severity: "high",
+        message:
+          "SanDisk Ultra USB 3.0 (32GB) held in Zero-Trust quarantine on FIN-LAPTOP-04",
+        endpointHostname: "FIN-LAPTOP-04",
+        timestamp: isoAgo(1),
+      },
+      {
+        id: "tel-02",
+        orgId: "org-dhaka-fintech",
+        tag: "ROGUE DEVICE",
+        severity: "critical",
+        message:
+          "Unregistered randomized MAC 02:7F:4E:99:B1:0C detected with ports 445/3389 open",
+        timestamp: isoAgo(2),
+      },
+      {
+        id: "tel-03",
+        orgId: "org-dhaka-fintech",
+        tag: "WEB BLOCKED",
+        severity: "medium",
+        message:
+          "Blocked request to malicious-login-portal.xyz via hosts + WFP rule sync",
+        endpointHostname: "FIN-LAPTOP-04",
+        timestamp: isoAgo(6),
+      },
+      {
+        id: "tel-04",
+        orgId: "org-dhaka-fintech",
+        tag: "CVE ALERT",
+        severity: "critical",
+        message: "CVE-2024-5535 (OpenSSL 3.0.12) flagged on SRV-LINUX-02",
+        endpointHostname: "SRV-LINUX-02",
+        timestamp: isoAgo(18),
+      },
+      {
+        id: "tel-05",
+        orgId: "org-apex-garments",
+        tag: "USB INSERTED",
+        severity: "high",
+        message:
+          "Kingston DataTraveler Exodia (64GB) pending admin decision on MERCH-PC-11",
+        endpointHostname: "MERCH-PC-11",
+        timestamp: isoAgo(3),
+      },
+      {
+        id: "tel-06",
+        orgId: "org-personal-home",
+        tag: "WEB BLOCKED",
+        severity: "medium",
+        message: "Blocked free-crypto-bonus.click on TANVIR-MBP-M3",
+        endpointHostname: "TANVIR-MBP-M3",
+        timestamp: isoAgo(14),
+      },
+    ];
+
+    this.adminMessages = [
+      {
+        id: "msg-01",
+        orgId: "org-dhaka-fintech",
+        targetScope: "endpoint",
+        targetEndpointId: "ep-fin-04",
+        targetHostname: "FIN-LAPTOP-04",
+        targetUser: "farhana.k@dhakafintech",
+        title: "Unusual Process Detected",
+        message:
+          "OctaGuard SOC flagged ps_dropper.tmp.exe on your workstation. Please pause external transfers while our analyst reviews.",
+        severity: "critical",
+        sentBy: "admin@octesy.com",
+        sentAt: isoAgo(8),
+        deliveryStatus: "delivered",
+      },
+      {
+        id: "msg-02",
+        orgId: "org-dhaka-fintech",
+        targetScope: "all_org",
+        title: "USB Zero-Trust Reminder",
+        message:
+          "All personal flash drives remain quarantined until approved by IT Security via OctaGuard Console.",
+        severity: "info",
+        sentBy: "it@dhakafintech.com",
+        sentAt: isoAgo(195),
+        deliveryStatus: "acknowledged",
+      },
+    ];
+
+    // Seed initial hash-chained immutable audit records
+    this.appendAuditLog({
+      orgId: "org-dhaka-fintech",
+      actorEmail: "admin@octesy.com",
+      actorRole: "super_admin",
+      action: "POLICY_INITIALIZED",
+      target: "Dhaka FinTech Ltd.",
+      detail:
+        "Enforced Zero-Trust USB default policy (block_all) and privilege-split agents.",
+      ip: "10.42.10.2",
+      signaturePrefix: "init-genesis-01",
+    });
+    this.appendAuditLog({
+      orgId: "org-dhaka-fintech",
+      actorEmail: "admin@octesy.com",
+      actorRole: "super_admin",
+      action: "USB_APPROVED_RW",
+      target: "EXEC-MBP-01 / YK5C-22940118",
+      detail:
+        "Approved YubiKey 5C NFC security key for read/write access and added to serial allowlist.",
+      ip: "10.42.10.2",
+      signaturePrefix: "a19c4b0e8211",
+    });
+    this.appendAuditLog({
+      orgId: "org-dhaka-fintech",
+      actorEmail: "it@dhakafintech.com",
+      actorRole: "tenant_admin",
+      action: "WEB_DOMAIN_BLOCKED",
+      target: "mega.nz",
+      detail:
+        "Added mega.nz to DLP blocklist and synced hosts/firewall rules to 4 endpoints.",
+      ip: "10.42.10.14",
+      signaturePrefix: "c91f2a33e401",
+    });
+    this.appendAuditLog({
+      orgId: "org-personal-home",
+      actorEmail: "home@octaguard.io",
+      actorRole: "home_user",
+      action: "USB_APPROVED_RO",
+      target: "TANVIR-MBP-M3 / S6S1NS0T811402K",
+      detail: "Mounted Samsung T7 Shield SSD in read-only safe mode.",
+      ip: "192.168.1.14",
+      signaturePrefix: "7f11dc4099ab",
+    });
+  }
+
+  public authenticateUser(email: string, password: string): AuthUser | null {
+    const normalized = email.trim().toLowerCase();
+    const record = this.users.find((u) => u.email.toLowerCase() === normalized);
+    if (!record) return null;
+    if (!verifyPassword(password, record.passwordHash)) return null;
+    return {
+      id: record.id,
+      email: record.email,
+      name: record.name,
+      role: record.role,
+      orgId: record.orgId,
+      orgName: record.orgName,
+      twoFactorEnabled: record.twoFactorEnabled,
+      authProvider: "credentials",
+    };
+  }
+
+  public resolveGoogleUser(
+    email: string,
+    displayName: string,
+    uid: string,
+  ): AuthUser {
+    const normalized = email.trim().toLowerCase();
+    const isOctesyAdmin =
+      normalized === "octesybd@gmail.com" || normalized.endsWith("@octesy.com");
+    return {
+      id: `google_${uid.slice(0, 24)}`,
+      email: normalized,
+      name: displayName || normalized.split("@")[0] || "Operator",
+      role: isOctesyAdmin ? "super_admin" : "tenant_admin",
+      orgId: isOctesyAdmin ? null : "org-dhaka-fintech",
+      orgName: isOctesyAdmin ? "All Organizations" : "Dhaka FinTech Ltd.",
+      twoFactorEnabled: false,
+      authProvider: "google",
+    };
+  }
+
+  // Coalesced in-place heartbeat buffering: updates memory instantly, flushes every 20s
+  public queueHeartbeat(
+    endpointId: string,
+    cpu: number,
+    ram: number,
+    disk: number,
+  ): Endpoint | null {
+    const ep = this.endpoints.find((e) => e.id === endpointId);
+    if (!ep) return null;
+    const now = new Date().toISOString();
+    ep.cpu = Math.max(0, Math.min(100, Math.round(cpu)));
+    ep.ram = Math.max(0, Math.min(100, Math.round(ram)));
+    ep.disk = Math.max(0, Math.min(100, Math.round(disk)));
+    ep.lastHeartbeatAt = now;
+    this.heartbeatBuffer.set(endpointId, {
+      endpointId,
+      cpu: ep.cpu,
+      ram: ep.ram,
+      disk: ep.disk,
+      receivedAt: now,
+    });
+    return ep;
+  }
+
+  public flushHeartbeatsInPlace(): number {
+    const count = this.heartbeatBuffer.size;
+    if (count === 0) return 0;
+    const now = new Date().toISOString();
+    for (const [endpointId, hb] of this.heartbeatBuffer.entries()) {
+      const ep = this.endpoints.find((e) => e.id === endpointId);
+      if (ep) {
+        ep.cpu = hb.cpu;
+        ep.ram = hb.ram;
+        ep.disk = hb.disk;
+        ep.persistedAt = now;
+      }
+    }
+    this.heartbeatBuffer.clear();
+    this.lastHeartbeatFlushAt = now;
+    return count;
+  }
+
+  // Append discrete security events ONLY (never raw heartbeat ticks)
+  public addTelemetryEvent(
+    input: Omit<TelemetryEvent, "id" | "timestamp">,
+  ): TelemetryEvent {
+    const ev: TelemetryEvent = {
+      id: `tel_${crypto.randomBytes(5).toString("hex")}`,
+      timestamp: new Date().toISOString(),
+      ...input,
+    };
+    this.telemetryEvents.unshift(ev);
+    if (this.telemetryEvents.length > 200) {
+      this.telemetryEvents.length = 200;
+    }
+    return ev;
+  }
+
+  public addAdminWarning(
+    input: Omit<AdminWarningMessage, "id" | "sentAt" | "deliveryStatus">,
+  ): AdminWarningMessage {
+    const msg: AdminWarningMessage = {
+      id: `msg_${crypto.randomBytes(5).toString("hex")}`,
+      sentAt: new Date().toISOString(),
+      deliveryStatus: "delivered",
+      ...input,
+    };
+    this.adminMessages.unshift(msg);
+    if (this.adminMessages.length > 100) {
+      this.adminMessages.length = 100;
+    }
+    return msg;
+  }
+
+  public addEndpoint(ep: Endpoint): Endpoint {
+    this.endpoints.unshift(ep);
+    return ep;
+  }
+
+  public updateEndpoint(
+    endpointId: string,
+    patch: Partial<Endpoint>,
+  ): Endpoint | null {
+    const idx = this.endpoints.findIndex((e) => e.id === endpointId);
+    if (idx < 0) return null;
+    const updated: Endpoint = { ...this.endpoints[idx]!, ...patch };
+    this.endpoints[idx] = updated;
+    return updated;
+  }
+
+  public removeEndpoint(endpointId: string): Endpoint | null {
+    const idx = this.endpoints.findIndex((e) => e.id === endpointId);
+    if (idx < 0) return null;
+    const [removed] = this.endpoints.splice(idx, 1);
+    return removed ?? null;
+  }
+
+  // Strictly append-only SHA-256 hash-chained audit ledger
+  public appendAuditLog(input: {
+    orgId: string;
+    actorEmail: string;
+    actorRole: Role;
+    action: string;
+    target: string;
+    detail: string;
+    ip: string;
+    signaturePrefix: string;
+  }): AuditLogEntry {
+    const prev = this.auditLogs[this.auditLogs.length - 1];
+    const seq = (prev?.seq ?? 0) + 1;
+    const prevHash = prev?.rowHash ?? GENESIS_HASH;
+    const base: Omit<AuditLogEntry, "rowHash"> = {
+      id: `aud_${seq.toString().padStart(5, "0")}_${crypto.randomBytes(3).toString("hex")}`,
+      seq,
+      orgId: input.orgId,
+      actorEmail: input.actorEmail,
+      actorRole: input.actorRole,
+      action: input.action,
+      target: input.target,
+      detail: input.detail,
+      ip: input.ip,
+      signaturePrefix: input.signaturePrefix,
+      timestamp: new Date().toISOString(),
+      prevHash,
+    };
+    const rowHash = computeAuditRowHash(base);
+    const full: AuditLogEntry = { ...base, rowHash };
+    this.auditLogs.push(full);
+    return full;
+  }
+
+  public getAuditLogsReadOnly(orgIds: string[] | null): AuditLogEntry[] {
+    const list = orgIds
+      ? this.auditLogs.filter((entry) => orgIds.includes(entry.orgId))
+      : [...this.auditLogs];
+    return list.sort((a, b) => b.seq - a.seq);
+  }
+
+  public getAllAuditLogsForVerification(): AuditLogEntry[] {
+    return [...this.auditLogs];
+  }
+
+  public storeEnrollmentToken(
+    orgId: string,
+    tokenHash: string,
+    tokenPrefix: string,
+    createdBy: string,
+  ): StoredEnrollmentToken {
+    const record: StoredEnrollmentToken = {
+      id: `tok_${crypto.randomBytes(4).toString("hex")}`,
+      orgId,
+      tokenHash,
+      tokenPrefix,
+      createdBy,
+      createdAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 24 * 60 * 60_000).toISOString(),
+      usedCount: 0,
+    };
+    this.enrollmentTokens.unshift(record);
+    return record;
+  }
+
+  public validateEnrollmentToken(
+    plaintext: string,
+  ): StoredEnrollmentToken | null {
+    const hash = sha256Hex(plaintext);
+    const match = this.enrollmentTokens.find(
+      (t) =>
+        t.tokenHash === hash && new Date(t.expiresAt).getTime() > Date.now(),
+    );
+    if (!match) return null;
+    match.usedCount += 1;
+    return match;
+  }
+
+  public recalculateOrgScore(orgId: string): number {
+    const org = this.organizations.find((o) => o.id === orgId);
+    if (!org) return 0;
+    let score = 100;
+    const openVulns = this.vulnerabilities.filter(
+      (v) => v.orgId === orgId && !v.resolved,
+    );
+    for (const v of openVulns) {
+      if (v.severity === "critical") score -= 12;
+      else if (v.severity === "high") score -= 7;
+      else if (v.severity === "medium") score -= 4;
+      else score -= 1;
+    }
+    const rogueCount = this.networkDevices.filter(
+      (d) => d.orgId === orgId && d.rogue,
+    ).length;
+    score -= rogueCount * 8;
+    const pendingUsb = this.usbEvents.filter(
+      (u) => u.orgId === orgId && u.status === "pending",
+    ).length;
+    score -= pendingUsb * 3;
+    org.securityScore = Math.max(18, Math.min(100, score));
+    return org.securityScore;
+  }
+
+  public updateOrgPolicy(
+    orgId: string,
+    patch: Partial<OrgPolicy>,
+  ): Organization | null {
+    const org = this.organizations.find((o) => o.id === orgId);
+    if (!org) return null;
+    org.policy = { ...org.policy, ...patch };
+    return org;
+  }
+
+  public getSnapshotForUser(user: AuthUser): WorkspaceSnapshot {
+    const allowedOrgIds =
+      user.role === "super_admin" ? null : user.orgId ? [user.orgId] : [];
+    const filterByOrg = <T extends { orgId: string }>(items: T[]) =>
+      allowedOrgIds
+        ? items.filter((i) => allowedOrgIds.includes(i.orgId))
+        : items;
+
+    const orgs = allowedOrgIds
+      ? this.organizations.filter((o) => allowedOrgIds.includes(o.id))
+      : this.organizations;
+
+    for (const org of orgs) {
+      this.recalculateOrgScore(org.id);
+    }
+
+    return {
+      organizations: orgs,
+      endpoints: filterByOrg(this.endpoints),
+      networkDevices: filterByOrg(this.networkDevices),
+      vulnerabilities: filterByOrg(this.vulnerabilities),
+      usbEvents: filterByOrg(this.usbEvents),
+      usbSerialRules: filterByOrg(this.usbSerialRules),
+      webRules: filterByOrg(this.webRules),
+      threatFeeds: filterByOrg(this.threatFeeds),
+      telemetryEvents: filterByOrg(this.telemetryEvents).slice(0, 80),
+      adminMessages: filterByOrg(this.adminMessages).slice(0, 50),
+      auditLogs: this.getAuditLogsReadOnly(allowedOrgIds),
+      heartbeatMetrics: {
+        bufferedTicks: this.heartbeatBuffer.size,
+        lastFlushAt: this.lastHeartbeatFlushAt,
+        batchIntervalSec: this.heartbeatBatchIntervalSec,
+      },
+    };
+  }
+}
+
+export const store = new OctaGuardStore();
