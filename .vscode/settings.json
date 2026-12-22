@@ -3,10 +3,14 @@
   "scss.validate": false,
   "less.validate": false,
   "css.lint.unknownAtRules": "ignore",
+  "tailwindCSS.validate": false,
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.validate.enable": true,
-  "javascript.validate.enable": false,
+  "js/ts.validate.enabled": true,
   "files.exclude": {
     "**/.git": true,
     "**/.DS_Store": true,
