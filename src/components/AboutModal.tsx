@@ -1,5 +1,5 @@
-import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileSpreadsheet,
   Info,
@@ -8,8 +8,8 @@ import {
   ShieldCheck,
   Terminal,
   X,
-} from "lucide-react";
-import { OctaGuardIcon } from "./OctaGuardLogo";
+} from 'lucide-react';
+import { OctaGuardIcon } from './OctaGuardLogo';
 
 interface AboutModalProps {
   open: boolean;
@@ -18,15 +18,9 @@ interface AboutModalProps {
   criticalSocCount: number;
 }
 
-export const APP_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "2.0.0";
+export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.0.0';
 
-export function AboutModal({
-  open,
-  onClose,
-  endpointCount,
-  criticalSocCount,
-}: AboutModalProps) {
+export function AboutModal({ open, onClose, endpointCount, criticalSocCount }: AboutModalProps) {
   return (
     <AnimatePresence>
       {open && (
@@ -73,37 +67,30 @@ export function AboutModal({
             {/* Body */}
             <div className="p-6 space-y-5 text-xs">
               <p className="text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
-                OctaGuard unifies endpoint detection, network topology scanning,
-                Zero-Trust USB hold/allowlisting, DNS/web phishing defense,
-                signed remote containment, and compliance reporting inside a
-                zero-sidebar command console.
+                OctaGuard unifies endpoint detection, network topology scanning, Zero-Trust USB hold/allowlisting,
+                DNS/web phishing defense, signed remote containment, and compliance reporting inside a zero-sidebar
+                command console.
               </p>
 
               {/* Live Platform Snapshot */}
               <div className="grid grid-cols-3 gap-2.5">
                 <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3">
-                  <div className="font-mono text-[10px] uppercase text-slate-400">
-                    Version
-                  </div>
+                  <div className="font-mono text-[10px] uppercase text-slate-400">Version</div>
                   <div className="font-mono text-sm font-bold text-[#10B981] dark:text-[#34D399] mt-0.5 tabular-nums">
                     {APP_VERSION}
                   </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3">
-                  <div className="font-mono text-[10px] uppercase text-slate-400">
-                    Endpoints
-                  </div>
+                  <div className="font-mono text-[10px] uppercase text-slate-400">Endpoints</div>
                   <div className="font-mono text-sm font-bold text-slate-900 dark:text-[#F3F4F6] mt-0.5 tabular-nums">
                     {endpointCount}
                   </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3">
-                  <div className="font-mono text-[10px] uppercase text-slate-400">
-                    Critical SOC
-                  </div>
+                  <div className="font-mono text-[10px] uppercase text-slate-400">Critical SOC</div>
                   <div
                     className={`font-mono text-sm font-bold mt-0.5 tabular-nums ${
-                      criticalSocCount > 0 ? "text-[#F97316]" : "text-[#10B981]"
+                      criticalSocCount > 0 ? 'text-[#F97316]' : 'text-[#10B981]'
                     }`}
                   >
                     {criticalSocCount}
@@ -114,26 +101,10 @@ export function AboutModal({
               {/* Architecture Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {[
-                  {
-                    icon: ShieldCheck,
-                    label: "14 Security Modules",
-                    sub: "Observe · Protect · Respond · Govern",
-                  },
-                  {
-                    icon: Lock,
-                    label: "SHA-256 Audit Chain",
-                    sub: "Append-only tamper-evident ledger",
-                  },
-                  {
-                    icon: Terminal,
-                    label: "Privilege-Split Go Agent",
-                    sub: "HMAC-SHA256 + nonce command signing",
-                  },
-                  {
-                    icon: FileSpreadsheet,
-                    label: "Multi-Format Reports",
-                    sub: "7 report types · XLSX, PDF & PPTX",
-                  },
+                  { icon: ShieldCheck, label: '14 Security Modules', sub: 'Observe · Protect · Respond · Govern' },
+                  { icon: Lock, label: 'SHA-256 Audit Chain', sub: 'Append-only tamper-evident ledger' },
+                  { icon: Terminal, label: 'Privilege-Split Go Agent', sub: 'HMAC-SHA256 + nonce command signing' },
+                  { icon: FileSpreadsheet, label: 'Multi-Format Reports', sub: '7 report types · XLSX, PDF & PPTX' },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
@@ -143,12 +114,8 @@ export function AboutModal({
                     >
                       <Icon className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-semibold text-slate-900 dark:text-[#F3F4F6]">
-                          {item.label}
-                        </div>
-                        <div className="text-[10.5px] text-slate-500 dark:text-[#9CA3AF] mt-0.5">
-                          {item.sub}
-                        </div>
+                        <div className="font-semibold text-slate-900 dark:text-[#F3F4F6]">{item.label}</div>
+                        <div className="text-[10.5px] text-slate-500 dark:text-[#9CA3AF] mt-0.5">{item.sub}</div>
                       </div>
                     </div>
                   );
@@ -161,20 +128,16 @@ export function AboutModal({
                   <Keyboard className="w-3.5 h-3.5 text-[#34D399]" />
                   Shortcuts
                 </span>
-                <span className="font-mono text-[10.5px]">
-                  Ctrl/⌘+S Search · Ctrl/⌘+G Apps · Esc Close
-                </span>
+                <span className="font-mono text-[10.5px]">Ctrl/⌘+S Search · Ctrl/⌘+G Apps · Esc Close</span>
               </div>
 
               {/* Version Source Note */}
               <div className="flex items-start gap-2 text-[10.5px] text-slate-500 dark:text-[#9CA3AF]">
                 <Info className="w-3.5 h-3.5 text-[#F59E0B] shrink-0 mt-0.5" />
                 <span>
-                  Version is loaded automatically from{" "}
-                  <code className="font-mono text-[#34D399]">package.json</code>{" "}
-                  (<code className="font-mono">&quot;version&quot;</code>).
-                  Update it there and rebuild to bump the console version
-                  everywhere.
+                  Version is loaded automatically from <code className="font-mono text-[#34D399]">package.json</code>{' '}
+                  (<code className="font-mono">&quot;version&quot;</code>). Update it there and rebuild to bump the
+                  console version everywhere.
                 </span>
               </div>
             </div>

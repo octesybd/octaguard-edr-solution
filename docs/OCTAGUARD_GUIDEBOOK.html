@@ -198,44 +198,50 @@
     </header>
 
     <nav class="toc no-print">
-      <a href="#roles">1. Roles &amp; Permissions</a>
+      <a href="#roles">1. Roles &amp; RBAC</a>
       <a href="#dock">2. Interactive Dock Demo</a>
       <a href="#modules">3. All 14 Modules</a>
       <a href="#reports">4. Reports Studio</a>
-      <a href="#static-ip">5. Add LAN Static Endpoints</a>
-      <a href="#browser">6. Browser Endpoint Roadmap</a>
-      <a href="#training">7. Team Training Checklist</a>
+      <a href="#static-ip">5. Static &amp; Bulk Import</a>
+      <a href="#browser">6. /enroll PWA &amp; MV3 Extension</a>
+      <a href="#automation">7. Schedules &amp; Webhooks</a>
+      <a href="#siem">8. SIEM / Syslog &amp; STIX</a>
+      <a href="#auth-testing">9. 2FA, Sessions &amp; Tests</a>
+      <a href="#training">10. Training Script</a>
     </nav>
 
     <!-- 1. ROLES & PERMISSIONS -->
     <section id="roles">
-      <div class="eyebrow">Section 01 · Access Control</div>
-      <h2>Roles, Demo Accounts &amp; Evaluation Permissions</h2>
+      <div class="eyebrow">Section 01 · Access Control (RBAC v2.0.0)</div>
+      <h2>5-Role Granular RBAC Matrix &amp; Demo Accounts</h2>
       <p style="font-size:13.5px; color:var(--muted);">
-        OctaGuard enforces strict Role-Based Access Control (RBAC) across the UI and backend Express API. Give users the lowest role needed to evaluate data safely.
+        OctaGuard enforces server-authoritative Role-Based Access Control across the UI and Express API. Invite operators, assign roles, or revoke access inside <strong>Reports Studio → Team &amp; RBAC</strong>.
       </p>
       <table>
         <thead>
           <tr>
             <th>Capability / Action</th>
-            <th>Super Admin (Octesy SOC)</th>
-            <th>Company IT Manager</th>
-            <th>Home / Pro User</th>
+            <th>Super Admin</th>
+            <th>IT Admin</th>
+            <th>SOC Analyst</th>
+            <th>Read-Only Auditor</th>
+            <th>Home / Pro</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Demo Credentials</td><td class="mono">admin@octesy.com<br/>OctaGuard@2026</td><td class="mono">it@dhakafintech.com<br/>ClientPass@123</td><td class="mono">home@octaguard.io<br/>HomeSafe@123</td></tr>
-          <tr><td>Organization Scope</td><td class="ok">All Organizations (Global)</td><td class="warn">Own Company Only</td><td class="warn">Personal Network Only</td></tr>
-          <tr><td>View 14 Modules &amp; Live Graphs</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes (Read / Monitor)</td></tr>
-          <tr><td>Generate Excel / PDF / PPTX Reports</td><td class="ok">Yes (All Orgs)</td><td class="ok">Yes (Own Org)</td><td class="ok">Yes (Own Data)</td></tr>
-          <tr><td>Add / Edit / Remove Static Endpoints</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">Blocked (403)</td></tr>
-          <tr><td>Send Live Warning Broadcasts</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">Blocked (403)</td></tr>
-          <tr><td>Test Connectivity Probe &amp; Inspect</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
-          <tr><td>Verify SHA-256 Audit Ledger</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">View Own Logs</td></tr>
+          <tr><td>Demo Credentials</td><td class="mono">admin@octesy.com<br/>OctaGuard@2026</td><td class="mono">it@dhakafintech.com<br/>ClientPass@123</td><td class="mono">analyst@octesy.com<br/>Analyst@2026</td><td class="mono">auditor@dhakafintech.com<br/>Auditor@2026</td><td class="mono">home@octaguard.io<br/>HomeSafe@123</td></tr>
+          <tr><td>Organization Scope</td><td class="ok">All Orgs</td><td class="warn">Own Org</td><td class="warn">Own Org</td><td class="warn">Own Org</td><td class="warn">Personal</td></tr>
+          <tr><td>View 14 Modules &amp; Live Graphs</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
+          <tr><td>Export Excel / PDF / PPTX Reports</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
+          <tr><td>Approve / Eject USB &amp; Isolate Hosts</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">403</td><td class="no">403</td></tr>
+          <tr><td>Add / Edit / Bulk Import Endpoints</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">403</td><td class="no">403</td><td class="no">403</td></tr>
+          <tr><td>Invite Users &amp; Manage Roles</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">403</td><td class="no">403</td><td class="no">403</td></tr>
+          <tr><td>Schedules, Webhooks, SIEM &amp; STIX</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="warn">Read</td><td class="warn">Read</td><td class="no">403</td></tr>
+          <tr><td>Verify SHA-256 Audit Ledger</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Own Logs</td></tr>
         </tbody>
       </table>
       <p style="font-size:12px; color:var(--muted); margin-top:12px;">
-        <span class="badge b-amber">Tip</span> For read-only evaluators or auditors, create/assign a scoped non-admin role so they can inspect dashboards, run probes, and export Excel/PDF/PPTX compliance reports without changing policies or deleting hosts.
+        <span class="badge b-emerald">Shortcuts</span> Press <code>Ctrl+S</code> / <code>⌘S</code> for Global Search, <code>Ctrl+G</code> / <code>⌘G</code> for the 14-Module Matrix, and click the pulsating top-left threat counter or <code>v2.0.0</code> pill anytime.
       </p>
     </section>
 
@@ -455,19 +461,82 @@ Authorization: Bearer &lt;token&gt;
       </div>
     </section>
 
-    <!-- 7. TEAM TRAINING CHECKLIST -->
+    <!-- 7. AUTOMATED REPORT SCHEDULING & ALERT WEBHOOKS -->
+    <section id="automation">
+      <div class="eyebrow">Section 07 · Automation &amp; Paging</div>
+      <h2>Automated Report Scheduling &amp; Alert Webhooks</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge b-emerald">Weekly / Monthly</span>
+          <h3 style="margin-top:8px;">Scheduled Report Deliveries</h3>
+          <p>Inside <strong>Reports Studio → Schedules &amp; Webhooks</strong>, automate PDF, Excel (<code>.xlsx</code>), or PowerPoint (<code>.pptx</code>) report delivery to stakeholder emails. Click <strong>Run Now</strong> to verify delivery timestamps immediately.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-orange">Real-Time Alerts</span>
+          <h3 style="margin-top:8px;">Slack, Teams, PagerDuty &amp; Webhooks</h3>
+          <p>Configure validated public <code>https://</code> endpoints (internal/loopback/metadata hosts are automatically blocked, and stored secrets are masked in the UI). Critical host isolation, USB quarantine, and rogue LAN alerts dispatch automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SIEM / SYSLOG & STIX/TAXII -->
+    <section id="siem">
+      <div class="eyebrow">Section 08 · Threat Intel &amp; Telemetry Streaming</div>
+      <h2>SIEM / Syslog Export &amp; STIX/TAXII Feeds</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>CEF / RFC 5424 / NDJSON</h3>
+          <p>Stream or download the immutable SHA-256 audit ledger in SIEM-ready formats via <strong>SIEM &amp; STIX</strong>. Log fields strip control characters and CRLF newlines automatically.</p>
+        </div>
+        <div class="card">
+          <h3>STIX 2.1 Bundle Export</h3>
+          <p>Export active IOCs and web block rules as a standards-compliant STIX 2.1 JSON bundle via <code>/api/integrations/stix/bundle</code> for sharing with SOC peers or ISACs.</p>
+        </div>
+        <div class="card">
+          <h3>Live TAXII / Feed Sync</h3>
+          <p>Register external STIX/TAXII feeds and click <strong>Sync Feed</strong> to pull fresh malicious domains, IPs, and hashes directly into IOC Intel and Web Blocker rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ENHANCED AUTH, BULK IMPORT, EXTENSION & TESTING -->
+    <section id="auth-testing">
+      <div class="eyebrow">Section 09 · Enterprise Hardening &amp; Verification</div>
+      <h2>Bulk Import, LAN Probes, 2FA, Sessions &amp; Tests</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bulk CSV/JSON Import &amp; TCP/ICMP Probes</h3>
+          <p>Upload or paste up to <strong>200 endpoints</strong> via <strong>Endpoints &amp; CVEs → Bulk Import</strong> with schema checks and deduplication. Switch the probe selector between <code>Simulated</code>, <code>TCP Socket</code> (custom port), and strict IPv4 <code>ICMP Ping</code>.</p>
+        </div>
+        <div class="card">
+          <h3>/enroll PWA Portal &amp; MV3 Extension</h3>
+          <p>Generate a 24h key in the Enroll modal and share <code>/enroll?token=...</code> so remote or Chromebook users pair with zero native install, install the OctaGuard PWA, and load the Chrome/Edge <strong>Manifest V3</strong> web shield from <code>public/extension/</code>.</p>
+        </div>
+        <div class="card">
+          <h3>TOTP / QR 2FA &amp; Session Revocation</h3>
+          <p>Open <strong>Reports Studio → 2FA &amp; Sessions</strong> to enroll any authenticator app via offline QR code, save 8 single-use recovery codes, and immediately revoke individual or other active sessions across HTTP and WebSockets.</p>
+        </div>
+        <div class="card">
+          <h3>Automated Regression Tests</h3>
+          <p>Run unit and E2E checks locally or in CI:</p>
+          <p class="mono" style="margin-top:6px; color:#34D399;">npm test &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Vitest unit suite<br/>npm run test:e2e &nbsp;# Playwright E2E suite</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TEAM TRAINING CHECKLIST -->
     <section id="training">
-      <div class="eyebrow">Section 07 · Onboarding Workshop (15 Minutes)</div>
+      <div class="eyebrow">Section 10 · Onboarding Workshop (15 Minutes)</div>
       <h2>Step-by-Step Team Training Script</h2>
       <div class="grid-3">
-        <div class="card"><h3>Min 0–5: Navigation</h3><p>Log in with demo creds → hover each bottom dock icon to explore sub-menus → open Command Matrix (<code>⌘G</code>) → run Global Search (<code>⌘K</code>) for an IP or CVE.</p></div>
-        <div class="card"><h3>Min 5–10: Triage &amp; Actions</h3><p>Simulate a USB event → approve Read-Only vs. Eject → register a test LAN Static Endpoint → click <strong>Test Probe</strong> → send a live Warning broadcast.</p></div>
-        <div class="card"><h3>Min 10–15: Audit &amp; Reports</h3><p>Open Reports Studio → generate <em>Executive Posture</em> in PDF &amp; PPTX → export <em>Endpoint Inventory</em> in Excel → verify the SHA-256 Audit Chain.</p></div>
+        <div class="card"><h3>Min 0–5: Navigation &amp; Roles</h3><p>Compare <strong>Super Admin</strong>, <strong>SOC Analyst</strong>, and <strong>Auditor</strong> → hover bottom dock icons → press <code>Ctrl+G</code> (Apps) and <code>Ctrl+S</code> (Search) → open <code>v2.0.0</code> About modal.</p></div>
+        <div class="card"><h3>Min 5–10: Fleet &amp; Enrollment</h3><p>Bulk-import sample CSV endpoints → test <code>Simulated</code> / <code>TCP</code> probe modes → open <code>/enroll</code> to pair a browser endpoint and inspect the MV3 extension bundle.</p></div>
+        <div class="card"><h3>Min 10–15: SIEM, 2FA &amp; Tests</h3><p>Configure a schedule/webhook → export CEF/Syslog &amp; STIX 2.1 → enroll TOTP 2FA and revoke a session → verify the SHA-256 Audit Chain → run <code>npm test</code>.</p></div>
       </div>
     </section>
 
     <footer style="text-align:center; color:var(--muted); font-size:11.5px; margin-top:20px;">
-      OctaGuard Training Guidebook · Powered by Octesy · Open this file in any browser or click <strong>Print / Save as PDF</strong> to share with your team.
+      OctaGuard v2.0.0 Training Guidebook · Powered by Octesy · Open this file in any browser or click <strong>Print / Save as PDF</strong> to share with your team.
     </footer>
   </div>
 

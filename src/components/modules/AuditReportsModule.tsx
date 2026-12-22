@@ -5,19 +5,24 @@ import {
   FileCheck2,
   FileSpreadsheet,
   FileText,
+  KeyRound,
   Link2,
   Presentation,
   Printer,
+  Radio,
   Search,
   Settings2,
   ShieldAlert,
   ShieldCheck,
   Type,
+  Users,
+  Webhook,
 } from 'lucide-react';
 import type {
   AdminWarningMessage,
   AuditLogEntry,
   AuditVerificationResult,
+  AuthUser,
   Endpoint,
   NetworkDevice,
   Organization,
@@ -27,6 +32,7 @@ import type {
   WebRule,
 } from '../../types';
 import { apiFetch } from '../../lib/api';
+import { hasPermission } from '../../lib/rbac';
 import { recordAuditSnapshotCloud, saveOrgPolicyCloud } from '../../lib/firebase';
 import {
   REPORT_CATALOG,
@@ -37,10 +43,15 @@ import {
   exportReportPptx,
 } from '../../lib/reportGenerator';
 import { OctaGuardLogo } from '../OctaGuardLogo';
+import { AutomationPanel, AuthSecurityPanel, RbacPanel, SiemStixPanel } from '../EnterpriseAdminPanels';
 
 export type FontVibe = 'enterprise' | 'tactical' | 'soc';
+export type AuditSubTab = 'report' | 'audit' | 'rbac' | 'automation' | 'siem' | 'security' | 'settings';
 
 interface Props {
+  currentUser: AuthUser;
+  activeOrgId: string;
+  onUserUpdated: (patch: Partial<AuthUser>) => void;
   auditLogs: AuditLogEntry[];
   activeOrg: Organization | null;
   organizations: Organization[];
@@ -53,7 +64,7 @@ interface Props {
   adminMessages: AdminWarningMessage[];
   fontVibe: FontVibe;
   onChangeFontVibe: (vibe: FontVibe) => void;
-  initialSubTab?: 'audit' | 'report' | 'settings';
+  initialSubTab?: AuditSubTab;
   onRefresh: () => void;
   onToast: (msg: string, tone?: 'success' | 'warning' | 'danger') => void;
 }
@@ -80,6 +91,9 @@ const FONT_VIBES: Array<{ id: FontVibe; title: string; stack: string; desc: stri
 ];
 
 export function AuditReportsModule({
+  currentUser,
+  activeOrgId,
+  onUserUpdated,
   auditLogs,
   activeOrg,
   organizations,
@@ -96,7 +110,9 @@ export function AuditReportsModule({
   onRefresh,
   onToast,
 }: Props) {
-  const [subTab, setSubTab] = useState<'audit' | 'report' | 'settings'>(initialSubTab);
+  const [subTab, setSubTab] = useState<AuditSubTab>(initialSubTab);
+  const canEditPolicy = hasPermission(currentUser.role, 'manage_policies');
+  const canExportReports = hasPermission(currentUser.role, 'export_reports');
   const [search, setSearch] = useState('');
   const [verifying, setVerifying] = useState(false);
   const [verification, setVerification] = useState<AuditVerificationResult | null>(null);
@@ -225,12 +241,16 @@ export function AuditReportsModule({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35] w-fit">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35] w-fit max-w-full">
           {(
             [
-              { id: 'report', label: 'Report Studio', icon: FileCheck2 },
+              { id: 'report', label: 'Reports', icon: FileCheck2 },
               { id: 'audit', label: 'Audit Chain', icon: Link2 },
-              { id: 'settings', label: 'Policy & Typography', icon: Settings2 },
+              { id: 'rbac', label: 'Team & RBAC', icon: Users },
+              { id: 'automation', label: 'Schedules & Webhooks', icon: Webhook },
+              { id: 'siem', label: 'SIEM & STIX', icon: Radio },
+              { id: 'security', label: '2FA & Sessions', icon: KeyRound },
+              { id: 'settings', label: 'Policy & Fonts', icon: Settings2 },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -320,9 +340,9 @@ export function AuditReportsModule({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <button
                     type="button"
-                    disabled={exportingKey !== null}
+                    disabled={exportingKey !== null || !canExportReports}
                     onClick={() => void handleExport(selectedReport, 'xlsx')}
-                    className="group rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 hover:bg-[#10B981] p-4 text-left transition-all cursor-pointer disabled:opacity-60"
+                    className="group rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 hover:bg-[#10B981] p-4 text-left transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center justify-between">
                       <FileSpreadsheet className="w-6 h-6 text-[#10B981] group-hover:text-[#0B0E11] transition-colors" />
@@ -338,9 +358,9 @@ export function AuditReportsModule({
 
                   <button
                     type="button"
-                    disabled={exportingKey !== null}
+                    disabled={exportingKey !== null || !canExportReports}
                     onClick={() => void handleExport(selectedReport, 'pdf')}
-                    className="group rounded-xl border border-[#F97316]/35 bg-[#F97316]/10 hover:bg-[#F97316] p-4 text-left transition-all cursor-pointer disabled:opacity-60"
+                    className="group rounded-xl border border-[#F97316]/35 bg-[#F97316]/10 hover:bg-[#F97316] p-4 text-left transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center justify-between">
                       <FileText className="w-6 h-6 text-[#F97316] group-hover:text-[#0B0E11] transition-colors" />
@@ -356,9 +376,9 @@ export function AuditReportsModule({
 
                   <button
                     type="button"
-                    disabled={exportingKey !== null}
+                    disabled={exportingKey !== null || !canExportReports}
                     onClick={() => void handleExport(selectedReport, 'pptx')}
-                    className="group rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 hover:bg-[#F59E0B] p-4 text-left transition-all cursor-pointer disabled:opacity-60"
+                    className="group rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 hover:bg-[#F59E0B] p-4 text-left transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <div className="flex items-center justify-between">
                       <Presentation className="w-6 h-6 text-[#F59E0B] group-hover:text-[#0B0E11] transition-colors" />
@@ -372,6 +392,11 @@ export function AuditReportsModule({
                     </div>
                   </button>
                 </div>
+                {!canExportReports && (
+                  <p className="text-[11px] text-[#F59E0B]">
+                    Your role does not include report export permission. Contact an organization Admin for access.
+                  </p>
+                )}
 
                 {/* Live Data Scope Metrics */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
@@ -592,13 +617,19 @@ export function AuditReportsModule({
               </label>
             </div>
 
-            <button
-              type="submit"
-              disabled={savingPolicy}
-              className="px-5 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] text-xs font-semibold disabled:opacity-60 cursor-pointer"
-            >
-              {savingPolicy ? 'Saving...' : 'Save Organization Policy'}
-            </button>
+            {canEditPolicy ? (
+              <button
+                type="submit"
+                disabled={savingPolicy}
+                className="px-5 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] text-xs font-semibold disabled:opacity-60 cursor-pointer"
+              >
+                {savingPolicy ? 'Saving...' : 'Save Organization Policy'}
+              </button>
+            ) : (
+              <div className="rounded-lg border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-3.5 py-2 text-xs text-[#F59E0B]">
+                Read-only view — Admin permissions are required to update organization policy.
+              </div>
+            )}
           </form>
 
           {/* Typography Vibe Selector */}
@@ -638,6 +669,46 @@ export function AuditReportsModule({
             </div>
           </section>
         </div>
+      )}
+
+      {/* Team & RBAC Tab */}
+      {subTab === 'rbac' && (
+        <RbacPanel
+          currentUser={currentUser}
+          organizations={organizations}
+          activeOrgId={activeOrgId}
+          onToast={onToast}
+        />
+      )}
+
+      {/* Automated Report Scheduling & Alert Webhooks Tab */}
+      {subTab === 'automation' && (
+        <AutomationPanel
+          currentUser={currentUser}
+          organizations={organizations}
+          activeOrgId={activeOrgId}
+          onToast={onToast}
+        />
+      )}
+
+      {/* SIEM / Syslog Export & STIX/TAXII Feeds Tab */}
+      {subTab === 'siem' && (
+        <SiemStixPanel
+          currentUser={currentUser}
+          organizations={organizations}
+          activeOrgId={activeOrgId}
+          onRefresh={onRefresh}
+          onToast={onToast}
+        />
+      )}
+
+      {/* TOTP / QR 2FA & Active Session Revocation Tab */}
+      {subTab === 'security' && (
+        <AuthSecurityPanel
+          currentUser={currentUser}
+          onUserUpdated={onUserUpdated}
+          onToast={onToast}
+        />
       )}
     </div>
   );

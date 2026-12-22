@@ -1,28 +1,9 @@
-export type Role = "super_admin" | "tenant_admin" | "home_user";
-export type OsPlatform = "windows" | "darwin" | "linux";
-export type Severity = "critical" | "high" | "medium" | "low";
-export type UsbStatus =
-  | "pending"
-  | "approved_rw"
-  | "approved_ro"
-  | "declined_ejected"
-  | "blacklisted";
-export type DeviceCategory =
-  | "router"
-  | "firewall"
-  | "server"
-  | "workstation"
-  | "printer"
-  | "camera"
-  | "rogue"
-  | "unknown";
-export type ThreatCategory =
-  | "phishing"
-  | "crypto_mining"
-  | "social_media"
-  | "adult_gambling"
-  | "file_sharing"
-  | "custom";
+export type Role = 'super_admin' | 'tenant_admin' | 'soc_analyst' | 'auditor' | 'home_user';
+export type OsPlatform = 'windows' | 'darwin' | 'linux';
+export type Severity = 'critical' | 'high' | 'medium' | 'low';
+export type UsbStatus = 'pending' | 'approved_rw' | 'approved_ro' | 'declined_ejected' | 'blacklisted';
+export type DeviceCategory = 'router' | 'firewall' | 'server' | 'workstation' | 'printer' | 'camera' | 'rogue' | 'unknown';
+export type ThreatCategory = 'phishing' | 'crypto_mining' | 'social_media' | 'adult_gambling' | 'file_sharing' | 'custom';
 
 export interface AuthUser {
   id: string;
@@ -32,22 +13,22 @@ export interface AuthUser {
   orgId: string | null; // null for super_admin (all orgs)
   orgName: string;
   twoFactorEnabled: boolean;
-  authProvider: "credentials" | "google";
+  authProvider: 'credentials' | 'google';
 }
 
 export interface OrgPolicy {
-  usbDefaultPolicy: "block_all" | "audit_only";
+  usbDefaultPolicy: 'block_all' | 'audit_only';
   alertSoundEnabled: boolean;
   autoIsolateCritical: boolean;
   whiteLabelName: string;
-  accentColor: "emerald" | "cyan" | "sky";
+  accentColor: 'emerald' | 'cyan' | 'sky';
   heartbeatBatchSeconds: number;
 }
 
 export interface Organization {
   id: string;
   name: string;
-  segment: "enterprise" | "smb" | "home";
+  segment: 'enterprise' | 'smb' | 'home';
   subnet: string;
   securityScore: number;
   policy: OrgPolicy;
@@ -71,15 +52,15 @@ export interface Endpoint {
   osVersion: string;
   ip: string;
   mac: string;
-  status: "online" | "offline" | "isolated";
+  status: 'online' | 'offline' | 'isolated';
   cpu: number;
   ram: number;
   disk: number;
-  patchStatus: "up_to_date" | "updates_pending" | "critical_missing";
+  patchStatus: 'up_to_date' | 'updates_pending' | 'critical_missing';
   firewallEnabled: boolean;
   diskEncrypted: boolean;
-  encryptionType: "BitLocker" | "FileVault" | "LUKS" | "None";
-  antivirusStatus: "active" | "outdated" | "disabled";
+  encryptionType: 'BitLocker' | 'FileVault' | 'LUKS' | 'None';
+  antivirusStatus: 'active' | 'outdated' | 'disabled';
   loggedInUser: string;
   agentVersion: string;
   privilegeSplitActive: boolean;
@@ -87,12 +68,12 @@ export interface Endpoint {
   persistedAt: string;
   processes: RunningProcess[];
   isStaticManual?: boolean;
-  connectionMode?: "agent" | "static" | "browser";
+  connectionMode?: 'agent' | 'static' | 'browser';
   lastProbeLatencyMs?: number | null;
   department?: string;
   notes?: string;
   pendingPowerAction?: {
-    type: "shutdown" | "restart";
+    type: 'shutdown' | 'restart';
     countdownSec: number;
     message: string;
     issuedAt: string;
@@ -108,7 +89,7 @@ export interface NetworkDevice {
   vendor: string;
   category: DeviceCategory;
   openPorts: number[];
-  riskLevel: Severity | "safe";
+  riskLevel: Severity | 'safe';
   trusted: boolean;
   rogue: boolean;
   osGuess: string;
@@ -155,7 +136,7 @@ export interface UsbSerialRule {
   orgId: string;
   serialNumber: string;
   deviceName: string;
-  action: "allow" | "blacklist";
+  action: 'allow' | 'blacklist';
   createdBy: string;
   createdAt: string;
 }
@@ -175,12 +156,7 @@ export interface WebRule {
 export interface ThreatFeed {
   id: string;
   orgId: string;
-  key:
-    | "phishing"
-    | "crypto_mining"
-    | "social_media"
-    | "adult_gambling"
-    | "file_sharing";
+  key: 'phishing' | 'crypto_mining' | 'social_media' | 'adult_gambling' | 'file_sharing';
   label: string;
   description: string;
   domainCount: number;
@@ -191,19 +167,8 @@ export interface ThreatFeed {
 export interface TelemetryEvent {
   id: string;
   orgId: string;
-  tag:
-    | "USB INSERTED"
-    | "USB APPROVED"
-    | "USB BLOCKED"
-    | "WEB BLOCKED"
-    | "CVE ALERT"
-    | "ROGUE DEVICE"
-    | "REMOTE ACTION"
-    | "AGENT SYNC"
-    | "NETWORK SCAN"
-    | "ADMIN WARNING"
-    | "ENDPOINT ADDED";
-  severity: Severity | "info";
+  tag: 'USB INSERTED' | 'USB APPROVED' | 'USB BLOCKED' | 'WEB BLOCKED' | 'CVE ALERT' | 'ROGUE DEVICE' | 'REMOTE ACTION' | 'AGENT SYNC' | 'NETWORK SCAN' | 'ADMIN WARNING' | 'ENDPOINT ADDED' | 'RBAC UPDATE' | 'AUTOMATION' | 'SIEM / STIX' | 'SECURITY AUTH';
+  severity: Severity | 'info';
   message: string;
   endpointHostname?: string;
   timestamp: string;
@@ -212,16 +177,16 @@ export interface TelemetryEvent {
 export interface AdminWarningMessage {
   id: string;
   orgId: string;
-  targetScope: "all_org" | "endpoint";
+  targetScope: 'all_org' | 'endpoint';
   targetEndpointId?: string;
   targetHostname?: string;
   targetUser?: string;
   title: string;
   message: string;
-  severity: "info" | "warning" | "critical";
+  severity: 'info' | 'warning' | 'critical';
   sentBy: string;
   sentAt: string;
-  deliveryStatus: "delivered" | "acknowledged";
+  deliveryStatus: 'delivered' | 'acknowledged';
 }
 
 export interface AuditLogEntry {
@@ -252,16 +217,12 @@ export interface AuditVerificationResult {
 export interface UrlScanResult {
   url: string;
   normalizedHost: string;
-  scheme: "https" | "http" | "unknown";
+  scheme: 'https' | 'http' | 'unknown';
   sslValid: boolean;
   riskScore: number;
-  verdict: "Safe" | "Suspicious" | "High Risk" | "Malicious";
+  verdict: 'Safe' | 'Suspicious' | 'High Risk' | 'Malicious';
   redirectHops: string[];
-  findings: Array<{
-    label: string;
-    severity: Severity | "info";
-    detail: string;
-  }>;
+  findings: Array<{ label: string; severity: Severity | 'info'; detail: string }>;
   scannedAt: string;
 }
 
@@ -306,5 +267,142 @@ export interface SignedCommandPayload {
   timestamp: string;
   nonce: string;
   signature: string;
-  algorithm: "HMAC-SHA256";
+  algorithm: 'HMAC-SHA256';
 }
+
+export interface ManagedUser {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+  orgId: string | null;
+  orgName: string;
+  twoFactorEnabled: boolean;
+  status: 'active' | 'invited';
+  createdAt: string;
+  lastLoginAt?: string;
+}
+
+export interface UserInvite {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+  orgId: string;
+  orgName: string;
+  tokenPrefix: string;
+  invitedBy: string;
+  createdAt: string;
+  expiresAt: string;
+  status: 'pending' | 'accepted' | 'revoked';
+}
+
+export interface ReportSchedule {
+  id: string;
+  orgId: string;
+  name: string;
+  reportType: 'executive' | 'incidents' | 'vulnerabilities' | 'endpoints' | 'usb' | 'network' | 'audit';
+  format: 'pdf' | 'xlsx' | 'pptx';
+  frequency: 'weekly' | 'monthly';
+  dayOfSchedule: string; // e.g., 'Monday' or '1st'
+  timeUtc: string; // e.g., '08:00'
+  recipients: string[];
+  enabled: boolean;
+  lastRunAt?: string;
+  lastStatus?: 'delivered' | 'queued' | 'failed';
+  createdBy: string;
+  createdAt: string;
+}
+
+export type WebhookProvider = 'slack' | 'teams' | 'pagerduty' | 'generic';
+
+export interface AlertWebhook {
+  id: string;
+  orgId: string;
+  name: string;
+  provider: WebhookProvider;
+  urlMasked: string;
+  minSeverity: 'critical' | 'high' | 'warning';
+  events: string[];
+  enabled: boolean;
+  lastTriggeredAt?: string;
+  lastStatusCode?: number;
+  lastStatusOk?: boolean;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface SiemTarget {
+  id: string;
+  orgId: string;
+  name: string;
+  protocol: 'syslog_tls' | 'syslog_udp' | 'https_hec';
+  host: string;
+  port: number;
+  format: 'cef' | 'rfc5424' | 'ndjson';
+  enabled: boolean;
+  lastExportAt?: string;
+  exportedCount: number;
+  createdAt: string;
+}
+
+export interface StixFeed {
+  id: string;
+  orgId: string;
+  name: string;
+  collectionUrl: string;
+  pollIntervalMin: number;
+  enabled: boolean;
+  indicatorCount: number;
+  lastSyncedAt?: string;
+  lastSyncStatus?: string;
+  createdAt: string;
+}
+
+export interface IocIndicator {
+  id: string;
+  orgId: string;
+  type: 'sha256' | 'ipv4' | 'domain' | 'url';
+  value: string;
+  family: string;
+  source: string;
+  severity: Severity;
+  status: 'blocked' | 'quarantined' | 'monitoring';
+  createdAt: string;
+}
+
+export interface ActiveSessionInfo {
+  jti: string;
+  userId: string;
+  email: string;
+  name: string;
+  role: Role;
+  ip: string;
+  userAgent: string;
+  createdAt: string;
+  lastActiveAt: string;
+  expiresAt: string;
+  revoked: boolean;
+  isCurrent?: boolean;
+}
+
+export interface ProbeResult {
+  ok: boolean;
+  reachable: boolean;
+  latencyMs: number | null;
+  probeMethod: 'tcp' | 'icmp' | 'simulated';
+  port?: number;
+  detail: string;
+  status: Endpoint['status'];
+  checkedAt: string;
+  endpoint?: Endpoint | null;
+}
+
+export interface BulkImportRowResult {
+  index: number;
+  hostname: string;
+  ip: string;
+  status: 'imported' | 'duplicate' | 'invalid';
+  reason?: string;
+}
+

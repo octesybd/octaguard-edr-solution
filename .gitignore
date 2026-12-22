@@ -7,5 +7,3 @@ coverage/
 .env*
 !.env.example
 .aistudio/
-.vscode/
-firebase-applet-config.json

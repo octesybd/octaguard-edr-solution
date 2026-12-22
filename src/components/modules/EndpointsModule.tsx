@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Activity,
   BellRing,
@@ -18,25 +18,27 @@ import {
   ShieldCheck,
   Terminal,
   Trash2,
+  Upload,
   X,
-} from "lucide-react";
-import type { Endpoint, Vulnerability } from "../../types";
-import { apiFetch } from "../../lib/api";
+} from 'lucide-react';
+import type { Endpoint, ProbeResult, Vulnerability } from '../../types';
+import { apiFetch } from '../../lib/api';
 
 interface Props {
   endpoints: Endpoint[];
   vulnerabilities: Vulnerability[];
   onRefresh: () => void;
-  onToast: (msg: string, tone?: "success" | "warning" | "danger") => void;
+  onToast: (msg: string, tone?: 'success' | 'warning' | 'danger') => void;
   onOpenRemote: (endpointId: string) => void;
   onAddEndpoint: () => void;
+  onBulkImport: () => void;
   onEditEndpoint: (endpoint: Endpoint) => void;
   onWarnEndpoint: (endpointId: string) => void;
   canManage: boolean;
 }
 
-const osLabel = (os: Endpoint["os"]) =>
-  os === "windows" ? "Windows" : os === "darwin" ? "macOS" : "Linux";
+const osLabel = (os: Endpoint['os']) =>
+  os === 'windows' ? 'Windows' : os === 'darwin' ? 'macOS' : 'Linux';
 
 export function EndpointsModule({
   endpoints,
@@ -45,20 +47,21 @@ export function EndpointsModule({
   onToast,
   onOpenRemote,
   onAddEndpoint,
+  onBulkImport,
   onEditEndpoint,
   onWarnEndpoint,
   canManage,
 }: Props) {
-  const [osFilter, setOsFilter] = useState<
-    "all" | "windows" | "darwin" | "linux"
-  >("all");
-  const [search, setSearch] = useState("");
+  const [osFilter, setOsFilter] = useState<'all' | 'windows' | 'darwin' | 'linux'>('all');
+  const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busyVulnId, setBusyVulnId] = useState<string | null>(null);
   const [busyPid, setBusyPid] = useState<number | null>(null);
   const [busyDeleteId, setBusyDeleteId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [busyProbeId, setBusyProbeId] = useState<string | null>(null);
+  const [probeMethod, setProbeMethod] = useState<'simulated' | 'tcp' | 'icmp'>('simulated');
+  const [probePort, setProbePort] = useState<number>(443);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const selectedEp = endpoints.find((e) => e.id === selectedId) ?? null;
@@ -67,7 +70,7 @@ export function EndpointsModule({
     : [];
 
   const filtered = endpoints.filter((e) => {
-    if (osFilter !== "all" && e.os !== osFilter) return false;
+    if (osFilter !== 'all' && e.os !== osFilter) return false;
     const q = search.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -76,26 +79,18 @@ export function EndpointsModule({
       e.mac.toLowerCase().includes(q) ||
       e.loggedInUser.toLowerCase().includes(q) ||
       e.osVersion.toLowerCase().includes(q) ||
-      (e.department ?? "").toLowerCase().includes(q)
+      (e.department ?? '').toLowerCase().includes(q)
     );
   });
 
   const handleRemediate = async (vuln: Vulnerability) => {
     setBusyVulnId(vuln.id);
     try {
-      await apiFetch(`/api/vulnerabilities/${vuln.id}/remediate`, {
-        method: "POST",
-      });
+      await apiFetch(`/api/vulnerabilities/${vuln.id}/remediate`, { method: 'POST' });
       onRefresh();
-      onToast(
-        `Remediated ${vuln.cveId} on ${vuln.endpointHostname}`,
-        "success",
-      );
+      onToast(`Remediated ${vuln.cveId} on ${vuln.endpointHostname}`, 'success');
     } catch (err) {
-      onToast(
-        err instanceof Error ? err.message : "Remediation failed.",
-        "danger",
-      );
+      onToast(err instanceof Error ? err.message : 'Remediation failed.', 'danger');
     } finally {
       setBusyVulnId(null);
     }
@@ -105,16 +100,13 @@ export function EndpointsModule({
     setBusyPid(pid);
     try {
       await apiFetch(`/api/endpoints/${ep.id}/action`, {
-        method: "POST",
-        body: JSON.stringify({ action: "kill_process", pid }),
+        method: 'POST',
+        body: JSON.stringify({ action: 'kill_process', pid }),
       });
       onRefresh();
-      onToast(`Signed kill command sent for ${name} (PID ${pid})`, "warning");
+      onToast(`Signed kill command sent for ${name} (PID ${pid})`, 'warning');
     } catch (err) {
-      onToast(
-        err instanceof Error ? err.message : "Failed to terminate process.",
-        "danger",
-      );
+      onToast(err instanceof Error ? err.message : 'Failed to terminate process.', 'danger');
     } finally {
       setBusyPid(null);
     }
@@ -123,27 +115,26 @@ export function EndpointsModule({
   const handleProbe = async (ep: Endpoint) => {
     setBusyProbeId(ep.id);
     try {
-      const res = await apiFetch<{
-        reachable: boolean;
-        latencyMs: number | null;
-      }>(`/api/endpoints/${ep.id}/probe`, { method: "POST" });
+      const res = await apiFetch<ProbeResult>(
+        `/api/endpoints/${ep.id}/probe`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            method: probeMethod,
+            port: probeMethod === 'tcp' ? probePort : undefined,
+          }),
+        },
+      );
       onRefresh();
+      const modeTag = res.probeMethod ? `[${res.probeMethod.toUpperCase()}] ` : '';
+      const extra = res.detail ? ` — ${res.detail}` : '';
       if (res.reachable) {
-        onToast(
-          `${ep.hostname} responded (${res.latencyMs ?? 0}ms RTT)`,
-          "success",
-        );
+        onToast(`${modeTag}${ep.hostname} responded (${res.latencyMs ?? 0}ms RTT)${extra}`, 'success');
       } else {
-        onToast(
-          `${ep.hostname} (${ep.ip}) is currently offline / unreachable`,
-          "warning",
-        );
+        onToast(`${modeTag}${ep.hostname} (${ep.ip}) unreachable${extra}`, 'warning');
       }
     } catch (err) {
-      onToast(
-        err instanceof Error ? err.message : "Health probe failed.",
-        "danger",
-      );
+      onToast(err instanceof Error ? err.message : 'Health probe failed.', 'danger');
     } finally {
       setBusyProbeId(null);
     }
@@ -152,16 +143,13 @@ export function EndpointsModule({
   const handleDeleteEndpoint = async (ep: Endpoint) => {
     setBusyDeleteId(ep.id);
     try {
-      await apiFetch(`/api/endpoints/${ep.id}`, { method: "DELETE" });
+      await apiFetch(`/api/endpoints/${ep.id}`, { method: 'DELETE' });
       if (selectedId === ep.id) setSelectedId(null);
       setConfirmDeleteId(null);
       onRefresh();
-      onToast(`Removed endpoint ${ep.hostname} from inventory`, "warning");
+      onToast(`Removed endpoint ${ep.hostname} from inventory`, 'warning');
     } catch (err) {
-      onToast(
-        err instanceof Error ? err.message : "Failed to remove endpoint.",
-        "danger",
-      );
+      onToast(err instanceof Error ? err.message : 'Failed to remove endpoint.', 'danger');
     } finally {
       setBusyDeleteId(null);
     }
@@ -169,12 +157,12 @@ export function EndpointsModule({
 
   const handleCopyCommand = (ep: Endpoint) => {
     const cmd =
-      ep.connectionMode === "browser"
+      ep.connectionMode === 'browser'
         ? `POST ${window.location.origin}/api/endpoints/heartbeat  # {"endpointId":"${ep.id}","cpu":24,"ram":42,"disk":55}`
         : `octaguard-agent --server ${window.location.origin} --host ${ep.hostname} --ip ${ep.ip} --enroll`;
     void navigator.clipboard.writeText(cmd);
     setCopiedId(ep.id);
-    onToast("Copied enrollment / heartbeat command", "success");
+    onToast('Copied enrollment / heartbeat command', 'success');
     window.setTimeout(() => setCopiedId(null), 1800);
   };
 
@@ -186,44 +174,81 @@ export function EndpointsModule({
             Endpoint Fleet &amp; Vulnerability Scanner
           </h1>
           <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
-            Windows, macOS &amp; Linux telemetry · LAN Static IPs, MAC IDs,
-            Browser Probes &amp; privilege-split Go agents
+            Windows, macOS &amp; Linux telemetry · LAN Static IPs, MAC IDs, Browser Probes &amp; privilege-split Go agents
           </p>
         </div>
 
         {canManage && (
-          <button
-            type="button"
-            onClick={onAddEndpoint}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-sm"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add Static Endpoint</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onBulkImport}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] hover:border-[#10B981] text-slate-800 dark:text-[#F3F4F6] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+            >
+              <Upload className="w-4 h-4 text-[#10B981]" />
+              <span>Bulk Import</span>
+            </button>
+            <button
+              type="button"
+              onClick={onAddEndpoint}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-sm"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Static Endpoint</span>
+            </button>
+          </div>
         )}
       </div>
 
       {/* Filter bar */}
       <section className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#232B35] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B0E11] w-fit">
-            {(["all", "windows", "darwin", "linux"] as const).map((os) => (
-              <button
-                key={os}
-                type="button"
-                onClick={() => setOsFilter(os)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                  osFilter === os
-                    ? "bg-white dark:bg-[#14191F] text-slate-900 dark:text-white shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                }`}
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#232B35] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B0E11] w-fit">
+              {(['all', 'windows', 'darwin', 'linux'] as const).map((os) => (
+                <button
+                  key={os}
+                  type="button"
+                  onClick={() => setOsFilter(os)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+                    osFilter === os
+                      ? 'bg-white dark:bg-[#14191F] text-slate-900 dark:text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {os === 'all' ? 'All OS' : osLabel(os)}
+                </button>
+              ))}
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-1 text-[11px]">
+              <Activity className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+              <span className="text-slate-500 dark:text-[#9CA3AF]">Probe:</span>
+              <select
+                value={probeMethod}
+                onChange={(e) => setProbeMethod(e.target.value as 'simulated' | 'tcp' | 'icmp')}
+                aria-label="LAN probe mode"
+                className="bg-transparent font-mono font-semibold text-slate-800 dark:text-[#F3F4F6] focus:outline-none cursor-pointer"
               >
-                {os === "all" ? "All OS" : osLabel(os)}
-              </button>
-            ))}
+                <option value="simulated">Simulated</option>
+                <option value="tcp">TCP Socket</option>
+                <option value="icmp">ICMP Ping</option>
+              </select>
+              {probeMethod === 'tcp' && (
+                <input
+                  type="number"
+                  min={1}
+                  max={65535}
+                  value={probePort}
+                  onChange={(e) => setProbePort(Math.max(1, Math.min(65535, Number(e.target.value) || 443)))}
+                  aria-label="TCP probe port"
+                  className="w-16 rounded border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] px-1.5 py-0.5 font-mono text-[11px] text-slate-900 dark:text-[#F3F4F6] tabular-nums"
+                />
+              )}
+            </div>
           </div>
 
-          <div className="relative w-full sm:w-64">
+          <div className="relative w-full lg:w-64">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
@@ -249,9 +274,7 @@ export function EndpointsModule({
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-[#232B35]">
               {filtered.map((ep) => {
-                const epVulns = vulnerabilities.filter(
-                  (v) => v.endpointId === ep.id && !v.resolved,
-                );
+                const epVulns = vulnerabilities.filter((v) => v.endpointId === ep.id && !v.resolved);
                 return (
                   <tr
                     key={ep.id}
@@ -264,7 +287,7 @@ export function EndpointsModule({
                         <div>
                           <div className="font-mono font-semibold text-slate-900 dark:text-[#F3F4F6] inline-flex items-center gap-1.5 flex-wrap">
                             <span>{ep.hostname}</span>
-                            {ep.connectionMode === "browser" ? (
+                            {ep.connectionMode === 'browser' ? (
                               <span className="font-sans text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-[#F59E0B]/15 text-[#F59E0B] inline-flex items-center gap-0.5">
                                 <Globe className="w-2.5 h-2.5" />
                                 Browser
@@ -274,65 +297,49 @@ export function EndpointsModule({
                                 Static
                               </span>
                             ) : null}
-                            {typeof ep.lastProbeLatencyMs === "number" &&
-                              ep.status !== "offline" && (
-                                <span className="font-mono text-[9.5px] text-slate-400 dark:text-[#9CA3AF] tabular-nums">
-                                  {ep.lastProbeLatencyMs}ms
-                                </span>
-                              )}
+                            {typeof ep.lastProbeLatencyMs === 'number' && ep.status !== 'offline' && (
+                              <span className="font-mono text-[9.5px] text-slate-400 dark:text-[#9CA3AF] tabular-nums">
+                                {ep.lastProbeLatencyMs}ms
+                              </span>
+                            )}
                           </div>
                           <div className="text-[11px] font-mono text-slate-500 dark:text-[#9CA3AF] tabular-nums">
                             {ep.ip} · {ep.mac}
                           </div>
                           <div className="text-[10.5px] text-slate-500 dark:text-[#9CA3AF]">
-                            {ep.loggedInUser}
-                            {ep.department ? ` · ${ep.department}` : ""}
+                            {ep.loggedInUser}{ep.department ? ` · ${ep.department}` : ''}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td className="px-5 py-3">
-                      <div className="text-slate-900 dark:text-slate-100">
-                        {ep.osVersion}
-                      </div>
+                      <div className="text-slate-900 dark:text-slate-100">{ep.osVersion}</div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                        {ep.diskEncrypted ? ep.encryptionType : "Unencrypted"} ·
-                        FW {ep.firewallEnabled ? "On" : "Off"}
+                        {ep.diskEncrypted ? ep.encryptionType : 'Unencrypted'} · FW {ep.firewallEnabled ? 'On' : 'Off'}
                       </div>
                     </td>
                     <td className="px-5 py-3 font-medium capitalize">
                       <span
                         className={
-                          ep.status === "online"
-                            ? "text-[#10B981] dark:text-[#34D399]"
-                            : ep.status === "isolated"
-                              ? "text-[#F97316] dark:text-[#F97316]"
-                              : "text-slate-500 dark:text-slate-400"
+                          ep.status === 'online'
+                            ? 'text-[#10B981] dark:text-[#34D399]'
+                            : ep.status === 'isolated'
+                              ? 'text-[#F97316] dark:text-[#F97316]'
+                              : 'text-slate-500 dark:text-slate-400'
                         }
                       >
                         {ep.status}
                       </span>
                     </td>
                     <td className="px-5 py-3 font-mono text-slate-700 dark:text-slate-300 tabular-nums">
-                      {ep.status === "offline"
-                        ? "—"
-                        : `${ep.cpu}% · ${ep.ram}% · ${ep.disk}%`}
+                      {ep.status === 'offline' ? '—' : `${ep.cpu}% · ${ep.ram}% · ${ep.disk}%`}
                     </td>
                     <td className="px-5 py-3 font-mono tabular-nums">
-                      <span
-                        className={
-                          epVulns.length > 0
-                            ? "text-[#F97316] dark:text-[#F97316] font-semibold"
-                            : "text-[#10B981] dark:text-[#34D399]"
-                        }
-                      >
+                      <span className={epVulns.length > 0 ? 'text-[#F97316] dark:text-[#F97316] font-semibold' : 'text-[#10B981] dark:text-[#34D399]'}>
                         {epVulns.length}
                       </span>
                     </td>
-                    <td
-                      className="px-5 py-3 text-right"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    <td className="px-5 py-3 text-right" onClick={(e) => e.stopPropagation()}>
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -378,17 +385,15 @@ export function EndpointsModule({
                         >
                           Control
                         </button>
-                        {canManage &&
-                          (ep.isStaticManual ||
-                            ep.connectionMode === "browser") &&
-                          (confirmDeleteId === ep.id ? (
+                        {canManage && (ep.isStaticManual || ep.connectionMode === 'browser') && (
+                          confirmDeleteId === ep.id ? (
                             <button
                               type="button"
                               disabled={busyDeleteId === ep.id}
                               onClick={() => void handleDeleteEndpoint(ep)}
                               className="px-2 py-1.5 rounded-md bg-[#F97316] text-[#0B0E11] font-semibold text-[10.5px] cursor-pointer disabled:opacity-50"
                             >
-                              {busyDeleteId === ep.id ? "..." : "Confirm"}
+                              {busyDeleteId === ep.id ? '...' : 'Confirm'}
                             </button>
                           ) : (
                             <button
@@ -399,7 +404,8 @@ export function EndpointsModule({
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
-                          ))}
+                          )
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -425,40 +431,29 @@ export function EndpointsModule({
         </div>
         <div className="divide-y divide-slate-100 dark:divide-[#232B35]">
           {vulnerabilities.map((v) => (
-            <div
-              key={v.id}
-              className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-            >
+            <div key={v.id} className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
                     className={`font-semibold uppercase tracking-wide text-[10.5px] ${
                       v.resolved
-                        ? "text-[#10B981] dark:text-[#34D399]"
-                        : v.severity === "critical"
-                          ? "text-[#F97316] dark:text-[#F97316]"
-                          : v.severity === "high"
-                            ? "text-[#F59E0B] dark:text-[#F59E0B]"
-                            : "text-[#10B981] dark:text-[#34D399]"
+                        ? 'text-[#10B981] dark:text-[#34D399]'
+                        : v.severity === 'critical'
+                          ? 'text-[#F97316] dark:text-[#F97316]'
+                          : v.severity === 'high'
+                            ? 'text-[#F59E0B] dark:text-[#F59E0B]'
+                            : 'text-[#10B981] dark:text-[#34D399]'
                     }`}
                   >
-                    {v.resolved ? "Resolved" : v.severity}
+                    {v.resolved ? 'Resolved' : v.severity}
                   </span>
                   <span className="text-slate-300 dark:text-slate-700">·</span>
-                  <span className="font-mono text-slate-700 dark:text-slate-300">
-                    {v.cveId}
-                  </span>
+                  <span className="font-mono text-slate-700 dark:text-slate-300">{v.cveId}</span>
                   <span className="text-slate-300 dark:text-slate-700">·</span>
-                  <span className="font-mono text-slate-500 dark:text-slate-400">
-                    {v.endpointHostname}
-                  </span>
+                  <span className="font-mono text-slate-500 dark:text-slate-400">{v.endpointHostname}</span>
                 </div>
-                <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                  {v.title}
-                </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  {v.remediationTip}
-                </p>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white">{v.title}</div>
+                <p className="text-xs text-slate-600 dark:text-slate-400">{v.remediationTip}</p>
                 <div className="pt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">
                   <Terminal className="w-3 h-3 inline mr-1.5 text-[#10B981]" />
                   {v.remediationCmd}
@@ -478,7 +473,7 @@ export function EndpointsModule({
                     onClick={() => handleRemediate(v)}
                     className="px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#10B981] to-[#34D399] text-[#0B0E11] text-xs font-semibold hover:opacity-95 disabled:opacity-60 cursor-pointer whitespace-nowrap"
                   >
-                    {busyVulnId === v.id ? "Applying..." : "1-Click Remediate"}
+                    {busyVulnId === v.id ? 'Applying...' : '1-Click Remediate'}
                   </button>
                 )}
               </div>
@@ -492,9 +487,9 @@ export function EndpointsModule({
         {selectedEp && (
           <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]">
             <motion.aside
-              initial={{ x: "100%" }}
+              initial={{ x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
+              exit={{ x: '100%' }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="w-full max-w-xl h-full bg-white dark:bg-[#14191F] border-l border-slate-200 dark:border-[#232B35] flex flex-col shadow-2xl"
             >
@@ -504,8 +499,7 @@ export function EndpointsModule({
                     {selectedEp.hostname}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {selectedEp.osVersion} · {selectedEp.ip} · Agent{" "}
-                    {selectedEp.agentVersion}
+                    {selectedEp.osVersion} · {selectedEp.ip} · Agent {selectedEp.agentVersion}
                   </p>
                 </div>
                 <button
@@ -522,31 +516,17 @@ export function EndpointsModule({
                 {/* Hardware Telemetry */}
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    {
-                      label: "CPU Load",
-                      value: `${selectedEp.cpu}%`,
-                      icon: Cpu,
-                    },
-                    {
-                      label: "Memory",
-                      value: `${selectedEp.ram}%`,
-                      icon: ShieldCheck,
-                    },
-                    {
-                      label: "Disk Used",
-                      value: `${selectedEp.disk}%`,
-                      icon: HardDrive,
-                    },
+                    { label: 'CPU Load', value: `${selectedEp.cpu}%`, icon: Cpu },
+                    { label: 'Memory', value: `${selectedEp.ram}%`, icon: ShieldCheck },
+                    { label: 'Disk Used', value: `${selectedEp.disk}%`, icon: HardDrive },
                   ].map((m) => (
                     <div
                       key={m.label}
                       className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3.5 bg-slate-50 dark:bg-[#0B0E11]"
                     >
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                        {m.label}
-                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">{m.label}</div>
                       <div className="font-mono text-lg font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
-                        {selectedEp.status === "offline" ? "—" : m.value}
+                        {selectedEp.status === 'offline' ? '—' : m.value}
                       </div>
                     </div>
                   ))}
@@ -555,58 +535,41 @@ export function EndpointsModule({
                 {/* Posture Matrix */}
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3 flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      Encryption
-                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">Encryption</span>
                     <span className="font-medium text-slate-900 dark:text-white inline-flex items-center gap-1">
                       <Lock className="w-3 h-3 text-[#10B981]" />
                       {selectedEp.encryptionType}
                     </span>
                   </div>
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3 flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      Privilege Split
-                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">Privilege Split</span>
                     <span className="font-medium text-[#10B981] dark:text-[#34D399]">
-                      {selectedEp.privilegeSplitActive
-                        ? "Active (Parent/Worker)"
-                        : "Disabled"}
+                      {selectedEp.privilegeSplitActive ? 'Active (Parent/Worker)' : 'Disabled'}
                     </span>
                   </div>
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3 flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      Firewall
-                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">Firewall</span>
                     <span className="font-medium text-slate-900 dark:text-white">
-                      {selectedEp.firewallEnabled ? "Enabled" : "Disabled"}
+                      {selectedEp.firewallEnabled ? 'Enabled' : 'Disabled'}
                     </span>
                   </div>
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3 flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      Defender / AV
-                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">Defender / AV</span>
                     <span className="font-medium text-slate-900 dark:text-white capitalize">
                       {selectedEp.antivirusStatus}
                     </span>
                   </div>
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3 flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      MAC ID
-                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">MAC ID</span>
                     <span className="font-mono text-[11px] text-slate-900 dark:text-white tabular-nums">
                       {selectedEp.mac}
                     </span>
                   </div>
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3 flex items-center justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      Mode / Latency
-                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">Mode / Latency</span>
                     <span className="font-mono text-[11px] text-[#34D399] capitalize tabular-nums">
-                      {selectedEp.connectionMode ??
-                        (selectedEp.isStaticManual ? "static" : "agent")}
-                      {typeof selectedEp.lastProbeLatencyMs === "number"
-                        ? ` · ${selectedEp.lastProbeLatencyMs}ms`
-                        : ""}
+                      {selectedEp.connectionMode ?? (selectedEp.isStaticManual ? 'static' : 'agent')}
+                      {typeof selectedEp.lastProbeLatencyMs === 'number' ? ` · ${selectedEp.lastProbeLatencyMs}ms` : ''}
                     </span>
                   </div>
                 </div>
@@ -615,9 +578,7 @@ export function EndpointsModule({
                 <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3.5 space-y-2.5 text-xs">
                   {selectedEp.notes && (
                     <div className="text-slate-600 dark:text-[#9CA3AF]">
-                      <span className="font-semibold text-slate-800 dark:text-[#F3F4F6]">
-                        Notes:{" "}
-                      </span>
+                      <span className="font-semibold text-slate-800 dark:text-[#F3F4F6]">Notes: </span>
                       {selectedEp.notes}
                     </div>
                   )}
@@ -629,11 +590,7 @@ export function EndpointsModule({
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#10B981]/35 text-[#10B981] hover:bg-[#10B981]/10 font-medium cursor-pointer disabled:opacity-50"
                     >
                       <Activity className="w-3.5 h-3.5" />
-                      <span>
-                        {busyProbeId === selectedEp.id
-                          ? "Probing..."
-                          : "Test Probe"}
-                      </span>
+                      <span>{busyProbeId === selectedEp.id ? 'Probing...' : 'Test Probe'}</span>
                     </button>
                     {canManage && (
                       <button
@@ -650,21 +607,12 @@ export function EndpointsModule({
                       onClick={() => handleCopyCommand(selectedEp)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] text-slate-700 dark:text-[#F3F4F6] hover:border-[#10B981] font-medium cursor-pointer"
                     >
-                      {copiedId === selectedEp.id ? (
-                        <Check className="w-3.5 h-3.5 text-[#10B981]" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                      <span>
-                        {selectedEp.connectionMode === "browser"
-                          ? "Copy Heartbeat API"
-                          : "Copy Enroll Cmd"}
-                      </span>
+                      {copiedId === selectedEp.id ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{selectedEp.connectionMode === 'browser' ? 'Copy Heartbeat API' : 'Copy Enroll Cmd'}</span>
                     </button>
                   </div>
                   <div className="font-mono text-[10px] text-slate-500 dark:text-[#9CA3AF]">
-                    Last heartbeat:{" "}
-                    {new Date(selectedEp.lastHeartbeatAt).toLocaleString()}
+                    Last heartbeat: {new Date(selectedEp.lastHeartbeatAt).toLocaleString()}
                   </div>
                 </div>
 
@@ -680,36 +628,26 @@ export function EndpointsModule({
                   </div>
                   <div className="rounded-lg border border-slate-200 dark:border-[#232B35] divide-y divide-slate-100 dark:divide-[#232B35]">
                     {selectedEp.processes.map((proc) => (
-                      <div
-                        key={proc.pid}
-                        className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs"
-                      >
+                      <div key={proc.pid} className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
                         <div className="min-w-0">
                           <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 truncate">
-                            {proc.name}{" "}
+                            {proc.name}{' '}
                             {proc.suspicious && (
-                              <span className="text-[#F97316] text-[10.5px] font-sans ml-1">
-                                Suspicious
-                              </span>
+                              <span className="text-[#F97316] text-[10.5px] font-sans ml-1">Suspicious</span>
                             )}
                           </div>
                           <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-                            PID {proc.pid} · {proc.user} · {proc.cpu}% CPU ·{" "}
-                            {proc.memoryMb} MB
+                            PID {proc.pid} · {proc.user} · {proc.cpu}% CPU · {proc.memoryMb} MB
                           </div>
                         </div>
                         <button
                           type="button"
                           disabled={busyPid === proc.pid}
-                          onClick={() =>
-                            handleKillProcess(selectedEp, proc.pid, proc.name)
-                          }
+                          onClick={() => handleKillProcess(selectedEp, proc.pid, proc.name)}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#F97316]/30 text-[#F97316] dark:text-[#F97316] hover:bg-[#F97316]/10 text-[11px] font-medium cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-3 h-3" />
-                          <span>
-                            {busyPid === proc.pid ? "Killing" : "Kill"}
-                          </span>
+                          <span>{busyPid === proc.pid ? 'Killing' : 'Kill'}</span>
                         </button>
                       </div>
                     ))}
@@ -724,8 +662,7 @@ export function EndpointsModule({
                 {/* Endpoint Vulnerabilities */}
                 <div>
                   <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3">
-                    Device Findings (
-                    {selectedVulns.filter((v) => !v.resolved).length} open)
+                    Device Findings ({selectedVulns.filter((v) => !v.resolved).length} open)
                   </h3>
                   <div className="space-y-2.5">
                     {selectedVulns.map((v) => (
@@ -734,22 +671,12 @@ export function EndpointsModule({
                         className="rounded-lg border border-slate-200 dark:border-[#232B35] p-3.5 text-xs space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-semibold text-slate-900 dark:text-white">
-                            {v.cveId}
-                          </span>
-                          <span
-                            className={
-                              v.resolved
-                                ? "text-[#10B981] dark:text-[#34D399]"
-                                : "text-[#F97316] dark:text-[#F97316] capitalize"
-                            }
-                          >
-                            {v.resolved ? "Resolved" : v.severity}
+                          <span className="font-mono font-semibold text-slate-900 dark:text-white">{v.cveId}</span>
+                          <span className={v.resolved ? 'text-[#10B981] dark:text-[#34D399]' : 'text-[#F97316] dark:text-[#F97316] capitalize'}>
+                            {v.resolved ? 'Resolved' : v.severity}
                           </span>
                         </div>
-                        <p className="text-slate-600 dark:text-slate-300">
-                          {v.title}
-                        </p>
+                        <p className="text-slate-600 dark:text-slate-300">{v.title}</p>
                         {!v.resolved && (
                           <button
                             type="button"
@@ -763,9 +690,7 @@ export function EndpointsModule({
                       </div>
                     ))}
                     {selectedVulns.length === 0 && (
-                      <div className="text-xs text-slate-500 dark:text-slate-400">
-                        No findings on this endpoint.
-                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">No findings on this endpoint.</div>
                     )}
                   </div>
                 </div>

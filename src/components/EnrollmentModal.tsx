@@ -236,6 +236,34 @@ export function EnrollmentModal({ open, onClose, organizations, activeOrgId }: P
                             {tokenInfo.commands[osTab]}
                           </pre>
                         </div>
+
+                        {/* Zero-install /enroll PWA Portal & Chrome/Edge MV3 Extension */}
+                        <div className="mt-4 rounded-lg border border-[#10B981]/30 bg-[#10B981]/5 p-4 space-y-2.5 text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                              Zero-Install Browser Enrollment &amp; MV3 Extension
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                copyText(
+                                  `${window.location.origin}/enroll?token=${encodeURIComponent(tokenInfo.token ?? '')}`,
+                                  'enroll-url',
+                                )
+                              }
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#10B981]/40 text-[11px] font-medium text-[#10B981] dark:text-[#34D399] hover:bg-[#10B981]/10 cursor-pointer"
+                            >
+                              {copiedKey === 'enroll-url' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                              <span>{copiedKey === 'enroll-url' ? 'Link Copied' : 'Copy /enroll Link'}</span>
+                            </button>
+                          </div>
+                          <div className="font-mono text-[11px] text-[#10B981] dark:text-[#34D399] break-all">
+                            {window.location.origin}/enroll?token={encodeURIComponent(tokenInfo.token ?? '')}
+                          </div>
+                          <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                            Share this link with remote or Chromebook users to pair without installing a native binary, install the OctaGuard PWA, and download the Chrome/Edge Manifest V3 phishing blocker.
+                          </p>
+                        </div>
                       </div>
                     </div>
                   ) : (
