@@ -250,16 +250,6 @@ Instead of cluttered legacy sidebars, OctaGuard delivers a full-viewport command
 
 ---
 
-## Demo Credentials
-
-The login screen features **1-click autofill** buttons for instant client demos:
-
-| Role                         | Email                 | Password         | Scope                 |
-| :--------------------------- | :-------------------- | :--------------- | :-------------------- |
-| **Super Admin (Octesy SOC)** | `admin@octesy.com`    | `OctaGuard@2026` | All organizations     |
-| **Company IT Manager**       | `it@dhakafintech.com` | `ClientPass@123` | Dhaka FinTech Ltd.    |
-| **Home / Pro User**          | `home@octaguard.io`   | `HomeSafe@123`   | Personal Home Network |
-
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
 <div align="center">
