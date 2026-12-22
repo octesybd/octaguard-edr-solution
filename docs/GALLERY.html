@@ -1,218 +1,481 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OctaGuard — Interactive Screenshot Gallery</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0B0E11;
-      --surface: #14191F;
-      --border: #232B35;
-      --emerald: #10B981;
-      --mint: #34D399;
-      --amber: #F59E0B;
-      --orange: #F97316;
-      --text: #F3F4F6;
-      --muted: #9CA3AF;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 80% 0%, rgba(16,185,129,0.12), transparent 40%), var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 28px 20px 48px;
-      font-variant-numeric: tabular-nums;
-    }
-    .mono { font-family: 'IBM Plex Mono', monospace; }
-    .wrap { max-width: 1220px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 16px; margin-bottom: 22px;
-    }
-    .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mint); font-weight: 700; }
-    h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
-    h1 span { color: var(--emerald); }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600;
-      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); cursor: pointer; transition: 0.16s;
-    }
-    .btn:hover { border-color: var(--mint); color: var(--mint); }
-    .btn-primary { background: var(--emerald); color: #0B0E11; border-color: var(--emerald); }
-    .btn-primary:hover { background: var(--mint); color: #0B0E11; }
-    .stage {
-      border: 1px solid var(--border); background: var(--surface); border-radius: 22px;
-      overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.62); position: relative;
-    }
-    .viewport {
-      position: relative; aspect-ratio: 16 / 9; background: #070A0D;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .viewport img {
-      width: 100%; height: 100%; object-fit: contain;
-      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: zoom-in;
-    }
-    .nav-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(11,14,17,0.78); color: var(--text); backdrop-filter: blur(10px);
-      font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: 0.18s; z-index: 5;
-    }
-    .nav-arrow:hover { background: var(--emerald); color: #0B0E11; border-color: var(--emerald); }
-    .prev { left: 16px; }
-    .next { right: 16px; }
-    .progress-bar { height: 3px; background: var(--border); width: 100%; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--mint)); transition: width 0.35s ease; }
-    .caption {
-      padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .badge {
-      font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.1em;
-      background: rgba(16,185,129,0.15); color: var(--mint); border: 1px solid rgba(16,185,129,0.35);
-    }
-    .badge.amber { background: rgba(245,158,11,0.14); color: var(--amber); border-color: rgba(245,158,11,0.35); }
-    .badge.orange { background: rgba(249,115,22,0.14); color: var(--orange); border-color: rgba(249,115,22,0.35); }
-    .caption h2 { font-size: 18px; font-weight: 700; margin-top: 6px; }
-    .caption p { font-size: 13px; color: var(--muted); max-width: 780px; margin-top: 4px; line-height: 1.5; }
-    .counter { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
-    .counter strong { color: var(--mint); }
-    .thumbs {
-      margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
-    }
-    .thumb {
-      border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px;
-      padding: 4px; cursor: pointer; transition: 0.16s; text-align: left;
-    }
-    .thumb:hover { border-color: rgba(52,211,153,0.55); transform: translateY(-2px); }
-    .thumb.active { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
-    .thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; background: #070A0D; }
-    .thumb span { display: block; font-size: 10px; color: var(--muted); margin-top: 5px; padding: 0 3px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .thumb.active span { color: var(--mint); font-weight: 700; }
-    /* Fullscreen Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; background: rgba(7,10,13,0.94); backdrop-filter: blur(12px);
-      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--border); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="eyebrow mono">OctaGuard · Powered by Octesy</div>
-        <h1>Interactive <span>Screenshot Gallery</span></h1>
-      </div>
-      <div class="controls">
-        <button class="btn" id="prevBtn">← Prev</button>
-        <button class="btn btn-primary" id="autoBtn">▶ Autoplay</button>
-        <button class="btn" id="nextBtn">Next →</button>
-      </div>
-    </header>
-
-    <div class="stage">
-      <div class="viewport">
-        <button class="nav-arrow prev" id="arrowPrev" aria-label="Previous slide">‹</button>
-        <img id="mainImg" src="../public/screenshots/1.png" alt="OctaGuard screenshot" />
-        <button class="nav-arrow next" id="arrowNext" aria-label="Next slide">›</button>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="caption">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OctaGuard — Interactive Screenshot Gallery</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0e11;
+        --surface: #14191f;
+        --border: #232b35;
+        --emerald: #10b981;
+        --mint: #34d399;
+        --amber: #f59e0b;
+        --orange: #f97316;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background:
+          radial-gradient(
+            circle at 80% 0%,
+            rgba(16, 185, 129, 0.12),
+            transparent 40%
+          ),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 28px 20px 48px;
+        font-variant-numeric: tabular-nums;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .wrap {
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--mint);
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-top: 2px;
+      }
+      h1 span {
+        color: var(--emerald);
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        transition: 0.16s;
+      }
+      .btn:hover {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      .btn-primary {
+        background: var(--emerald);
+        color: #0b0e11;
+        border-color: var(--emerald);
+      }
+      .btn-primary:hover {
+        background: var(--mint);
+        color: #0b0e11;
+      }
+      .stage {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+        position: relative;
+      }
+      .viewport {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #070a0d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .viewport img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition:
+          opacity 0.35s ease,
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: zoom-in;
+      }
+      .nav-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(11, 14, 17, 0.78);
+        color: var(--text);
+        backdrop-filter: blur(10px);
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.18s;
+        z-index: 5;
+      }
+      .nav-arrow:hover {
+        background: var(--emerald);
+        color: #0b0e11;
+        border-color: var(--emerald);
+      }
+      .prev {
+        left: 16px;
+      }
+      .next {
+        right: 16px;
+      }
+      .progress-bar {
+        height: 3px;
+        background: var(--border);
+        width: 100%;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--emerald), var(--mint));
+        transition: width 0.35s ease;
+      }
+      .caption {
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .badge {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--mint);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      .badge.amber {
+        background: rgba(245, 158, 11, 0.14);
+        color: var(--amber);
+        border-color: rgba(245, 158, 11, 0.35);
+      }
+      .badge.orange {
+        background: rgba(249, 115, 22, 0.14);
+        color: var(--orange);
+        border-color: rgba(249, 115, 22, 0.35);
+      }
+      .caption h2 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-top: 6px;
+      }
+      .caption p {
+        font-size: 13px;
+        color: var(--muted);
+        max-width: 780px;
+        margin-top: 4px;
+        line-height: 1.5;
+      }
+      .counter {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .counter strong {
+        color: var(--mint);
+      }
+      .thumbs {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 10px;
+      }
+      .thumb {
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 4px;
+        cursor: pointer;
+        transition: 0.16s;
+        text-align: left;
+      }
+      .thumb:hover {
+        border-color: rgba(52, 211, 153, 0.55);
+        transform: translateY(-2px);
+      }
+      .thumb.active {
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      }
+      .thumb img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+        background: #070a0d;
+      }
+      .thumb span {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 5px;
+        padding: 0 3px 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .thumb.active span {
+        color: var(--mint);
+        font-weight: 700;
+      }
+      /* Fullscreen Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 10, 13, 0.94);
+        backdrop-filter: blur(12px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 50;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox img {
+        max-width: 96vw;
+        max-height: 92vh;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
         <div>
-          <span class="badge" id="slideTag">OBSERVE</span>
-          <h2 id="slideTitle">Command Console Dashboard &amp; Live Alert Banner</h2>
-          <p id="slideDesc"></p>
+          <div class="eyebrow mono">OctaGuard · Powered by Octesy</div>
+          <h1>Interactive <span>Screenshot Gallery</span></h1>
         </div>
-        <div class="counter"><strong id="slideIdx">01</strong> / 10</div>
+        <div class="controls">
+          <button class="btn" id="prevBtn">← Prev</button>
+          <button class="btn btn-primary" id="autoBtn">▶ Autoplay</button>
+          <button class="btn" id="nextBtn">Next →</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="viewport">
+          <button
+            class="nav-arrow prev"
+            id="arrowPrev"
+            aria-label="Previous slide"
+          >
+            ‹
+          </button>
+          <img
+            id="mainImg"
+            src="../public/screenshots/1.png"
+            alt="OctaGuard screenshot"
+          />
+          <button class="nav-arrow next" id="arrowNext" aria-label="Next slide">
+            ›
+          </button>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="caption">
+          <div>
+            <span class="badge" id="slideTag">OBSERVE</span>
+            <h2 id="slideTitle">
+              Command Console Dashboard &amp; Live Alert Banner
+            </h2>
+            <p id="slideDesc"></p>
+          </div>
+          <div class="counter"><strong id="slideIdx">01</strong> / 10</div>
+        </div>
       </div>
+
+      <div class="thumbs" id="thumbs"></div>
     </div>
 
-    <div class="thumbs" id="thumbs"></div>
-  </div>
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+      <img id="lightboxImg" src="" alt="Full resolution preview" />
+    </div>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" src="" alt="Full resolution preview" />
-  </div>
+    <script>
+      const slides = [
+        {
+          n: 1,
+          tag: "OBSERVE",
+          tone: "",
+          title: "Command Console Dashboard & Live Alert Banner",
+          desc: "Real-time XDR posture dashboard with active Zero-Trust USB alert banner, interactive 24-hour event telemetry wave, Incident Risk breakdown, CVEs Found, Latest CVEs, and live Endpoint Status cards.",
+        },
+        {
+          n: 2,
+          tag: "NAVIGATION",
+          tone: "",
+          title: "Floating Command Dock & Hover Sub-Menu",
+          desc: "Sleek bottom Floating Command Dock replacing traditional sidebars and top bars—hovering any icon reveals an unclipped label and glassmorphic sub-menu flyout for instant navigation.",
+        },
+        {
+          n: 3,
+          tag: "OBSERVE",
+          tone: "",
+          title: "Network Infrastructure Map & Rogue Device Scanner",
+          desc: "Live LAN/TCP topology map centered on the OctaGuard hub paired with a discovered device inventory displaying IPs, MAC addresses, vendors, open ports, and rogue alerts.",
+        },
+        {
+          n: 4,
+          tag: "PROTECT",
+          tone: "",
+          title: "Endpoint Fleet & Vulnerability Scanner",
+          desc: "Multi-OS endpoint table (Windows, macOS & Linux) tracking LAN Static IPs, MAC IDs, encryption, firewall state, CPU/RAM/Disk metrics, open CVEs, and inline Probe, Edit, Warn & Control actions.",
+        },
+        {
+          n: 5,
+          tag: "RESPOND",
+          tone: "orange",
+          title: "Malware, Ransomware & Brute Force Defense",
+          desc: "Threat defense dashboard monitoring ransomware shields, quarantined malware actions, failed authentication spikes, and brute-force indicator logs across protected hosts.",
+        },
+        {
+          n: 6,
+          tag: "RESPOND",
+          tone: "orange",
+          title: "Remote PC Control & Emergency Containment",
+          desc: "Replay-resistant HMAC-SHA256 remote operations panel supporting network isolation/reconnect, screen lock, scheduled restart/shutdown countdowns, and live process termination.",
+        },
+        {
+          n: 7,
+          tag: "PROTECT",
+          tone: "",
+          title: "Register LAN / Static Endpoint Modal",
+          desc: "Manual device onboarding & editor modal supporting LAN Static, Go Agent, and Browser Probe modes with Hostname, Static IPv4, optional auto-generated MAC ID, OS, user, and VLAN.",
+        },
+        {
+          n: 8,
+          tag: "GOVERN",
+          tone: "amber",
+          title: "Audit Chain & Multi-Format Reports Studio",
+          desc: "Compliance hub generating 7 distinct reports in Excel (.xlsx), PDF (.pdf), and PowerPoint (.pptx), plus an append-only SHA-256 hash-chained audit ledger with integrity verification.",
+        },
+        {
+          n: 9,
+          tag: "NAVIGATION",
+          tone: "",
+          title: "OctaGuard Command Matrix (⌘G Launcher)",
+          desc: "Full-viewport 4-domain Bento matrix (Observe, Protect, Respond, Govern) organizing all 14 security modules alongside instant tactical actions.",
+        },
+        {
+          n: 10,
+          tag: "PROTECT",
+          tone: "",
+          title: "Real-Time Web Screening & Webpage Blocker",
+          desc: "DNS/hosts rule engine with toggleable threat category feeds, SSRF-safe static URL phishing reputation scanner, and live blocked-domain rule management table.",
+        },
+      ];
+      let idx = 0;
+      let timer = null;
+      const mainImg = document.getElementById("mainImg");
+      const slideTitle = document.getElementById("slideTitle");
+      const slideDesc = document.getElementById("slideDesc");
+      const slideTag = document.getElementById("slideTag");
+      const slideIdx = document.getElementById("slideIdx");
+      const progressFill = document.getElementById("progressFill");
+      const thumbs = document.getElementById("thumbs");
+      const autoBtn = document.getElementById("autoBtn");
 
-  <script>
-    const slides = [
-      { n: 1, tag: 'OBSERVE', tone: '', title: 'Command Console Dashboard & Live Alert Banner', desc: 'Real-time XDR posture dashboard with active Zero-Trust USB alert banner, interactive 24-hour event telemetry wave, Incident Risk breakdown, CVEs Found, Latest CVEs, and live Endpoint Status cards.' },
-      { n: 2, tag: 'NAVIGATION', tone: '', title: 'Floating Command Dock & Hover Sub-Menu', desc: 'Sleek bottom Floating Command Dock replacing traditional sidebars and top bars—hovering any icon reveals an unclipped label and glassmorphic sub-menu flyout for instant navigation.' },
-      { n: 3, tag: 'OBSERVE', tone: '', title: 'Network Infrastructure Map & Rogue Device Scanner', desc: 'Live LAN/TCP topology map centered on the OctaGuard hub paired with a discovered device inventory displaying IPs, MAC addresses, vendors, open ports, and rogue alerts.' },
-      { n: 4, tag: 'PROTECT', tone: '', title: 'Endpoint Fleet & Vulnerability Scanner', desc: 'Multi-OS endpoint table (Windows, macOS & Linux) tracking LAN Static IPs, MAC IDs, encryption, firewall state, CPU/RAM/Disk metrics, open CVEs, and inline Probe, Edit, Warn & Control actions.' },
-      { n: 5, tag: 'RESPOND', tone: 'orange', title: 'Malware, Ransomware & Brute Force Defense', desc: 'Threat defense dashboard monitoring ransomware shields, quarantined malware actions, failed authentication spikes, and brute-force indicator logs across protected hosts.' },
-      { n: 6, tag: 'RESPOND', tone: 'orange', title: 'Remote PC Control & Emergency Containment', desc: 'Replay-resistant HMAC-SHA256 remote operations panel supporting network isolation/reconnect, screen lock, scheduled restart/shutdown countdowns, and live process termination.' },
-      { n: 7, tag: 'PROTECT', tone: '', title: 'Register LAN / Static Endpoint Modal', desc: 'Manual device onboarding & editor modal supporting LAN Static, Go Agent, and Browser Probe modes with Hostname, Static IPv4, optional auto-generated MAC ID, OS, user, and VLAN.' },
-      { n: 8, tag: 'GOVERN', tone: 'amber', title: 'Audit Chain & Multi-Format Reports Studio', desc: 'Compliance hub generating 7 distinct reports in Excel (.xlsx), PDF (.pdf), and PowerPoint (.pptx), plus an append-only SHA-256 hash-chained audit ledger with integrity verification.' },
-      { n: 9, tag: 'NAVIGATION', tone: '', title: 'OctaGuard Command Matrix (⌘G Launcher)', desc: 'Full-viewport 4-domain Bento matrix (Observe, Protect, Respond, Govern) organizing all 14 security modules alongside instant tactical actions.' },
-      { n: 10, tag: 'PROTECT', tone: '', title: 'Real-Time Web Screening & Webpage Blocker', desc: 'DNS/hosts rule engine with toggleable threat category feeds, SSRF-safe static URL phishing reputation scanner, and live blocked-domain rule management table.' },
-    ];
-    let idx = 0;
-    let timer = null;
-    const mainImg = document.getElementById('mainImg');
-    const slideTitle = document.getElementById('slideTitle');
-    const slideDesc = document.getElementById('slideDesc');
-    const slideTag = document.getElementById('slideTag');
-    const slideIdx = document.getElementById('slideIdx');
-    const progressFill = document.getElementById('progressFill');
-    const thumbs = document.getElementById('thumbs');
-    const autoBtn = document.getElementById('autoBtn');
-
-    function render(nextIdx) {
-      idx = (nextIdx + slides.length) % slides.length;
-      const s = slides[idx];
-      mainImg.style.opacity = '0.2';
-      setTimeout(() => {
-        mainImg.src = `../public/screenshots/${s.n}.png`;
-        mainImg.style.opacity = '1';
-      }, 90);
-      slideTitle.textContent = s.title;
-      slideDesc.textContent = s.desc;
-      slideTag.textContent = s.tag;
-      slideTag.className = `badge ${s.tone}`;
-      slideIdx.textContent = String(s.n).padStart(2, '0');
-      progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
-      thumbs.querySelectorAll('.thumb').forEach((el, i) => el.classList.toggle('active', i === idx));
-    }
-
-    slides.forEach((s, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'thumb';
-      btn.innerHTML = `<img src="../public/screenshots/${s.n}.png" alt="${s.title}" /><span>${String(s.n).padStart(2, '0')} · ${s.title.split(' ')[0]}</span>`;
-      btn.onclick = () => render(i);
-      thumbs.appendChild(btn);
-    });
-
-    document.getElementById('prevBtn').onclick = document.getElementById('arrowPrev').onclick = () => render(idx - 1);
-    document.getElementById('nextBtn').onclick = document.getElementById('arrowNext').onclick = () => render(idx + 1);
-    mainImg.onclick = () => {
-      document.getElementById('lightboxImg').src = mainImg.src;
-      document.getElementById('lightbox').classList.add('open');
-    };
-    autoBtn.onclick = () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-        autoBtn.textContent = '▶ Autoplay';
-      } else {
-        timer = setInterval(() => render(idx + 1), 3500);
-        autoBtn.textContent = '❚❚ Pause';
+      function render(nextIdx) {
+        idx = (nextIdx + slides.length) % slides.length;
+        const s = slides[idx];
+        mainImg.style.opacity = "0.2";
+        setTimeout(() => {
+          mainImg.src = `../public/screenshots/${s.n}.png`;
+          mainImg.style.opacity = "1";
+        }, 90);
+        slideTitle.textContent = s.title;
+        slideDesc.textContent = s.desc;
+        slideTag.textContent = s.tag;
+        slideTag.className = `badge ${s.tone}`;
+        slideIdx.textContent = String(s.n).padStart(2, "0");
+        progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+        thumbs
+          .querySelectorAll(".thumb")
+          .forEach((el, i) => el.classList.toggle("active", i === idx));
       }
-    };
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') render(idx + 1);
-      if (e.key === 'ArrowLeft') render(idx - 1);
-      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
-    });
-    render(0);
-  </script>
-</body>
+
+      slides.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.className = "thumb";
+        btn.innerHTML = `<img src="../public/screenshots/${s.n}.png" alt="${s.title}" /><span>${String(s.n).padStart(2, "0")} · ${s.title.split(" ")[0]}</span>`;
+        btn.onclick = () => render(i);
+        thumbs.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").onclick = document.getElementById(
+        "arrowPrev",
+      ).onclick = () => render(idx - 1);
+      document.getElementById("nextBtn").onclick = document.getElementById(
+        "arrowNext",
+      ).onclick = () => render(idx + 1);
+      mainImg.onclick = () => {
+        document.getElementById("lightboxImg").src = mainImg.src;
+        document.getElementById("lightbox").classList.add("open");
+      };
+      autoBtn.onclick = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          autoBtn.textContent = "▶ Autoplay";
+        } else {
+          timer = setInterval(() => render(idx + 1), 3500);
+          autoBtn.textContent = "❚❚ Pause";
+        }
+      };
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") render(idx + 1);
+        if (e.key === "ArrowLeft") render(idx - 1);
+        if (e.key === "Escape")
+          document.getElementById("lightbox").classList.remove("open");
+      });
+      render(0);
+    </script>
+  </body>
 </html>
