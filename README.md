@@ -262,50 +262,6 @@ The login screen features **1-click autofill** buttons for instant client demos:
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
-## Local Setup (VSCode)
-
-### Prerequisites
-
-- **Node.js `20 LTS` or `22 LTS`** (with `npm 10+`)
-- **Git**
-- **Go `1.22+`** _(optional — only if compiling `agents/octaguard-agent`)_
-
-### Quick Start
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. (Optional) Configure persistent secrets
-cp .env.example .env
-
-# 3. Run unified console + Express API + WebSocket server on port 3000
-npm run dev
-```
-
-Open **http://localhost:3000** in your browser.
-
-### Verify & Build
-
-```bash
-npm run lint     # TypeScript check (tsc --noEmit)
-npm run build    # Production Vite frontend build -> dist/
-npm start        # Start server on port 3000
-```
-
-### Cross-Compile the Go Agent (Optional)
-
-```bash
-cd agents/octaguard-agent
-GOOS=windows GOARCH=amd64 go build -o dist/octaguard-agent-windows-amd64.exe .
-GOOS=darwin  GOARCH=arm64 go build -o dist/octaguard-agent-darwin-arm64 .
-GOOS=linux   GOARCH=amd64 go build -o dist/octaguard-agent-linux-amd64 .
-```
-
-> **Note:** If `firebase-applet-config.json` is excluded via `.gitignore`, place your local copy in the project root before running `npm run dev`.
-
----
-
 <div align="center">
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />

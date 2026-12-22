@@ -1,0 +1,198 @@
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FileSpreadsheet,
+  Info,
+  Keyboard,
+  Lock,
+  ShieldCheck,
+  Terminal,
+  X,
+} from "lucide-react";
+import { OctaGuardIcon } from "./OctaGuardLogo";
+
+interface AboutModalProps {
+  open: boolean;
+  onClose: () => void;
+  endpointCount: number;
+  criticalSocCount: number;
+}
+
+export const APP_VERSION =
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "2.0.0";
+
+export function AboutModal({
+  open,
+  onClose,
+  endpointCount,
+  criticalSocCount,
+}: AboutModalProps) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] shadow-2xl overflow-hidden"
+          >
+            {/* Header */}
+            <div className="px-6 py-5 border-b border-slate-200 dark:border-[#232B35] flex items-center justify-between gap-4 bg-slate-50/70 dark:bg-[#0B0E11]/60">
+              <div className="flex items-center gap-3.5">
+                <OctaGuardIcon size={44} animated />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-[#F3F4F6]">
+                      Octa<span className="text-[#10B981]">Guard</span>
+                    </h2>
+                    <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] dark:text-[#34D399] tabular-nums">
+                      v{APP_VERSION}
+                    </span>
+                  </div>
+                  <p className="text-[11.5px] text-slate-500 dark:text-[#9CA3AF]">
+                    Powered by Octesy · Multi-Tenant XDR &amp; Device Control
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close about dialog"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-[#F3F4F6] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-6 space-y-5 text-xs">
+              <p className="text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                OctaGuard unifies endpoint detection, network topology scanning,
+                Zero-Trust USB hold/allowlisting, DNS/web phishing defense,
+                signed remote containment, and compliance reporting inside a
+                zero-sidebar command console.
+              </p>
+
+              {/* Live Platform Snapshot */}
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">
+                    Version
+                  </div>
+                  <div className="font-mono text-sm font-bold text-[#10B981] dark:text-[#34D399] mt-0.5 tabular-nums">
+                    {APP_VERSION}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">
+                    Endpoints
+                  </div>
+                  <div className="font-mono text-sm font-bold text-slate-900 dark:text-[#F3F4F6] mt-0.5 tabular-nums">
+                    {endpointCount}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3">
+                  <div className="font-mono text-[10px] uppercase text-slate-400">
+                    Critical SOC
+                  </div>
+                  <div
+                    className={`font-mono text-sm font-bold mt-0.5 tabular-nums ${
+                      criticalSocCount > 0 ? "text-[#F97316]" : "text-[#10B981]"
+                    }`}
+                  >
+                    {criticalSocCount}
+                  </div>
+                </div>
+              </div>
+
+              {/* Architecture Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {[
+                  {
+                    icon: ShieldCheck,
+                    label: "14 Security Modules",
+                    sub: "Observe · Protect · Respond · Govern",
+                  },
+                  {
+                    icon: Lock,
+                    label: "SHA-256 Audit Chain",
+                    sub: "Append-only tamper-evident ledger",
+                  },
+                  {
+                    icon: Terminal,
+                    label: "Privilege-Split Go Agent",
+                    sub: "HMAC-SHA256 + nonce command signing",
+                  },
+                  {
+                    icon: FileSpreadsheet,
+                    label: "Multi-Format Reports",
+                    sub: "7 report types · XLSX, PDF & PPTX",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-[#232B35] p-3"
+                    >
+                      <Icon className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                          {item.label}
+                        </div>
+                        <div className="text-[10.5px] text-slate-500 dark:text-[#9CA3AF] mt-0.5">
+                          {item.sub}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Keyboard Shortcuts */}
+              <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50/70 dark:bg-[#0B0E11]/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-[#F3F4F6]">
+                  <Keyboard className="w-3.5 h-3.5 text-[#34D399]" />
+                  Shortcuts
+                </span>
+                <span className="font-mono text-[10.5px]">
+                  Ctrl/⌘+S Search · Ctrl/⌘+G Apps · Esc Close
+                </span>
+              </div>
+
+              {/* Version Source Note */}
+              <div className="flex items-start gap-2 text-[10.5px] text-slate-500 dark:text-[#9CA3AF]">
+                <Info className="w-3.5 h-3.5 text-[#F59E0B] shrink-0 mt-0.5" />
+                <span>
+                  Version is loaded automatically from{" "}
+                  <code className="font-mono text-[#34D399]">package.json</code>{" "}
+                  (<code className="font-mono">&quot;version&quot;</code>).
+                  Update it there and rebuild to bump the console version
+                  everywhere.
+                </span>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 py-3.5 border-t border-slate-200 dark:border-[#232B35] flex items-center justify-between text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+              <span>© {new Date().getFullYear()} Octesy</span>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-3.5 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] font-semibold cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}

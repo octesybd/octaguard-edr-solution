@@ -98,10 +98,10 @@ export default function App() {
     document.documentElement.setAttribute("data-font-vibe", fontVibe);
   }, [fontVibe]);
 
-  // Global keyboard shortcuts: Cmd/Ctrl+K (Spotlight), Cmd/Ctrl+G (Module Launcher), Escape
+  // Global keyboard shortcuts: Ctrl/Cmd+S (Global Search), Ctrl/Cmd+G (Module Launcher), Escape
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
         e.preventDefault();
         setSpotlightOpen((prev) => !prev);
         setLauncherOpen(false);
@@ -778,7 +778,7 @@ export default function App() {
             © {new Date().getFullYear()} Octesy · OctaGuard End Point Security
           </span>
           <span className="font-mono">
-            Floating Dock Mode · ⌘G Apps · ⌘K Search
+            Floating Dock Mode · Ctrl/⌘+G Apps · Ctrl/⌘+S Search
           </span>
         </footer>
       </main>

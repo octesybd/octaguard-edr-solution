@@ -431,6 +431,27 @@ interface FloatingDockProps {
   notifSlot?: React.ReactNode;
 }
 
+function useOsShortcuts(): { search: string; apps: string } {
+  const [isMac, setIsMac] = useState(false);
+
+  useEffect(() => {
+    const nav = window.navigator as Navigator & {
+      userAgentData?: { platform?: string };
+    };
+    const platform = (
+      nav.userAgentData?.platform ||
+      nav.platform ||
+      nav.userAgent ||
+      ""
+    ).toLowerCase();
+    setIsMac(platform.includes("mac"));
+  }, []);
+
+  return isMac
+    ? { search: "⌘S", apps: "⌘G" }
+    : { search: "Ctrl+S", apps: "Ctrl+G" };
+}
+
 function DockTooltipPill({
   label,
   shortcut,
@@ -459,11 +480,11 @@ function DockTooltipPill({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+      initial={{ opacity: 0, y: 4, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 4, scale: 0.96 }}
-      transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-      className={`pointer-events-none absolute bottom-full mb-3 ${alignClass} z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/95 dark:bg-[#0B0E11]/95 border border-slate-200 dark:border-[#232B35] shadow-xl backdrop-blur-xl whitespace-nowrap`}
+      exit={{ opacity: 0, y: 2, scale: 0.97, transition: { duration: 0.08 } }}
+      transition={{ duration: 0.11, ease: [0.16, 1, 0.3, 1] }}
+      className={`pointer-events-none absolute bottom-full mb-3 ${alignClass} z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/96 dark:bg-[#0B0E11]/96 border border-slate-200 dark:border-[#232B35] shadow-xl backdrop-blur-xl whitespace-nowrap`}
     >
       <span
         className={`font-display text-[11px] font-semibold tracking-tight ${textTone}`}
@@ -471,7 +492,7 @@ function DockTooltipPill({
         {label}
       </span>
       {shortcut && (
-        <kbd className="font-mono text-[9.5px] px-1 py-0.5 rounded bg-slate-100 dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-[#9CA3AF]">
+        <kbd className="font-sans text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35] text-slate-600 dark:text-[#9CA3AF] leading-none">
           {shortcut}
         </kbd>
       )}
@@ -484,15 +505,15 @@ function DockSubMenuPopover({
   activeView,
   canManage,
   onPickItem,
-  onMouseEnter,
-  onMouseLeave,
+  onPointerEnter,
+  onPointerLeave,
 }: {
   config: DockSubMenuConfig;
   activeView: NavView;
   canManage: boolean;
   onPickItem: (item: DockSubItem) => void;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
+  onPointerEnter: () => void;
+  onPointerLeave: () => void;
 }) {
   const alignClass =
     config.align === "left"
@@ -507,13 +528,19 @@ function DockSubMenuPopover({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 6, scale: 0.97 }}
-      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      /* Invisible pb-3 bridges the vertical gap so moving cursor from icon into popover never closes it */
+      initial={{ opacity: 0, y: 6, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1, pointerEvents: "auto" }}
+      exit={{
+        opacity: 0,
+        y: 4,
+        scale: 0.98,
+        pointerEvents: "none",
+        transition: { duration: 0.08 },
+      }}
+      transition={{ duration: 0.13, ease: [0.16, 1, 0.3, 1] }}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      /* Invisible pb-3 bridges the gap upward so moving cursor from icon into popover never drops hover */
       className={`absolute bottom-full pb-3 ${alignClass} z-50 w-64 max-w-[calc(100vw-2rem)]`}
     >
       <div className="rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/96 dark:bg-[#14191F]/96 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.28)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden p-1.5">
@@ -640,6 +667,7 @@ export function FloatingCommandDock({
   notifSlot,
 }: FloatingDockProps) {
   const pinned = ALL_MODULES.filter((m) => m.pinned);
+  const shortcuts = useOsShortcuts();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -650,16 +678,18 @@ export function FloatingCommandDock({
     }
   };
 
+  // Instant switch when hovering any dock item — zero delay, zero stuck menu
   const openHover = (id: string) => {
     cancelClose();
-    setHoveredId(id);
+    setHoveredId((prev) => (prev === id ? prev : id));
   };
 
+  // Gentle grace period ONLY when leaving the dock toward the popover above
   const scheduleClose = () => {
     cancelClose();
     closeTimerRef.current = window.setTimeout(() => {
       setHoveredId(null);
-    }, 180);
+    }, 150);
   };
 
   const closeImmediately = () => {
@@ -686,7 +716,7 @@ export function FloatingCommandDock({
   }, []);
 
   const launcherSubMenu: DockSubMenuConfig = {
-    eyebrow: "Command Matrix · ⌘G",
+    eyebrow: `Command Matrix · ${shortcuts.apps}`,
     title: "OctaGuard Apps",
     align: "left",
     items: [
@@ -753,20 +783,20 @@ export function FloatingCommandDock({
       {/* Floating Notification Drawer anchored neatly above the dock */}
       <AnimatePresence>{notifOpen && notifSlot}</AnimatePresence>
 
-      {/* The Tactical Floating Dock — overflow-visible so hover labels & sub-menus never clip */}
+      {/* The Tactical Floating Dock — stationary hit-boxes ensure instant, accurate hover on EVERY button */}
       <motion.nav
         aria-label="Command Dock"
         initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        onMouseLeave={scheduleClose}
-        className="relative flex items-center gap-0.5 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-2xl border border-slate-200/80 dark:border-[#232B35] bg-white/88 dark:bg-[#14191F]/90 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.35)] dark:shadow-[0_18px_60px_rgba(0,0,0,0.72)] overflow-visible"
+        onPointerLeave={scheduleClose}
+        className="relative flex items-center gap-0.5 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-2xl border border-slate-200/80 dark:border-[#232B35] bg-white/90 dark:bg-[#14191F]/92 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.35)] dark:shadow-[0_18px_60px_rgba(0,0,0,0.72)] overflow-visible"
       >
         {/* Centerpiece App Launcher Button featuring the 8-Blade Emblem + Quick Sub-Menu */}
         <div
           className="relative shrink-0"
-          onMouseEnter={() => openHover("launcher")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("launcher")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "launcher" && (
@@ -775,34 +805,34 @@ export function FloatingCommandDock({
                 activeView={activeView}
                 canManage={canManage}
                 onPickItem={handleSubItemClick}
-                onMouseEnter={() => openHover("launcher")}
-                onMouseLeave={scheduleClose}
+                onPointerEnter={() => openHover("launcher")}
+                onPointerLeave={scheduleClose}
               />
             )}
           </AnimatePresence>
-          <motion.button
+          <button
             type="button"
-            whileHover={{ scale: 1.1, rotate: 22 }}
-            whileTap={{ scale: 0.94 }}
             onClick={() => {
               closeImmediately();
               onToggleLauncher();
             }}
             aria-label="Open module launcher"
             aria-expanded={hoveredId === "launcher" || launcherOpen}
-            className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-colors ${
+            className={`group relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-all duration-150 ${
               launcherOpen || hoveredId === "launcher"
                 ? "bg-[#10B981]/18 ring-1 ring-[#10B981]/70"
                 : "hover:bg-slate-100 dark:hover:bg-[#0B0E11]"
             }`}
           >
-            <OctaGuardIcon size={28} />
-          </motion.button>
+            <span className="pointer-events-none inline-flex transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[22deg]">
+              <OctaGuardIcon size={28} />
+            </span>
+          </button>
         </div>
 
         <span className="hidden sm:block w-px h-6 bg-slate-200 dark:bg-[#232B35] mx-0.5 shrink-0" />
 
-        {/* Pinned Core Views with Hover Sub-Menu Flyouts */}
+        {/* Pinned Core Views with Hover Sub-Menu Flyouts (stationary hit-box, inner visual lift) */}
         {pinned.map((mod) => {
           const Icon = mod.icon;
           const subMenu = getPinnedSubMenu(mod.view, pendingUsbCount);
@@ -816,8 +846,8 @@ export function FloatingCommandDock({
             <div
               key={mod.view}
               className="relative shrink-0"
-              onMouseEnter={() => openHover(mod.view)}
-              onMouseLeave={scheduleClose}
+              onPointerEnter={() => openHover(mod.view)}
+              onPointerLeave={scheduleClose}
             >
               <AnimatePresence>
                 {isHovered && subMenu ? (
@@ -826,50 +856,52 @@ export function FloatingCommandDock({
                     activeView={activeView}
                     canManage={canManage}
                     onPickItem={handleSubItemClick}
-                    onMouseEnter={() => openHover(mod.view)}
-                    onMouseLeave={scheduleClose}
+                    onPointerEnter={() => openHover(mod.view)}
+                    onPointerLeave={scheduleClose}
                   />
                 ) : isHovered ? (
                   <DockTooltipPill label={mod.label} />
                 ) : null}
               </AnimatePresence>
 
-              <motion.button
+              <button
                 type="button"
-                whileHover={{ y: -3, scale: 1.08 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 450, damping: 24 }}
                 onClick={() => {
                   closeImmediately();
                   onSelectView(mod.view);
                 }}
                 aria-label={mod.label}
                 aria-expanded={isHovered && Boolean(subMenu)}
-                className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-colors ${
+                className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-colors duration-150 ${
                   active
                     ? "bg-[#10B981]/16 text-[#10B981]"
                     : isHovered
                       ? "text-slate-900 dark:text-[#F3F4F6] bg-slate-100 dark:bg-[#0B0E11]/90"
-                      : "text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#0B0E11]/80"
+                      : "text-slate-600 dark:text-[#9CA3AF]"
                 }`}
               >
-                <Icon className="w-[18px] h-[18px]" />
+                <span
+                  className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                    isHovered ? "-translate-y-0.5 scale-110" : ""
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" />
+                </span>
                 {mod.view === "usb" && pendingUsbCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F97316] text-[#0B0E11] font-mono text-[9.5px] font-bold flex items-center justify-center tabular-nums shadow-sm">
+                  <span className="pointer-events-none absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F97316] text-[#0B0E11] font-mono text-[9.5px] font-bold flex items-center justify-center tabular-nums shadow-sm">
                     {pendingUsbCount}
                   </span>
                 )}
-                {/* Subtle upward chevron indicator when a menu has sub-menus and is hovered */}
                 {subMenu && subMenu.items.length > 1 && isHovered && (
-                  <span className="absolute top-1 left-1/2 -translate-x-1/2 w-3 h-0.5 rounded-full bg-[#34D399]" />
+                  <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 w-3 h-0.5 rounded-full bg-[#34D399]" />
                 )}
                 {active && (
                   <motion.span
                     layoutId="dock-active-dot"
-                    className="absolute bottom-1 w-1 h-1 rounded-full bg-[#34D399]"
+                    className="pointer-events-none absolute bottom-1 w-1 h-1 rounded-full bg-[#34D399]"
                   />
                 )}
-              </motion.button>
+              </button>
             </div>
           );
         })}
@@ -877,103 +909,121 @@ export function FloatingCommandDock({
         {/* Expandable Grid Shortcut */}
         <div
           className="relative hidden md:block shrink-0"
-          onMouseEnter={() => openHover("all-modules")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("all-modules")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "all-modules" && (
               <DockTooltipPill
                 label="All Modules (14)"
-                shortcut="⌘G"
+                shortcut={shortcuts.apps}
                 tone="emerald"
               />
             )}
           </AnimatePresence>
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -3, scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
             onClick={() => {
               closeImmediately();
               onToggleLauncher();
             }}
             aria-label="All security modules"
-            className={`relative flex items-center justify-center w-10 h-10 rounded-xl shrink-0 cursor-pointer transition-colors ${
+            className={`relative flex items-center justify-center w-10 h-10 rounded-xl shrink-0 cursor-pointer transition-colors duration-150 ${
               launcherOpen
                 ? "bg-[#10B981]/16 text-[#10B981]"
-                : "text-slate-600 dark:text-[#9CA3AF] hover:text-[#34D399] hover:bg-slate-100 dark:hover:bg-[#0B0E11]/80"
+                : hoveredId === "all-modules"
+                  ? "text-[#34D399] bg-slate-100 dark:bg-[#0B0E11]/90"
+                  : "text-slate-600 dark:text-[#9CA3AF]"
             }`}
           >
-            <Grid2x2 className="w-[18px] h-[18px]" />
-          </motion.button>
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                hoveredId === "all-modules" ? "-translate-y-0.5 scale-110" : ""
+              }`}
+            >
+              <Grid2x2 className="w-[18px] h-[18px]" />
+            </span>
+          </button>
         </div>
 
         <span className="w-px h-6 bg-slate-200 dark:bg-[#232B35] mx-0.5 shrink-0" />
 
-        {/* Spotlight Global Search Trigger */}
+        {/* Spotlight Global Search Trigger (OS-aware Ctrl+S / ⌘S, stationary hit-box, zero overlap) */}
         <div
           className="relative shrink-0"
-          onMouseEnter={() => openHover("search")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("search")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "search" && (
-              <DockTooltipPill label="Global Search" shortcut="⌘K" />
+              <DockTooltipPill
+                label="Global Search"
+                shortcut={shortcuts.search}
+                tone="emerald"
+              />
             )}
           </AnimatePresence>
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.96 }}
             onClick={() => {
               closeImmediately();
               onOpenSearch();
             }}
-            className="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50/90 dark:bg-[#0B0E11]/90 text-xs text-slate-500 dark:text-[#9CA3AF] hover:border-[#10B981] hover:text-[#34D399] transition-colors cursor-pointer shrink-0"
-            aria-label="Global Search"
+            className={`inline-flex items-center gap-2 h-9 px-3 rounded-xl border text-xs transition-all duration-150 cursor-pointer shrink-0 whitespace-nowrap ${
+              hoveredId === "search"
+                ? "border-[#10B981] bg-[#10B981]/10 text-[#10B981] dark:text-[#34D399] shadow-[0_0_0_1px_rgba(16,185,129,0.2)]"
+                : "border-slate-200 dark:border-[#232B35] bg-slate-50/90 dark:bg-[#0B0E11]/90 text-slate-500 dark:text-[#9CA3AF]"
+            }`}
+            aria-label={`Global Search (${shortcuts.search})`}
           >
-            <Search className="w-3.5 h-3.5" />
-            <span className="hidden lg:inline font-mono text-[11px]">
+            <Search className="w-3.5 h-3.5 shrink-0 pointer-events-none" />
+            <span className="hidden lg:inline font-sans font-medium text-[11.5px] pointer-events-none">
               Search
             </span>
-            <kbd className="hidden sm:inline font-mono text-[9.5px] px-1 py-0.5 rounded bg-white dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35]">
-              ⌘K
+            <kbd className="hidden sm:inline-flex items-center justify-center font-sans font-semibold text-[10px] leading-none px-1.5 py-1 rounded-md bg-white dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35] text-slate-600 dark:text-[#9CA3AF] shrink-0 pointer-events-none">
+              {shortcuts.search}
             </kbd>
-          </motion.button>
+          </button>
         </div>
 
         {/* Quick Actions Cluster */}
         {canManage && (
           <div
             className="relative shrink-0"
-            onMouseEnter={() => openHover("warn")}
-            onMouseLeave={scheduleClose}
+            onPointerEnter={() => openHover("warn")}
+            onPointerLeave={scheduleClose}
           >
             <AnimatePresence>
               {showHoverUI && hoveredId === "warn" && (
                 <DockTooltipPill label="Send Live Warning" tone="amber" />
               )}
             </AnimatePresence>
-            <motion.button
+            <button
               type="button"
-              whileHover={{ y: -3, scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => {
                 closeImmediately();
                 onOpenWarning();
               }}
               aria-label="Send Warning"
-              className="relative flex items-center justify-center w-9 h-9 rounded-xl text-[#F59E0B] hover:bg-[#F59E0B]/15 cursor-pointer shrink-0"
+              className={`relative flex items-center justify-center w-9 h-9 rounded-xl text-[#F59E0B] cursor-pointer shrink-0 transition-colors duration-150 ${
+                hoveredId === "warn" ? "bg-[#F59E0B]/18" : ""
+              }`}
             >
-              <BellRing className="w-4 h-4" />
-            </motion.button>
+              <span
+                className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                  hoveredId === "warn" ? "-translate-y-0.5 scale-110" : ""
+                }`}
+              >
+                <BellRing className="w-4 h-4" />
+              </span>
+            </button>
           </div>
         )}
 
         <div
           className="relative shrink-0"
-          onMouseEnter={() => openHover("alerts")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("alerts")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "alerts" && (
@@ -985,59 +1035,69 @@ export function FloatingCommandDock({
               />
             )}
           </AnimatePresence>
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -3, scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
             onClick={() => {
               closeImmediately();
               onToggleNotif();
             }}
             aria-label="Live Notifications"
-            className={`relative flex items-center justify-center w-9 h-9 rounded-xl cursor-pointer shrink-0 ${
-              notifOpen
+            className={`relative flex items-center justify-center w-9 h-9 rounded-xl cursor-pointer shrink-0 transition-colors duration-150 ${
+              notifOpen || hoveredId === "alerts"
                 ? "bg-[#F97316]/18 text-[#F97316]"
-                : "text-[#F97316] hover:bg-[#F97316]/12"
+                : "text-[#F97316]"
             }`}
           >
-            <Bell className="w-4 h-4" />
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                hoveredId === "alerts" ? "-translate-y-0.5 scale-110" : ""
+              }`}
+            >
+              <Bell className="w-4 h-4" />
+            </span>
             {notifBadge > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F97316] text-[#0B0E11] font-mono text-[9px] font-bold flex items-center justify-center tabular-nums shadow-sm">
+              <span className="pointer-events-none absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F97316] text-[#0B0E11] font-mono text-[9px] font-bold flex items-center justify-center tabular-nums shadow-sm">
                 {notifBadge}
               </span>
             )}
-          </motion.button>
+          </button>
         </div>
 
         <div
           className="relative shrink-0"
-          onMouseEnter={() => openHover("enroll")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("enroll")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "enroll" && (
               <DockTooltipPill label="Enroll Go Agent" tone="emerald" />
             )}
           </AnimatePresence>
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -3, scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
             onClick={() => {
               closeImmediately();
               onOpenEnroll();
             }}
             aria-label="Enroll Agent"
-            className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#10B981] text-[#0B0E11] hover:bg-[#34D399] cursor-pointer shrink-0"
+            className={`relative flex items-center justify-center w-9 h-9 rounded-xl text-[#0B0E11] cursor-pointer shrink-0 transition-colors duration-150 ${
+              hoveredId === "enroll" ? "bg-[#34D399]" : "bg-[#10B981]"
+            }`}
           >
-            <KeyRound className="w-4 h-4" />
-          </motion.button>
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                hoveredId === "enroll" ? "-translate-y-0.5 scale-110" : ""
+              }`}
+            >
+              <KeyRound className="w-4 h-4" />
+            </span>
+          </button>
         </div>
 
         <div
           className="relative hidden sm:block shrink-0"
-          onMouseEnter={() => openHover("sound")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("sound")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "sound" && (
@@ -1050,21 +1110,31 @@ export function FloatingCommandDock({
           <button
             type="button"
             onClick={onToggleSound}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 dark:text-[#9CA3AF] hover:text-[#10B981] hover:bg-slate-100 dark:hover:bg-[#0B0E11]/80 cursor-pointer shrink-0 transition-colors"
+            className={`flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer shrink-0 transition-colors duration-150 ${
+              hoveredId === "sound"
+                ? "text-[#10B981] bg-slate-100 dark:bg-[#0B0E11]/90"
+                : "text-slate-500 dark:text-[#9CA3AF]"
+            }`}
             aria-label="Toggle sound"
           >
-            {soundEnabled ? (
-              <Volume2 className="w-3.5 h-3.5 text-[#10B981]" />
-            ) : (
-              <VolumeX className="w-3.5 h-3.5" />
-            )}
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                hoveredId === "sound" ? "scale-110" : ""
+              }`}
+            >
+              {soundEnabled ? (
+                <Volume2 className="w-3.5 h-3.5 text-[#10B981]" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
+            </span>
           </button>
         </div>
 
         <div
           className="relative shrink-0"
-          onMouseEnter={() => openHover("theme")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("theme")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "theme" && (
@@ -1081,21 +1151,31 @@ export function FloatingCommandDock({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 dark:text-[#9CA3AF] hover:text-[#34D399] hover:bg-slate-100 dark:hover:bg-[#0B0E11]/80 cursor-pointer shrink-0 transition-colors"
+            className={`flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer shrink-0 transition-colors duration-150 ${
+              hoveredId === "theme"
+                ? "text-[#34D399] bg-slate-100 dark:bg-[#0B0E11]/90"
+                : "text-slate-500 dark:text-[#9CA3AF]"
+            }`}
             aria-label="Toggle theme"
           >
-            {theme === "dark" ? (
-              <Sun className="w-3.5 h-3.5 text-[#34D399]" />
-            ) : (
-              <Moon className="w-3.5 h-3.5" />
-            )}
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                hoveredId === "theme" ? "scale-110" : ""
+              }`}
+            >
+              {theme === "dark" ? (
+                <Sun className="w-3.5 h-3.5 text-[#34D399]" />
+              ) : (
+                <Moon className="w-3.5 h-3.5" />
+              )}
+            </span>
           </button>
         </div>
 
         <div
           className="relative shrink-0"
-          onMouseEnter={() => openHover("logout")}
-          onMouseLeave={scheduleClose}
+          onPointerEnter={() => openHover("logout")}
+          onPointerLeave={scheduleClose}
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === "logout" && (
@@ -1105,10 +1185,20 @@ export function FloatingCommandDock({
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 dark:text-[#9CA3AF] hover:text-[#F97316] hover:bg-[#F97316]/10 cursor-pointer shrink-0 transition-colors"
+            className={`flex items-center justify-center w-8 h-8 rounded-lg cursor-pointer shrink-0 transition-colors duration-150 ${
+              hoveredId === "logout"
+                ? "text-[#F97316] bg-[#F97316]/12"
+                : "text-slate-500 dark:text-[#9CA3AF]"
+            }`}
             aria-label="Sign out"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-150 ${
+                hoveredId === "logout" ? "scale-110" : ""
+              }`}
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </span>
           </button>
         </div>
       </motion.nav>
