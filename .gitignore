@@ -1,13 +1,53 @@
+# Dependencies
 node_modules/
+.yarn/
+.pnp.*
+
+# Build & TypeScript outputs
 build/
 dist/
+dist-ssr/
+dev-dist/
+*.tsbuildinfo
+*.local
+
+# Testing & Playwright reports
 coverage/
-.DS_Store
+test-results/
+playwright-report/
+blob-report/
+
+# Logs & temp files
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Archives / exported bundles
+*.zip
+
+# Environment variables & secrets
 .env*
 !.env.example
-.aistudio/
-.yarn/
-.vscode/
+
+# Firebase local config & debug logs
 firebase-applet-config.json
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+
+# AI Studio & editor settings
+.aistudio/
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Go agent build artifacts
+agents/octaguard-agent/*.exe
+agents/octaguard-agent/octaguard-agent
 

@@ -72,110 +72,116 @@ const MITRE_TECHNIQUES = [
 ];
 
 const INGESTION_BARS = [
-  { slot: "00", val: 42 },
-  { slot: "01", val: 58 },
-  { slot: "02", val: 64 },
-  { slot: "03", val: 72 },
-  { slot: "04", val: 68 },
-  { slot: "05", val: 54 },
-  { slot: "06", val: 46 },
-  { slot: "07", val: 38 },
-  { slot: "08", val: 44 },
-  { slot: "09", val: 36 },
-  { slot: "10", val: 48 },
-  { slot: "11", val: 62 },
-  { slot: "12", val: 70 },
-  { slot: "13", val: 78 },
-  { slot: "14", val: 84 },
-  { slot: "15", val: 76 },
-  { slot: "16", val: 66 },
-  { slot: "17", val: 88 },
+  { slot: "00:00", val: 42 },
+  { slot: "01:20", val: 58 },
+  { slot: "02:40", val: 64 },
+  { slot: "04:00", val: 72 },
+  { slot: "05:20", val: 68 },
+  { slot: "06:40", val: 54 },
+  { slot: "08:00", val: 46 },
+  { slot: "09:20", val: 38 },
+  { slot: "10:40", val: 44 },
+  { slot: "12:00", val: 36 },
+  { slot: "13:20", val: 48 },
+  { slot: "14:40", val: 62 },
+  { slot: "16:00", val: 70 },
+  { slot: "17:20", val: 78 },
+  { slot: "18:40", val: 84 },
+  { slot: "20:00", val: 76 },
+  { slot: "21:20", val: 66 },
+  { slot: "22:40", val: 88 },
 ];
 
 const SEVERITY_WAVE = [
-  { x: 0, s: 12 },
-  { x: 1, s: 58 },
-  { x: 2, s: 16 },
-  { x: 3, s: 44 },
-  { x: 4, s: 14 },
-  { x: 5, s: 68 },
-  { x: 6, s: 18 },
-  { x: 7, s: 38 },
-  { x: 8, s: 12 },
-  { x: 9, s: 72 },
-  { x: 10, s: 20 },
-  { x: 11, s: 46 },
-  { x: 12, s: 15 },
-  { x: 13, s: 82 },
-  { x: 14, s: 14 },
-  { x: 15, s: 40 },
-  { x: 16, s: 12 },
-  { x: 17, s: 62 },
-  { x: 18, s: 18 },
-  { x: 19, s: 94 },
-  { x: 20, s: 16 },
-  { x: 21, s: 52 },
-  { x: 22, s: 14 },
-  { x: 23, s: 64 },
-  { x: 24, s: 18 },
-  { x: 25, s: 36 },
-  { x: 26, s: 12 },
-  { x: 27, s: 74 },
-  { x: 28, s: 20 },
-  { x: 29, s: 48 },
+  { x: 0, t: "T-29m", s: 12 },
+  { x: 1, t: "T-28m", s: 58 },
+  { x: 2, t: "T-27m", s: 16 },
+  { x: 3, t: "T-26m", s: 44 },
+  { x: 4, t: "T-25m", s: 14 },
+  { x: 5, t: "T-24m", s: 68 },
+  { x: 6, t: "T-23m", s: 18 },
+  { x: 7, t: "T-22m", s: 38 },
+  { x: 8, t: "T-21m", s: 12 },
+  { x: 9, t: "T-20m", s: 72 },
+  { x: 10, t: "T-19m", s: 20 },
+  { x: 11, t: "T-18m", s: 46 },
+  { x: 12, t: "T-17m", s: 15 },
+  { x: 13, t: "T-16m", s: 82 },
+  { x: 14, t: "T-15m", s: 14 },
+  { x: 15, t: "T-14m", s: 40 },
+  { x: 16, t: "T-13m", s: 12 },
+  { x: 17, t: "T-12m", s: 62 },
+  { x: 18, t: "T-11m", s: 18 },
+  { x: 19, t: "T-10m", s: 94 },
+  { x: 20, t: "T-9m", s: 16 },
+  { x: 21, t: "T-8m", s: 52 },
+  { x: 22, t: "T-7m", s: 14 },
+  { x: 23, t: "T-6m", s: 64 },
+  { x: 24, t: "T-5m", s: 18 },
+  { x: 25, t: "T-4m", s: 36 },
+  { x: 26, t: "T-3m", s: 12 },
+  { x: 27, t: "T-2m", s: 74 },
+  { x: 28, t: "T-1m", s: 20 },
+  { x: 29, t: "Now", s: 48 },
 ];
 
 const SPARK_EVENTS = [
-  { i: 0, v: 36 },
-  { i: 1, v: 52 },
-  { i: 2, v: 44 },
-  { i: 3, v: 64 },
-  { i: 4, v: 48 },
-  { i: 5, v: 70 },
-  { i: 6, v: 58 },
-  { i: 7, v: 76 },
-  { i: 8, v: 62 },
-  { i: 9, v: 84 },
+  { t: "T-9h", v: 36 },
+  { t: "T-8h", v: 52 },
+  { t: "T-7h", v: 44 },
+  { t: "T-6h", v: 64 },
+  { t: "T-5h", v: 48 },
+  { t: "T-4h", v: 70 },
+  { t: "T-3h", v: 58 },
+  { t: "T-2h", v: 76 },
+  { t: "T-1h", v: 62 },
+  { t: "Now", v: 84 },
 ];
 
 const SPARK_HOSTS = [
-  { i: 0, v: 62 },
-  { i: 1, v: 68 },
-  { i: 2, v: 54 },
-  { i: 3, v: 74 },
-  { i: 4, v: 66 },
-  { i: 5, v: 72 },
-  { i: 6, v: 64 },
-  { i: 7, v: 78 },
-  { i: 8, v: 80 },
-  { i: 9, v: 74 },
+  { t: "T-9h", v: 62 },
+  { t: "T-8h", v: 68 },
+  { t: "T-7h", v: 54 },
+  { t: "T-6h", v: 74 },
+  { t: "T-5h", v: 66 },
+  { t: "T-4h", v: 72 },
+  { t: "T-3h", v: 64 },
+  { t: "T-2h", v: 78 },
+  { t: "T-1h", v: 80 },
+  { t: "Now", v: 74 },
 ];
 
 const SPARK_FINDINGS = [
-  { i: 0, v: 52 },
-  { i: 1, v: 48 },
-  { i: 2, v: 66 },
-  { i: 3, v: 42 },
-  { i: 4, v: 58 },
-  { i: 5, v: 38 },
-  { i: 6, v: 54 },
-  { i: 7, v: 44 },
-  { i: 8, v: 60 },
-  { i: 9, v: 46 },
+  { t: "T-9h", v: 52 },
+  { t: "T-8h", v: 48 },
+  { t: "T-7h", v: 66 },
+  { t: "T-6h", v: 42 },
+  { t: "T-5h", v: 58 },
+  { t: "T-4h", v: 38 },
+  { t: "T-3h", v: 54 },
+  { t: "T-2h", v: 44 },
+  { t: "T-1h", v: 60 },
+  { t: "Now", v: 46 },
 ];
 
 const SPARK_CRITICAL = [
-  { i: 0, v: 22 },
-  { i: 1, v: 44 },
-  { i: 2, v: 28 },
-  { i: 3, v: 62 },
-  { i: 4, v: 38 },
-  { i: 5, v: 56 },
-  { i: 6, v: 48 },
-  { i: 7, v: 74 },
-  { i: 8, v: 42 },
-  { i: 9, v: 50 },
+  { t: "T-9h", v: 22 },
+  { t: "T-8h", v: 44 },
+  { t: "T-7h", v: 28 },
+  { t: "T-6h", v: 62 },
+  { t: "T-5h", v: 38 },
+  { t: "T-4h", v: 56 },
+  { t: "T-3h", v: 48 },
+  { t: "T-2h", v: 74 },
+  { t: "T-1h", v: 42 },
+  { t: "Now", v: 50 },
 ];
+
+const severityTier = (val: number) => {
+  if (val >= 70) return { label: "Critical", color: "#F97316" };
+  if (val >= 40) return { label: "Elevated", color: "#F59E0B" };
+  return { label: "Nominal", color: "#34D399" };
+};
 
 const tooltipStyle = {
   backgroundColor: "#14191F",
@@ -205,32 +211,59 @@ function RadialGauge({
   value,
   max,
   label,
+  detail,
   color,
   trackColor,
+  onClick,
 }: {
   value: number;
   max: number;
   label: string;
+  detail?: string;
   color: string;
   trackColor: string;
+  onClick?: () => void;
 }) {
+  const [hovered, setHovered] = useState(false);
   const safeMax = Math.max(1, max);
   const ratio = Math.min(1, Math.max(0, value / safeMax));
+  const pct = Math.round(ratio * 100);
   const r = 42;
   const circ = 2 * Math.PI * r;
   const dashOffset = circ * (1 - ratio);
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative w-28 h-28 flex items-center justify-center">
-        <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+    <button
+      type="button"
+      onClick={onClick}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      className="group flex flex-col items-center gap-2 rounded-xl py-1.5 px-1 transition-colors hover:bg-slate-50 dark:hover:bg-[#0B0E11]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+      aria-label={`${label}: ${value} of ${safeMax} (${pct}%)${detail ? ` — ${detail}` : ""}`}
+    >
+      <div
+        className={`relative w-28 h-28 flex items-center justify-center transition-transform duration-200 ${
+          hovered ? "scale-105" : "scale-100"
+        }`}
+      >
+        <svg
+          viewBox="0 0 100 100"
+          className="w-full h-full -rotate-90 overflow-visible"
+          style={{
+            filter: hovered ? `drop-shadow(0 0 9px ${color}80)` : "none",
+            transition: "filter 200ms ease",
+          }}
+        >
           <circle
             cx="50"
             cy="50"
             r={r}
             fill="none"
             stroke={trackColor}
-            strokeWidth="7"
+            strokeWidth={hovered ? 8 : 7}
+            className="transition-all duration-200"
           />
           <circle
             cx="50"
@@ -238,26 +271,47 @@ function RadialGauge({
             r={r}
             fill="none"
             stroke={color}
-            strokeWidth="7"
+            strokeWidth={hovered ? 8.8 : 7}
             strokeLinecap="round"
             strokeDasharray={circ}
             strokeDashoffset={dashOffset}
-            className="transition-all duration-500"
+            className="transition-all duration-300"
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tabular-nums leading-none">
-            {value}
+          <span
+            className="font-mono text-2xl font-bold tabular-nums leading-none transition-colors duration-200"
+            style={{ color: hovered ? color : undefined }}
+          >
+            {hovered ? `${pct}%` : value}
           </span>
-          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9CA3AF] mt-1 tabular-nums">
-            / {safeMax}
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9CA3AF] mt-1 tabular-nums transition-opacity duration-200">
+            {hovered ? `${value}/${safeMax}` : `/ ${safeMax}`}
           </span>
         </div>
       </div>
-      <span className="text-[11px] font-medium text-slate-600 dark:text-[#9CA3AF] text-center">
-        {label}
-      </span>
-    </div>
+      <div className="flex flex-col items-center min-h-[28px]">
+        <span
+          className={`text-[11px] font-medium text-center transition-colors ${
+            hovered
+              ? "text-slate-900 dark:text-[#F3F4F6]"
+              : "text-slate-600 dark:text-[#9CA3AF]"
+          }`}
+        >
+          {label}
+        </span>
+        {detail && (
+          <span
+            className={`font-mono text-[9.5px] transition-opacity duration-200 truncate max-w-[116px] ${
+              hovered ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ color }}
+          >
+            {detail}
+          </span>
+        )}
+      </div>
+    </button>
   );
 }
 
@@ -292,6 +346,18 @@ export function OverviewModule({
     count: number;
   } | null>(null);
   const [hoveredDotInfo, setHoveredDotInfo] = useState<string | null>(null);
+  const [hoveredDefense, setHoveredDefense] = useState<string | null>(null);
+  const [hoveredBarIdx, setHoveredBarIdx] = useState<number | null>(null);
+  const [hoveredSeverity, setHoveredSeverity] = useState<{
+    t: string;
+    s: number;
+  } | null>(null);
+  const [hoveredSparkIdx, setHoveredSparkIdx] = useState<number | null>(null);
+  const [hoveredSparkPoint, setHoveredSparkPoint] = useState<{
+    cardIdx: number;
+    t: string;
+    v: number;
+  } | null>(null);
   const [fixingId, setFixingId] = useState<string | null>(null);
   const [fixingAll, setFixingAll] = useState(false);
 
@@ -635,30 +701,44 @@ export function OverviewModule({
     });
   }, [endpoints, openVulns.length]);
 
+  const resolvedVulnCount = vulnerabilities.filter((v) => v.resolved).length;
+  const encryptedCount = endpoints.filter((e) => e.diskEncrypted).length;
+  const firewallCount = endpoints.filter((e) => e.firewallEnabled).length;
+  const clearedUsbCount = usbEvents.length - pendingUsb.length;
+  const peakIngestionBar = Math.max(...INGESTION_BARS.map((b) => b.val));
+
   const defenseBars = [
     {
       label: "Patch Compliance",
       value: patchPct,
       auto: Math.max(40, patchPct - 8),
+      detail: `${resolvedVulnCount}/${vulnerabilities.length} CVEs`,
       color: "#10B981",
+      target: "endpoints",
     },
     {
       label: "Disk Encryption",
       value: encryptedPct,
       auto: Math.max(45, encryptedPct - 5),
+      detail: `${encryptedCount}/${endpoints.length} hosts`,
       color: "#34D399",
+      target: "endpoints",
     },
     {
       label: "Firewall Coverage",
       value: firewallPct,
       auto: Math.max(38, firewallPct - 6),
+      detail: `${firewallCount}/${endpoints.length} hosts`,
       color: "#F59E0B",
+      target: "endpoints",
     },
     {
       label: "USB Zero-Trust",
       value: usbZeroTrustPct,
       auto: Math.max(42, usbZeroTrustPct - 4),
+      detail: `${clearedUsbCount}/${usbEvents.length} clear`,
       color: "#10B981",
+      target: "usb",
     },
   ];
 
@@ -712,15 +792,27 @@ export function OverviewModule({
                 value={totalPendingActions}
                 max={Math.max(12, totalPendingActions + 8)}
                 label="Pending Alerts"
+                detail={`${pendingUsb.length} USB · ${critVulns.length} CVE`}
                 color="#F59E0B"
                 trackColor="rgba(148, 163, 184, 0.16)"
+                onClick={() =>
+                  onNavigate(
+                    pendingUsb.length > 0
+                      ? "usb"
+                      : rogueDevices.length > 0
+                        ? "network"
+                        : "endpoints",
+                  )
+                }
               />
               <RadialGauge
                 value={onlineEps.length}
                 max={Math.max(1, endpoints.length)}
                 label="Hosts Synced"
+                detail={`${endpoints.length - onlineEps.length} offline/isol.`}
                 color="#10B981"
                 trackColor="rgba(148, 163, 184, 0.16)"
+                onClick={() => onNavigate("endpoints")}
               />
             </div>
           </section>
@@ -735,31 +827,59 @@ export function OverviewModule({
                 {avgScore}% avg
               </span>
             </div>
-            <div className="space-y-3.5">
-              {defenseBars.map((bar) => (
-                <div key={bar.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="text-slate-700 dark:text-[#F3F4F6] font-medium truncate">
-                      {bar.label}
-                    </span>
-                    <span className="font-mono text-slate-500 dark:text-[#9CA3AF] tabular-nums shrink-0">
-                      <span className="text-slate-900 dark:text-[#F3F4F6] font-semibold">
-                        {bar.value}%
-                      </span>{" "}
-                      · {bar.auto}% auto
-                    </span>
-                  </div>
-                  <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#0B0E11] overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: `${bar.value}%`,
-                        backgroundColor: bar.color,
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
+            <div className="space-y-2">
+              {defenseBars.map((bar) => {
+                const isHover = hoveredDefense === bar.label;
+                return (
+                  <button
+                    key={bar.label}
+                    type="button"
+                    onMouseEnter={() => setHoveredDefense(bar.label)}
+                    onMouseLeave={() => setHoveredDefense(null)}
+                    onFocus={() => setHoveredDefense(bar.label)}
+                    onBlur={() => setHoveredDefense(null)}
+                    onClick={() => onNavigate(bar.target)}
+                    className={`w-full text-left rounded-lg px-2 py-1.5 -mx-2 space-y-1.5 transition-all duration-150 cursor-pointer ${
+                      isHover ? "bg-slate-50 dark:bg-[#0B0E11]/70" : ""
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span
+                        className={`font-medium truncate transition-colors ${
+                          isHover
+                            ? "text-slate-900 dark:text-[#F3F4F6]"
+                            : "text-slate-700 dark:text-[#F3F4F6]/90"
+                        }`}
+                      >
+                        {bar.label}
+                      </span>
+                      <span className="font-mono text-slate-500 dark:text-[#9CA3AF] tabular-nums shrink-0">
+                        <span
+                          className="font-semibold transition-colors"
+                          style={{ color: isHover ? bar.color : undefined }}
+                        >
+                          {bar.value}%
+                        </span>{" "}
+                        · {isHover ? bar.detail : `${bar.auto}% auto`}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#0B0E11] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-200 origin-left ${
+                          isHover ? "brightness-110 scale-y-125" : ""
+                        }`}
+                        style={{
+                          width: `${bar.value}%`,
+                          backgroundColor: bar.color,
+                          boxShadow: isHover
+                            ? `0 0 10px ${bar.color}88`
+                            : "none",
+                        }}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
             <div className="flex items-center gap-4 mt-4 pt-3 border-t border-slate-100 dark:border-[#232B35] text-[10.5px] text-slate-500 dark:text-[#9CA3AF]">
               <span className="inline-flex items-center gap-1.5">
@@ -844,7 +964,7 @@ export function OverviewModule({
                           onMouseEnter={() => setHoveredDotInfo(dot.label)}
                           onMouseLeave={() => setHoveredDotInfo(null)}
                           onClick={() => onNavigate(row.target)}
-                          className={`w-2.5 h-2.5 rounded-full ${colorCls} hover:scale-125 transition-transform cursor-pointer`}
+                          className={`w-2.5 h-2.5 rounded-full ${colorCls} hover:scale-125 hover:ring-2 hover:ring-[#34D399]/75 dark:hover:ring-[#F3F4F6]/60 hover:ring-offset-1 hover:ring-offset-white dark:hover:ring-offset-[#11161C] transition-all duration-150 cursor-pointer`}
                           aria-label={dot.label}
                         />
                       );
@@ -883,24 +1003,28 @@ export function OverviewModule({
         <div className="xl:col-span-6 flex flex-col gap-4">
           {/* 3 Compact Top KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <section className={panelClass}>
+            <button
+              type="button"
+              onClick={() => onNavigate("web")}
+              className={`${panelClass} text-left cursor-pointer hover:border-[#10B981]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]`}
+            >
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
                 <span>Threats Neutralized</span>
               </div>
               <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] mt-2 tabular-nums">
-                {(
-                  webBlockedHits +
-                  vulnerabilities.filter((v) => v.resolved).length +
-                  42
-                ).toLocaleString()}
+                {(webBlockedHits + resolvedVulnCount + 42).toLocaleString()}
               </div>
               <div className="text-[11px] text-[#10B981] dark:text-[#34D399] mt-1 font-medium">
                 +23% vs last period
               </div>
-            </section>
+            </button>
 
-            <section className={panelClass}>
+            <button
+              type="button"
+              onClick={() => onNavigate("analytics")}
+              className={`${panelClass} text-left cursor-pointer hover:border-[#34D399]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]`}
+            >
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
                 <Clock className="w-4 h-4 text-[#34D399] shrink-0" />
                 <span>Avg. Containment</span>
@@ -914,9 +1038,13 @@ export function OverviewModule({
               <div className="text-[11px] text-[#34D399] mt-1 font-medium">
                 Heartbeat every {heartbeatMetrics.batchIntervalSec}s
               </div>
-            </section>
+            </button>
 
-            <section className={panelClass}>
+            <button
+              type="button"
+              onClick={() => onNavigate("audit")}
+              className={`${panelClass} text-left cursor-pointer hover:border-[#F59E0B]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]`}
+            >
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
                 <CheckCircle2 className="w-4 h-4 text-[#F59E0B] shrink-0" />
                 <span>Compliance Score</span>
@@ -927,7 +1055,7 @@ export function OverviewModule({
               <div className="text-[11px] text-[#10B981] dark:text-[#34D399] mt-1 font-medium">
                 +1.2% improvement
               </div>
-            </section>
+            </button>
           </div>
 
           {/* HERO: Interactive 3D Topographic Security Mesh */}
@@ -992,63 +1120,135 @@ export function OverviewModule({
 
           {/* Dual Bottom Micro-Charts (Segmented Activity Bars + Spiky Severity Wave) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <section className={panelClass}>
-              <div className="flex items-center justify-between mb-3">
+            <section
+              className={`${panelClass} hover:border-[#10B981]/45 transition-all duration-150`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-3">
                 <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F4F6]">
                   Telemetry Ingestion Activity
                 </h3>
-                <span className="font-mono text-[10.5px] text-[#34D399] tabular-nums">
-                  24h
+                <span className="font-mono text-[10.5px] text-[#34D399] tabular-nums whitespace-nowrap">
+                  {hoveredBarIdx !== null && INGESTION_BARS[hoveredBarIdx]
+                    ? `${INGESTION_BARS[hoveredBarIdx]!.slot} · ${(INGESTION_BARS[hoveredBarIdx]!.val * 140).toLocaleString()} ev`
+                    : "24h"}
                 </span>
               </div>
               <div className="h-28">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={INGESTION_BARS}
-                    margin={{ top: 4, right: 2, left: 2, bottom: 0 }}
+                    margin={{ top: 6, right: 2, left: 2, bottom: 0 }}
+                    onMouseMove={(state) => {
+                      const idx =
+                        typeof state?.activeTooltipIndex === "number"
+                          ? state.activeTooltipIndex
+                          : null;
+                      setHoveredBarIdx(idx);
+                    }}
+                    onMouseLeave={() => setHoveredBarIdx(null)}
                   >
                     <XAxis dataKey="slot" hide />
                     <Tooltip
                       contentStyle={tooltipStyle}
+                      labelStyle={{
+                        color: "#9CA3AF",
+                        fontSize: 10.5,
+                        marginBottom: 2,
+                      }}
                       itemStyle={{ color: "#34D399" }}
-                      cursor={{ fill: "rgba(16, 185, 129, 0.10)" }}
-                      formatter={(val: unknown) => [
-                        `${Number(val ?? 0) * 140} events`,
-                        "Volume",
-                      ]}
+                      cursor={{ fill: "rgba(16, 185, 129, 0.12)", radius: 4 }}
+                      formatter={(val: unknown) => {
+                        const n = Number(val ?? 0);
+                        return [
+                          `${(n * 140).toLocaleString()} events (${Math.round((n / peakIngestionBar) * 100)}% peak)`,
+                          "Volume",
+                        ];
+                      }}
                     />
-                    <Bar dataKey="val" radius={[3, 3, 1, 1]}>
-                      {INGESTION_BARS.map((b, i) => (
-                        <Cell
-                          key={b.slot}
-                          fill={i % 4 === 3 ? "#34D399" : "#10B981"}
-                          fillOpacity={0.45 + (b.val / 100) * 0.55}
-                        />
-                      ))}
+                    <Bar
+                      dataKey="val"
+                      radius={[3, 3, 1, 1]}
+                      isAnimationActive
+                      animationDuration={450}
+                      animationEasing="ease-out"
+                    >
+                      {INGESTION_BARS.map((b, i) => {
+                        const isActive = hoveredBarIdx === i;
+                        const hasHover = hoveredBarIdx !== null;
+                        return (
+                          <Cell
+                            key={b.slot}
+                            fill={
+                              isActive || i % 4 === 3 ? "#34D399" : "#10B981"
+                            }
+                            fillOpacity={
+                              isActive
+                                ? 1
+                                : hasHover
+                                  ? 0.28
+                                  : 0.45 + (b.val / 100) * 0.55
+                            }
+                            stroke={isActive ? "#34D399" : "none"}
+                            strokeWidth={isActive ? 1 : 0}
+                            style={{
+                              transition:
+                                "fill-opacity 150ms ease, fill 150ms ease",
+                              filter: isActive
+                                ? "drop-shadow(0 0 6px rgba(52,211,153,0.55))"
+                                : "none",
+                            }}
+                          />
+                        );
+                      })}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
               <div className="flex justify-between font-mono text-[10px] text-slate-400 dark:text-[#9CA3AF] mt-1 tabular-nums">
                 <span>00:00</span>
+                <span className="text-[9.5px] opacity-75">
+                  {hoveredBarIdx !== null
+                    ? "Hover active"
+                    : "Hover bars to inspect"}
+                </span>
                 <span>24:00</span>
               </div>
             </section>
 
-            <section className={panelClass}>
-              <div className="flex items-center justify-between mb-3">
+            <section
+              className={`${panelClass} hover:border-[#F59E0B]/45 transition-all duration-150`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-3">
                 <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F4F6]">
                   Threat Severity Index
                 </h3>
-                <span className="font-mono text-[10.5px] text-[#F59E0B] tabular-nums">
-                  Live
+                <span
+                  className="font-mono text-[10.5px] tabular-nums whitespace-nowrap transition-colors"
+                  style={{
+                    color: hoveredSeverity
+                      ? severityTier(hoveredSeverity.s).color
+                      : "#F59E0B",
+                  }}
+                >
+                  {hoveredSeverity
+                    ? `${hoveredSeverity.t} · ${hoveredSeverity.s}/100`
+                    : "Live"}
                 </span>
               </div>
               <div className="h-28">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart
                     data={SEVERITY_WAVE}
-                    margin={{ top: 4, right: 2, left: 2, bottom: 0 }}
+                    margin={{ top: 6, right: 4, left: 4, bottom: 0 }}
+                    onMouseMove={(state) => {
+                      const idx =
+                        typeof state?.activeTooltipIndex === "number"
+                          ? state.activeTooltipIndex
+                          : null;
+                      const pt = idx !== null ? SEVERITY_WAVE[idx] : undefined;
+                      setHoveredSeverity(pt ? { t: pt.t, s: pt.s } : null);
+                    }}
+                    onMouseLeave={() => setHoveredSeverity(null)}
                   >
                     <defs>
                       <linearGradient
@@ -1061,7 +1261,7 @@ export function OverviewModule({
                         <stop
                           offset="0%"
                           stopColor="#10B981"
-                          stopOpacity={0.45}
+                          stopOpacity={hoveredSeverity ? 0.58 : 0.45}
                         />
                         <stop
                           offset="100%"
@@ -1070,26 +1270,58 @@ export function OverviewModule({
                         />
                       </linearGradient>
                     </defs>
+                    <XAxis dataKey="t" hide />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      itemStyle={{ color: "#34D399" }}
-                      formatter={(val: unknown) => [
-                        `${Number(val ?? 0)}`,
-                        "Severity Index",
-                      ]}
+                      labelStyle={{
+                        color: "#9CA3AF",
+                        fontSize: 10.5,
+                        marginBottom: 2,
+                      }}
+                      cursor={{
+                        stroke: "#34D399",
+                        strokeWidth: 1,
+                        strokeDasharray: "4 4",
+                      }}
+                      formatter={(val: unknown) => {
+                        const n = Number(val ?? 0);
+                        const tier = severityTier(n);
+                        return [
+                          <span key="val" style={{ color: tier.color }}>
+                            {n}/100 · {tier.label}
+                          </span>,
+                          "Severity",
+                        ];
+                      }}
                     />
                     <Area
                       type="linear"
                       dataKey="s"
                       stroke="#34D399"
-                      strokeWidth={1.6}
+                      strokeWidth={hoveredSeverity ? 2.1 : 1.6}
                       fill="url(#og-wave-grad)"
+                      isAnimationActive
+                      animationDuration={500}
+                      animationEasing="ease-out"
+                      activeDot={{
+                        r: 5,
+                        fill: hoveredSeverity
+                          ? severityTier(hoveredSeverity.s).color
+                          : "#34D399",
+                        stroke: "#0B0E11",
+                        strokeWidth: 2,
+                      }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
               <div className="flex justify-between font-mono text-[10px] text-slate-400 dark:text-[#9CA3AF] mt-1 tabular-nums">
                 <span>0</span>
+                <span className="text-[9.5px] opacity-75">
+                  {hoveredSeverity
+                    ? severityTier(hoveredSeverity.s).label
+                    : "Hover wave to scrub"}
+                </span>
                 <span>100</span>
               </div>
             </section>
@@ -1366,105 +1598,200 @@ export function OverviewModule({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-[#232B35]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 dark:divide-[#232B35]">
           {[
             {
               label: "Events Processed",
               value: `${Math.round(totalEventsCount / 1000)}k`,
               suffix: "/ 24h",
+              unitLabel: "k ev",
               color: "#10B981",
               data: SPARK_EVENTS,
               footLeft: "Stream active",
               footRight: `${avgScore}% health`,
+              target: "analytics",
+              formatVal: (v: number) => `${v * 3}k events`,
             },
             {
               label: "Protected Endpoints",
               value: `${onlineEps.length}`,
               suffix: `/ ${endpoints.length} online`,
+              unitLabel: "% sync",
               color: "#34D399",
               data: SPARK_HOSTS,
               footLeft: `${encryptedPct}% encrypted`,
               footRight: `${firewallPct}% firewall`,
+              target: "endpoints",
+              formatVal: (v: number) => `${v}% online`,
             },
             {
               label: "Open Findings",
               value: `${openVulns.length}`,
               suffix: "/ detected",
+              unitLabel: "index",
               color: "#F59E0B",
               data: SPARK_FINDINGS,
               footLeft: `${highVulns.length} high`,
               footRight: `${patchPct}% patched`,
+              target: "endpoints",
+              formatVal: (v: number) => `${v} score`,
             },
             {
               label: "Critical Queue",
               value: `${totalPendingActions}`,
               suffix: "/ urgent",
+              unitLabel: "load",
               color: "#F97316",
               data: SPARK_CRITICAL,
               footLeft: `${pendingUsb.length} USB held`,
               footRight: `${rogueDevices.length} rogue LAN`,
+              target: "usb",
+              formatVal: (v: number) => `${v} alerts`,
             },
-          ].map((kpi, idx) => (
-            <div
-              key={kpi.label}
-              className={`${idx > 0 ? "pt-4 sm:pt-0 sm:pl-5" : ""} flex flex-col`}
-            >
-              <div className="text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF]">
-                {kpi.label}
-              </div>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span
-                  className="font-mono text-3xl sm:text-4xl font-bold tabular-nums leading-none"
-                  style={{ color: kpi.color }}
-                >
-                  {kpi.value}
-                </span>
-                <span className="font-mono text-xs text-slate-500 dark:text-[#9CA3AF] tabular-nums">
-                  {kpi.suffix}
-                </span>
-              </div>
-              <div className="h-14 mt-2">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={kpi.data}
-                    margin={{ top: 2, right: 2, left: 2, bottom: 0 }}
+          ].map((kpi, idx) => {
+            const isHovered = hoveredSparkIdx === idx;
+            const activePt =
+              hoveredSparkPoint?.cardIdx === idx ? hoveredSparkPoint : null;
+            return (
+              <div
+                key={kpi.label}
+                role="button"
+                tabIndex={0}
+                onClick={() => onNavigate(kpi.target)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onNavigate(kpi.target);
+                  }
+                }}
+                onMouseEnter={() => setHoveredSparkIdx(idx)}
+                onMouseLeave={() => {
+                  setHoveredSparkIdx(null);
+                  setHoveredSparkPoint((prev) =>
+                    prev?.cardIdx === idx ? null : prev,
+                  );
+                }}
+                className={`group flex flex-col rounded-xl px-3 py-2.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
+                  idx > 0 ? "pt-4 sm:pt-2.5 lg:px-5" : "lg:pr-5"
+                } ${isHovered ? "bg-slate-50/90 dark:bg-[#14191F]/80" : ""}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] group-hover:text-slate-900 dark:group-hover:text-[#F3F4F6] transition-colors">
+                    {kpi.label}
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] tabular-nums transition-opacity duration-150 ${
+                      activePt ? "opacity-100" : "opacity-0"
+                    }`}
+                    style={{ color: kpi.color }}
                   >
-                    <defs>
-                      <linearGradient
-                        id={`og-spark-${idx}`}
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="0%"
-                          stopColor={kpi.color}
-                          stopOpacity={0.28}
-                        />
-                        <stop
-                          offset="100%"
-                          stopColor={kpi.color}
-                          stopOpacity={0.01}
-                        />
-                      </linearGradient>
-                    </defs>
-                    <Area
-                      type="linear"
-                      dataKey="v"
-                      stroke={kpi.color}
-                      strokeWidth={1.7}
-                      fill={`url(#og-spark-${idx})`}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+                    {activePt ? `${activePt.t}: ${activePt.v}` : ""}
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span
+                    className={`font-mono text-3xl sm:text-4xl font-bold tabular-nums leading-none transition-transform duration-150 origin-left ${
+                      isHovered ? "scale-[1.03]" : ""
+                    }`}
+                    style={{
+                      color: kpi.color,
+                      filter: isHovered
+                        ? `drop-shadow(0 0 8px ${kpi.color}40)`
+                        : "none",
+                    }}
+                  >
+                    {kpi.value}
+                  </span>
+                  <span className="font-mono text-xs text-slate-500 dark:text-[#9CA3AF] tabular-nums">
+                    {kpi.suffix}
+                  </span>
+                </div>
+                <div className="h-16 mt-2" onClick={(e) => e.stopPropagation()}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={kpi.data}
+                      margin={{ top: 5, right: 4, left: 4, bottom: 2 }}
+                      onMouseMove={(state) => {
+                        const pIdx =
+                          typeof state?.activeTooltipIndex === "number"
+                            ? state.activeTooltipIndex
+                            : null;
+                        const pt = pIdx !== null ? kpi.data[pIdx] : undefined;
+                        setHoveredSparkPoint(
+                          pt ? { cardIdx: idx, t: pt.t, v: pt.v } : null,
+                        );
+                      }}
+                      onMouseLeave={() =>
+                        setHoveredSparkPoint((prev) =>
+                          prev?.cardIdx === idx ? null : prev,
+                        )
+                      }
+                    >
+                      <defs>
+                        <linearGradient
+                          id={`og-spark-${idx}`}
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor={kpi.color}
+                            stopOpacity={isHovered ? 0.44 : 0.28}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor={kpi.color}
+                            stopOpacity={0.01}
+                          />
+                        </linearGradient>
+                      </defs>
+                      <XAxis dataKey="t" hide />
+                      <Tooltip
+                        contentStyle={tooltipStyle}
+                        labelStyle={{
+                          color: "#9CA3AF",
+                          fontSize: 10,
+                          marginBottom: 1,
+                        }}
+                        itemStyle={{ color: kpi.color }}
+                        cursor={{
+                          stroke: kpi.color,
+                          strokeWidth: 1,
+                          strokeDasharray: "3 3",
+                        }}
+                        formatter={(val: unknown) => [
+                          kpi.formatVal(Number(val ?? 0)),
+                          kpi.label,
+                        ]}
+                      />
+                      <Area
+                        type="linear"
+                        dataKey="v"
+                        stroke={kpi.color}
+                        strokeWidth={isHovered ? 2.3 : 1.7}
+                        fill={`url(#og-spark-${idx})`}
+                        isAnimationActive
+                        animationDuration={450}
+                        animationEasing="ease-out"
+                        activeDot={{
+                          r: 4.5,
+                          fill: kpi.color,
+                          stroke: "#0B0E11",
+                          strokeWidth: 2,
+                        }}
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-[#9CA3AF] mt-1 tabular-nums">
+                  <span>{kpi.footLeft}</span>
+                  <span style={{ color: kpi.color }}>{kpi.footRight}</span>
+                </div>
               </div>
-              <div className="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-[#9CA3AF] mt-1 tabular-nums">
-                <span>{kpi.footLeft}</span>
-                <span style={{ color: kpi.color }}>{kpi.footRight}</span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -1560,7 +1887,7 @@ export function OverviewModule({
                             }
                             onMouseLeave={() => setHoveredMitre(null)}
                             onClick={() => onNavigate("mitre")}
-                            className={`text-center py-1.5 px-2 rounded ${bg} tabular-nums transition-transform hover:scale-105 cursor-pointer`}
+                            className={`text-center py-1.5 px-2 rounded ${bg} tabular-nums transition-all duration-150 hover:scale-105 hover:ring-1 hover:ring-slate-900/25 dark:hover:ring-white/60 cursor-pointer`}
                           >
                             {val === 0 ? "—" : val}
                           </td>
