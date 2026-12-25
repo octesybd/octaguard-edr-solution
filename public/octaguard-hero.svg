@@ -1,136 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="OctaGuard — Powered by Octesy">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="OctaGuard — Enterprise Endpoint Detection, Network Defense & Zero-Trust Control Plane">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B0E11"/>
-      <stop offset="55%" stop-color="#11161C"/>
-      <stop offset="100%" stop-color="#0B0E11"/>
+    <!-- Obsidian Carbon Surface -->
+    <linearGradient id="ogBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A0D"/>
+      <stop offset="52%" stop-color="#0C1117"/>
+      <stop offset="100%" stop-color="#090D12"/>
     </linearGradient>
-    <radialGradient id="glowCenter" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#10B981" stop-opacity="0.06"/>
+
+    <!-- Focused Emblem Aura (tight, crisp, zero muddy fog) -->
+    <radialGradient id="ogAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.26"/>
+      <stop offset="48%" stop-color="#10B981" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="bladeA" x1="0" y1="0" x2="1" y2="1">
+
+    <radialGradient id="ogCornerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Wordmark Gradient -->
+    <linearGradient id="ogWordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+
+    <!-- True Sculpted 8-Blade Emblem Gradients -->
+    <linearGradient id="bladeLit" x1="20" y1="0" x2="80" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="45%" stop-color="#34D399"/>
       <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
-    <linearGradient id="bladeB" x1="1" y1="0" x2="0" y2="1">
+    <linearGradient id="bladeMid" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#047857"/>
     </linearGradient>
-    <linearGradient id="scanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="bladeDeep" x1="50" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#070A0D"/>
+    </linearGradient>
+    <linearGradient id="bladeKey" x1="30" y1="5" x2="75" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <!-- Precision Top Edge Scan Line -->
+    <linearGradient id="topScan" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#34D399" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#06B6D4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Telemetry Wave Fill -->
+    <linearGradient id="waveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.95"/>
+      <stop offset="82%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="bannerClip">
-      <rect x="0" y="0" width="1200" height="300" rx="20"/>
+
+    <!-- Subtle Blueprint Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+
+    <clipPath id="clip">
+      <rect x="0" y="0" width="1280" height="340" rx="18"/>
     </clipPath>
+
     <style>
-      .spin-cw { transform-box: fill-box; transform-origin: center; animation: spinCw 16s linear infinite; }
-      .spin-ccw { transform-box: fill-box; transform-origin: center; animation: spinCcw 11s linear infinite; }
-      .core-pulse { transform-box: fill-box; transform-origin: center; animation: corePulse 2.6s ease-in-out infinite; }
-      .scan-sweep { animation: scanSweep 4.8s ease-in-out infinite; }
-      .dot-blink { animation: dotBlink 1.8s ease-in-out infinite; }
-      .title-text { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; }
-      .mono-text { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-      @keyframes spinCw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes spinCcw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-      @keyframes corePulse {
-        0%, 100% { transform: scale(0.92); opacity: 0.85; }
-        50% { transform: scale(1.12); opacity: 1; }
+      .og-rot { transform-box: view-box; transform-origin: 50px 50px; animation: ogSpin 18s linear infinite; }
+      .og-arc { transform-box: view-box; transform-origin: 155px 170px; animation: ogSpinRev 24s linear infinite; }
+      .og-sweep { animation: ogSweep 5.2s ease-in-out infinite; }
+      .og-pulse { animation: ogPulse 2.8s ease-in-out infinite; }
+      .f-sans { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      @keyframes ogSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes ogSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes ogSweep {
+        0% { transform: translateX(-340px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(1320px); opacity: 0; }
       }
-      @keyframes scanSweep {
-        0% { transform: translateX(-260px); opacity: 0; }
-        20% { opacity: 0.9; }
-        80% { opacity: 0.9; }
-        100% { transform: translateX(1260px); opacity: 0; }
-      }
-      @keyframes dotBlink {
-        0%, 100% { opacity: 0.45; }
+      @keyframes ogPulse {
+        0%, 100% { opacity: 0.65; }
         50% { opacity: 1; }
       }
     </style>
   </defs>
 
-  <g clip-path="url(#bannerClip)">
-    <!-- Canvas -->
-    <rect x="0" y="0" width="1200" height="300" fill="url(#bgGrad)"/>
+  <g clip-path="url(#clip)">
+    <!-- Base Obsidian Canvas + Crisp Blueprint Grid -->
+    <rect width="1280" height="340" fill="url(#ogBg)"/>
+    <rect width="1280" height="340" fill="url(#grid)"/>
 
-    <!-- Ambient Emerald Glow -->
-    <circle cx="195" cy="150" r="220" fill="url(#glowCenter)"/>
-    <circle cx="1050" cy="40" r="180" fill="url(#glowCenter)" opacity="0.6"/>
+    <!-- Subtle Focused Backlights -->
+    <circle cx="155" cy="170" r="190" fill="url(#ogAura)"/>
+    <circle cx="1130" cy="110" r="240" fill="url(#ogCornerGlow)"/>
 
-    <!-- Subtle constellation nodes (right side) -->
-    <g stroke="#232B35" stroke-width="1" opacity="0.7">
-      <line x1="880" y1="68" x2="985" y2="112"/>
-      <line x1="985" y1="112" x2="1085" y2="74"/>
-      <line x1="985" y1="112" x2="1030" y2="210"/>
-      <line x1="1030" y1="210" x2="1135" y2="178"/>
-      <line x1="910" y1="226" x2="1030" y2="210"/>
+    <!-- Top Edge Hairline Accent + Animated Scan Beam -->
+    <rect x="0" y="0" width="1280" height="1.5" fill="#1F2933"/>
+    <rect x="0" y="0" width="320" height="2.2" fill="url(#topScan)" class="og-sweep"/>
+
+    <!-- LEFT: Precision Reticle + True Sculpted 8-Blade Kinetic Aperture Emblem -->
+    <g class="og-arc">
+      <circle cx="155" cy="170" r="96" fill="none" stroke="#1E293B" stroke-width="1"/>
+      <path d="M 155 68 A 102 102 0 0 1 245 122" fill="none" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/>
+      <path d="M 155 272 A 102 102 0 0 1 65 218" fill="none" stroke="#06B6D4" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/>
     </g>
-    <g>
-      <circle cx="880" cy="68" r="3" fill="#34D399" class="dot-blink"/>
-      <circle cx="985" cy="112" r="4" fill="#10B981"/>
-      <circle cx="1085" cy="74" r="2.5" fill="#F59E0B" class="dot-blink"/>
-      <circle cx="1030" cy="210" r="3.5" fill="#34D399"/>
-      <circle cx="1135" cy="178" r="2.5" fill="#F97316" class="dot-blink"/>
-      <circle cx="910" cy="226" r="2.5" fill="#10B981" class="dot-blink"/>
+    <!-- Reticle ticks -->
+    <g stroke="#334155" stroke-width="1.2">
+      <line x1="155" y1="56" x2="155" y2="66"/>
+      <line x1="155" y1="274" x2="155" y2="284"/>
+      <line x1="41" y1="170" x2="51" y2="170"/>
+      <line x1="259" y1="170" x2="269" y2="170"/>
     </g>
 
-    <!-- Animated 8-Blade Kinetic OctaGuard Emblem -->
-    <g transform="translate(195,150)">
-      <!-- Outer Orbital Ring (CCW) -->
-      <circle r="86" fill="none" stroke="#232B35" stroke-width="1.5" stroke-dasharray="10 8" class="spin-ccw"/>
-      <circle r="76" fill="none" stroke="#10B981" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="28 18" class="spin-cw"/>
-
-      <!-- 8 Rotating Kinetic Aperture Blades -->
-      <g class="spin-cw" transform="scale(2.05)">
-        <path d="M 4,-26 L 17,-18 L 10,-6 L 2,-14 Z" fill="url(#bladeA)"/>
-        <path d="M 21,-15 L 26,0 L 14,5 L 11,-7 Z" fill="url(#bladeB)"/>
-        <path d="M 24,8 L 14,22 L 4,14 L 11,4 Z" fill="url(#bladeA)"/>
-        <path d="M 9,25 L -6,26 L -5,14 L 6,13 Z" fill="url(#bladeB)"/>
-        <path d="M -11,24 L -23,12 L -14,3 L -5,12 Z" fill="url(#bladeA)"/>
-        <path d="M -25,6 L -24,-10 L -12,-7 L -13,5 Z" fill="url(#bladeB)"/>
-        <path d="M -20,-15 L -7,-25 L -1,-14 L -11,-7 Z" fill="url(#bladeA)"/>
-        <path d="M -1,-26 L 12,-23 L 7,-12 L -2,-15 Z" fill="url(#bladeB)"/>
+    <!-- Exact 8-Blade Aperture scaled neatly into (155, 170) -->
+    <g transform="translate(81, 96) scale(1.48)">
+      <g class="og-rot">
+        <g transform="rotate(0 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeKey)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.5"/></g>
+        <g transform="rotate(45 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeMid)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
+        <g transform="rotate(90 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeLit)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
+        <g transform="rotate(135 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeMid)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
+        <g transform="rotate(180 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeLit)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
+        <g transform="rotate(225 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeMid)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
+        <g transform="rotate(270 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeLit)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
+        <g transform="rotate(315 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="url(#bladeMid)"/><path d="M47.5 23L61 36.5L52.5 34.2L41 28.5L47.5 23Z" fill="url(#bladeDeep)" fill-opacity="0.72"/></g>
       </g>
-
-      <!-- Fixed Core Node with Soft Pulse -->
-      <circle r="17" fill="#0B0E11" stroke="#34D399" stroke-width="2.5"/>
-      <circle r="7" fill="#34D399" class="core-pulse"/>
+      <circle cx="50" cy="50" r="19.5" stroke="#34D399" stroke-width="1.2" stroke-opacity="0.5"/>
+      <path d="M50 36.5L59.5 40.5L63.5 50L59.5 59.5L50 63.5L40.5 59.5L36.5 50L40.5 40.5L50 36.5Z" fill="#070A0D" stroke="#10B981" stroke-width="1.6"/>
+      <path d="M50 42.5L55.5 48L50 57.5L44.5 48L50 42.5Z" fill="url(#bladeKey)" class="og-pulse"/>
     </g>
 
-    <!-- Brand Lockup Typography -->
-    <g transform="translate(328,118)">
-      <text x="0" y="-26" fill="#34D399" font-size="12" letter-spacing="4" class="mono-text">POWERED BY OCTESY · ZERO-TRUST XDR</text>
-      <text x="0" y="34" fill="#F3F4F6" font-size="68" letter-spacing="-2" class="title-text">Octa<tspan fill="#10B981">Guard</tspan></text>
-      <text x="2" y="68" fill="#9CA3AF" font-size="17" class="title-text" style="font-weight:500;">Endpoint Detection, Network Security, USB Control &amp; Remote Containment</text>
+    <!-- CENTER: Sharp Architectural Wordmark & Value Prop -->
+    <g transform="translate(302, 0)">
+      <text x="2" y="102" fill="#34D399" font-size="11.5" font-weight="600" letter-spacing="3.2" class="f-mono">OCTESY SECURITY PLATFORM  ·  EDR / XDR v2.0.0</text>
+      <text x="0" y="176" fill="#F8FAFC" font-size="76" font-weight="800" letter-spacing="-3" class="f-sans">Octa<tspan fill="url(#ogWordGrad)">Guard</tspan></text>
+      <text x="2" y="216" fill="#94A3B8" font-size="18.5" font-weight="500" class="f-sans">Multi-Tenant Endpoint Detection, Network Defense,</text>
+      <text x="2" y="242" fill="#94A3B8" font-size="18.5" font-weight="500" class="f-sans">Zero-Trust USB Control &amp; Remote Containment</text>
 
-      <!-- Status Chips Row -->
-      <g transform="translate(0,92)">
-        <rect x="0" y="0" width="142" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
-        <circle cx="15" cy="14" r="3.5" fill="#10B981" class="dot-blink"/>
-        <text x="27" y="18" fill="#F3F4F6" font-size="11" class="mono-text">14 SOC Modules</text>
-
-        <rect x="154" y="0" width="146" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
-        <circle cx="169" cy="14" r="3.5" fill="#34D399"/>
-        <text x="181" y="18" fill="#F3F4F6" font-size="11" class="mono-text">Live WebSockets</text>
-
-        <rect x="312" y="0" width="150" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
-        <circle cx="327" cy="14" r="3.5" fill="#F59E0B"/>
-        <text x="339" y="18" fill="#F3F4F6" font-size="11" class="mono-text">XLSX · PDF · PPTX</text>
-
-        <rect x="474" y="0" width="136" height="28" rx="8" fill="#14191F" stroke="#232B35"/>
-        <circle cx="489" cy="14" r="3.5" fill="#F97316"/>
-        <text x="501" y="18" fill="#F3F4F6" font-size="11" class="mono-text">Go Split Agent</text>
+      <!-- Clean Unboxed Metadata Strip (No Clunky Pill Boxes) -->
+      <g transform="translate(2, 278)" class="f-mono" font-size="11.5" font-weight="600">
+        <text x="0" y="0" fill="#10B981">15 MODULES</text>
+        <text x="98" y="0" fill="#334155">/</text>
+        <text x="116" y="0" fill="#06B6D4">5-ROLE RBAC</text>
+        <text x="224" y="0" fill="#334155">/</text>
+        <text x="242" y="0" fill="#F59E0B">SHA-256 LEDGER</text>
+        <text x="372" y="0" fill="#334155">/</text>
+        <text x="390" y="0" fill="#34D399">GO SPLIT AGENT</text>
       </g>
     </g>
 
-    <!-- Bottom Scanning Telemetry Beam -->
-    <rect x="0" y="295" width="240" height="3" fill="url(#scanLine)" class="scan-sweep"/>
+    <!-- Vertical Hairline Separator -->
+    <line x1="874" y1="54" x2="874" y2="286" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- RIGHT: Precision Telemetry Panel (Clean Vector, Zero Clutter) -->
+    <g transform="translate(910, 56)">
+      <text x="0" y="18" fill="#64748B" font-size="10.5" font-weight="600" letter-spacing="2.2" class="f-mono">TELEMETRY POSTURE</text>
+      <text x="320" y="18" fill="#34D399" font-size="10.5" font-weight="600" text-anchor="end" class="f-mono">HMAC-SHA256</text>
+
+      <!-- Sharp Waveform Visual -->
+      <path d="M 0 112 L 28 112 L 42 104 L 56 116 L 76 92 L 94 120 L 116 112 L 138 112 L 154 74 L 168 128 L 184 96 L 200 112 L 228 112 L 244 82 L 260 112 L 282 106 L 302 112 L 320 112 L 320 156 L 0 156 Z" fill="url(#waveFill)"/>
+      <path d="M 0 112 L 28 112 L 42 104 L 56 116 L 76 92 L 94 120 L 116 112 L 138 112 L 154 74 L 168 128 L 184 96 L 200 112 L 228 112 L 244 82 L 260 112 L 282 106 L 302 112 L 320 112" fill="none" stroke="url(#waveStroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="0" y1="156" x2="320" y2="156" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="154" cy="74" r="3.5" fill="#F59E0B" class="og-pulse"/>
+      <circle cx="244" cy="82" r="3" fill="#34D399"/>
+
+      <!-- 2x2 Minimal Spec Readout -->
+      <g transform="translate(0, 182)">
+        <text x="0" y="0" fill="#64748B" font-size="10" class="f-mono">CONTROL PLANE</text>
+        <text x="0" y="19" fill="#E2E8F0" font-size="13.5" font-weight="700" class="f-sans">Express + WebSocket</text>
+
+        <text x="176" y="0" fill="#64748B" font-size="10" class="f-mono">EXPORTS &amp; SIEM</text>
+        <text x="176" y="19" fill="#E2E8F0" font-size="13.5" font-weight="700" class="f-sans">CEF · Syslog · STIX</text>
+
+        <text x="0" y="48" fill="#64748B" font-size="10" class="f-mono">AUTHENTICATION</text>
+        <text x="0" y="67" fill="#E2E8F0" font-size="13.5" font-weight="700" class="f-sans">scrypt · TOTP 2FA</text>
+
+        <text x="176" y="48" fill="#64748B" font-size="10" class="f-mono">REPORT ENGINE</text>
+        <text x="176" y="67" fill="#E2E8F0" font-size="13.5" font-weight="700" class="f-sans">XLSX · PDF · PPTX</text>
+      </g>
+    </g>
   </g>
 
-  <!-- Crisp Outer Border -->
-  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="20" fill="none" stroke="#232B35" stroke-width="1.5"/>
+  <!-- Crisp Outer Hairline Border -->
+  <rect x="0.75" y="0.75" width="1278.5" height="338.5" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5"/>
 </svg>

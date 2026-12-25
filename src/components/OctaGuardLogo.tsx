@@ -4,6 +4,8 @@ interface IconProps {
   size?: number;
   className?: string;
   animated?: boolean;
+  paused?: boolean;
+  pauseOnHover?: boolean;
 }
 
 /**
@@ -13,7 +15,13 @@ interface IconProps {
  * security vault aperture, with Cyber Emerald (#10B981) -> Matrix Mint (#34D399) metallic depth
  * and one subtle Signal/Platinum keystone blade nodding to "Guard" / continuous verification.
  */
-export function OctaGuardIcon({ size = 36, className = '', animated = false }: IconProps) {
+export function OctaGuardIcon({
+  size = 36,
+  className = '',
+  animated = false,
+  paused = false,
+  pauseOnHover = false,
+}: IconProps) {
   const uid = React.useId().replace(/:/g, '');
   const litGrad = `og-k-lit-${uid}`;
   const midGrad = `og-k-mid-${uid}`;
@@ -64,7 +72,14 @@ export function OctaGuardIcon({ size = 36, className = '', animated = false }: I
       <circle cx="50" cy="50" r="36" fill={`url(#${glowId})`} />
 
       {/* Rotating outer kinetic aperture ring */}
-      <g className={animated ? 'animate-octa-cw' : undefined} style={{ transformOrigin: '50px 50px' }}>
+      <g
+        className={
+          animated
+            ? `animate-octa-cw ${pauseOnHover ? 'octa-pause-on-hover' : ''} ${paused ? 'octa-spin-paused' : ''}`
+            : undefined
+        }
+        style={{ transformOrigin: '50px 50px' }}
+      >
         {blades.map((angle, idx) => {
           const isKeystone = idx === 0;
           const isAlternate = idx % 2 === 1;

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  Activity,
   ArrowRight,
   BarChart3,
   Bell,
@@ -21,16 +22,19 @@ import {
   Play,
   Plus,
   Search,
+  Settings2,
   ShieldAlert,
   ShieldCheck,
   Sun,
   Terminal,
   Usb,
+  Users,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
 import { OctaGuardIcon } from './OctaGuardLogo';
+import { playUiSound } from '../lib/audio';
 
 export type NavView =
   | 'overview'
@@ -46,7 +50,8 @@ export type NavView =
   | 'remote'
   | 'email'
   | 'audit'
-  | 'analytics';
+  | 'analytics'
+  | 'users';
 
 export type DockQuickAction = 'add-endpoint' | 'send-warning' | 'enroll' | 'sim-usb';
 
@@ -58,27 +63,38 @@ export interface ModuleItem {
   description: string;
   icon: React.ComponentType<{ className?: string }>;
   pinned?: boolean;
+  /** Distinct vibrant zero-red accent color for icon */
+  iconColor: string;
+  /** Subtle matching icon container tint */
+  iconBg: string;
+  /** GPU-composited micro-animation class */
+  iconAnim: string;
 }
 
 export const ALL_MODULES: ModuleItem[] = [
-  { view: 'overview', label: 'Dashboard', short: 'Home', domain: 'Observe', description: 'Live XDR posture, risk heatmaps & telemetry', icon: LayoutDashboard, pinned: true },
-  { view: 'network', label: 'Network Map', short: 'Network', domain: 'Observe', description: 'ARP/TCP topology, rogue hosts & open ports', icon: Network, pinned: true },
-  { view: 'analytics', label: 'Analytics & SLA', short: 'Analytics', domain: 'Observe', description: 'MTTR trends, weekly block ratios & metrics', icon: BarChart3 },
-  { view: 'mitre', label: 'MITRE ATT&CK', short: 'MITRE', domain: 'Observe', description: 'Technique hunting matrix & adversary mapping', icon: Crosshair },
+  { view: 'overview', label: 'Dashboard', short: 'Home', domain: 'Observe', description: 'Live XDR posture, risk heatmaps & telemetry', icon: LayoutDashboard, pinned: true, iconColor: 'text-[#10B981] dark:text-[#34D399]', iconBg: 'bg-[#10B981]/14', iconAnim: 'icon-anim-breathe' },
+  { view: 'network', label: 'Network Map', short: 'Network', domain: 'Observe', description: 'ARP/TCP topology, rogue hosts & open ports', icon: Network, pinned: true, iconColor: 'text-[#0891B2] dark:text-[#22D3EE]', iconBg: 'bg-[#06B6D4]/14', iconAnim: 'icon-anim-pulse' },
+  { view: 'analytics', label: 'Analytics & SLA', short: 'Analytics', domain: 'Observe', description: 'MTTR trends, weekly block ratios & metrics', icon: BarChart3, iconColor: 'text-[#4F46E5] dark:text-[#818CF8]', iconBg: 'bg-[#6366F1]/14', iconAnim: 'icon-anim-float' },
+  { view: 'mitre', label: 'MITRE ATT&CK', short: 'MITRE', domain: 'Observe', description: 'Technique hunting matrix & adversary mapping', icon: Crosshair, iconColor: 'text-[#EA580C] dark:text-[#F97316]', iconBg: 'bg-[#F97316]/14', iconAnim: 'icon-anim-spin' },
 
-  { view: 'endpoints', label: 'Endpoints & CVEs', short: 'Endpoints', domain: 'Protect', description: 'Fleet telemetry, static IPs, MACs & patching', icon: Laptop, pinned: true },
-  { view: 'usb', label: 'USB Control', short: 'USB', domain: 'Protect', description: 'Zero-Trust hold, allowlist, read-only & eject', icon: Usb, pinned: true },
-  { view: 'web', label: 'Web Blocker', short: 'Web', domain: 'Protect', description: 'DNS/hosts rules, feeds & URL phishing scan', icon: Globe2, pinned: true },
-  { view: 'email', label: 'Email Shield', short: 'Email', domain: 'Protect', description: 'SPF/DKIM/DMARC telemetry & quarantine', icon: Mail },
+  { view: 'endpoints', label: 'Endpoints & CVEs', short: 'Endpoints', domain: 'Protect', description: 'Fleet telemetry, static IPs, MACs & patching', icon: Laptop, pinned: true, iconColor: 'text-[#0D9488] dark:text-[#2DD4BF]', iconBg: 'bg-[#14B8A6]/14', iconAnim: 'icon-anim-float' },
+  { view: 'usb', label: 'USB Control', short: 'USB', domain: 'Protect', description: 'Zero-Trust hold, allowlist, read-only & eject', icon: Usb, pinned: true, iconColor: 'text-[#D97706] dark:text-[#FBBF24]', iconBg: 'bg-[#F59E0B]/14', iconAnim: 'icon-anim-wiggle' },
+  { view: 'web', label: 'Web Blocker', short: 'Web', domain: 'Protect', description: 'DNS/hosts rules, feeds & URL phishing scan', icon: Globe2, pinned: true, iconColor: 'text-[#0284C7] dark:text-[#38BDF8]', iconBg: 'bg-[#0EA5E9]/14', iconAnim: 'icon-anim-spin' },
+  { view: 'email', label: 'Email Shield', short: 'Email', domain: 'Protect', description: 'SPF/DKIM/DMARC telemetry & quarantine', icon: Mail, iconColor: 'text-[#7C3AED] dark:text-[#A78BFA]', iconBg: 'bg-[#8B5CF6]/14', iconAnim: 'icon-anim-tilt' },
 
-  { view: 'threat-defense', label: 'Malware & Brute Force', short: 'Defense', domain: 'Respond', description: 'Ransomware guard & login attack defense', icon: ShieldAlert },
-  { view: 'ioc', label: 'Malicious IOC Intel', short: 'IOCs', domain: 'Respond', description: 'Manage hashes, IPs & indicator blocklists', icon: ShieldCheck },
-  { view: 'fim', label: 'File Integrity Mon.', short: 'FIM', domain: 'Respond', description: 'SHA-256 baseline verification & drift alerts', icon: FileDiff },
-  { view: 'remote', label: 'Remote Control', short: 'Remote', domain: 'Respond', description: 'Quarantine, lock, restart & signed kill commands', icon: Terminal },
+  { view: 'threat-defense', label: 'Malware & Brute Force', short: 'Defense', domain: 'Respond', description: 'Ransomware guard & login attack defense', icon: ShieldAlert, iconColor: 'text-[#EA580C] dark:text-[#FB923C]', iconBg: 'bg-[#FB923C]/14', iconAnim: 'icon-anim-pulse' },
+  { view: 'ioc', label: 'Malicious IOC Intel', short: 'IOCs', domain: 'Respond', description: 'Manage hashes, IPs & indicator blocklists', icon: ShieldCheck, iconColor: 'text-[#059669] dark:text-[#34D399]', iconBg: 'bg-[#34D399]/14', iconAnim: 'icon-anim-breathe' },
+  { view: 'fim', label: 'File Integrity Mon.', short: 'FIM', domain: 'Respond', description: 'SHA-256 baseline verification & drift alerts', icon: FileDiff, iconColor: 'text-[#06B6D4] dark:text-[#67E8F9]', iconBg: 'bg-[#22D3EE]/14', iconAnim: 'icon-anim-float' },
+  { view: 'remote', label: 'Remote Control', short: 'Remote', domain: 'Respond', description: 'Quarantine, lock, restart & signed kill commands', icon: Terminal, iconColor: 'text-[#2563EB] dark:text-[#60A5FA]', iconBg: 'bg-[#3B82F6]/14', iconAnim: 'icon-anim-float' },
 
-  { view: 'config', label: 'Conf. Assessment', short: 'CIS', domain: 'Govern', description: 'CIS hardening benchmarks & auto-harden', icon: ShieldCheck },
-  { view: 'audit', label: 'Reports & Audit Chain', short: 'Reports', domain: 'Govern', description: 'Excel, PDF, PPTX exports & SHA-256 ledger', icon: FileText, pinned: true },
+  { view: 'config', label: 'Conf. Assessment', short: 'CIS', domain: 'Govern', description: 'CIS hardening benchmarks & auto-harden', icon: ShieldCheck, iconColor: 'text-[#16A34A] dark:text-[#4ADE80]', iconBg: 'bg-[#22C55E]/14', iconAnim: 'icon-anim-breathe' },
+  { view: 'audit', label: 'Reports & Audit Chain', short: 'Reports', domain: 'Govern', description: 'Excel, PDF, PPTX exports & SHA-256 ledger', icon: FileText, pinned: true, iconColor: 'text-[#CA8A04] dark:text-[#FACC15]', iconBg: 'bg-[#EAB308]/14', iconAnim: 'icon-anim-float' },
+  { view: 'users', label: 'Users & Settings', short: 'Users', domain: 'Govern', description: 'Create users, IDs, strict passwords, roles & activity logs', icon: Users, pinned: true, iconColor: 'text-[#7C3AED] dark:text-[#C4B5FD]', iconBg: 'bg-[#A78BFA]/16', iconAnim: 'icon-anim-pulse' },
 ];
+
+const MODULE_STYLE_MAP = new Map<NavView, { iconColor: string; iconBg: string; iconAnim: string }>(
+  ALL_MODULES.map((m) => [m.view, { iconColor: m.iconColor, iconBg: m.iconBg, iconAnim: m.iconAnim }]),
+);
 
 export interface PaletteResult {
   id: string;
@@ -209,6 +225,19 @@ function getPinnedSubMenu(view: NavView, pendingUsbCount: number): DockSubMenuCo
           { id: 'audit-chain', label: 'Audit Chain & Policy', description: 'SHA-256 tamper-proof ledger', icon: ShieldCheck, view: 'audit' },
         ],
       };
+    case 'users':
+      return {
+        eyebrow: 'Access & Settings',
+        title: 'Users & Settings',
+        align: 'right',
+        coveredViews: ['users'],
+        items: [
+          { id: 'users-rbac', label: 'Users & RBAC', description: 'Create accounts, IDs, passwords & menus', icon: Users, view: 'users' },
+          { id: 'users-activity', label: 'Activity Monitor', description: 'Logins, downloads & settings logs', icon: Activity, view: 'users' },
+          { id: 'users-security', label: '2FA & Sessions', description: 'TOTP setup & token revocation', icon: KeyRound, view: 'users' },
+          { id: 'users-settings', label: 'Workspace Settings', description: 'Org policy, branding & fonts', icon: Settings2, view: 'users' },
+        ],
+      };
     default:
       return null;
   }
@@ -221,6 +250,7 @@ interface FloatingDockProps {
   soundEnabled: boolean;
   theme: 'dark' | 'light';
   canManage: boolean;
+  canAccessView?: (v: NavView) => boolean;
   launcherOpen: boolean;
   notifOpen: boolean;
   onSelectView: (v: NavView) => void;
@@ -298,6 +328,7 @@ function DockSubMenuPopover({
   config,
   activeView,
   canManage,
+  canAccessView,
   onPickItem,
   onPointerEnter,
   onPointerLeave,
@@ -305,6 +336,7 @@ function DockSubMenuPopover({
   config: DockSubMenuConfig;
   activeView: NavView;
   canManage: boolean;
+  canAccessView?: (v: NavView) => boolean;
   onPickItem: (item: DockSubItem) => void;
   onPointerEnter: () => void;
   onPointerLeave: () => void;
@@ -316,7 +348,9 @@ function DockSubMenuPopover({
         ? 'right-0'
         : 'left-1/2 -translate-x-1/2';
 
-  const visibleItems = config.items.filter((item) => !item.requiresManage || canManage);
+  const visibleItems = config.items.filter(
+    (item) => (!item.requiresManage || canManage) && (!item.view || !canAccessView || canAccessView(item.view)),
+  );
 
   return (
     <motion.div
@@ -349,6 +383,7 @@ function DockSubMenuPopover({
         <div className="flex flex-col gap-0.5">
           {visibleItems.map((item) => {
             const Icon = item.icon;
+            const modStyle = item.view ? MODULE_STYLE_MAP.get(item.view) : undefined;
             const isActive =
               Boolean(item.view) &&
               item.view === activeView &&
@@ -360,9 +395,20 @@ function DockSubMenuPopover({
                   ? 'text-[#F59E0B]'
                   : item.accent === 'emerald'
                     ? 'text-[#10B981]'
-                    : isActive
-                      ? 'text-[#10B981] dark:text-[#34D399]'
-                      : 'text-slate-500 dark:text-[#9CA3AF] group-hover/sub:text-[#10B981] dark:group-hover/sub:text-[#34D399]';
+                    : modStyle
+                      ? modStyle.iconColor
+                      : 'text-[#10B981] dark:text-[#34D399]';
+            const iconBgClass =
+              item.accent === 'orange'
+                ? 'bg-[#F97316]/14'
+                : item.accent === 'amber'
+                  ? 'bg-[#F59E0B]/14'
+                  : item.accent === 'emerald'
+                    ? 'bg-[#10B981]/14'
+                    : modStyle
+                      ? modStyle.iconBg
+                      : 'bg-slate-100 dark:bg-[#0B0E11]';
+            const iconAnimClass = modStyle?.iconAnim ?? 'icon-anim-float';
 
             return (
               <React.Fragment key={item.id}>
@@ -379,19 +425,9 @@ function DockSubMenuPopover({
                   }`}
                 >
                   <span
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                      isActive
-                        ? 'bg-[#10B981]/20'
-                        : item.accent === 'orange'
-                          ? 'bg-[#F97316]/12'
-                          : item.accent === 'amber'
-                            ? 'bg-[#F59E0B]/12'
-                            : item.accent === 'emerald'
-                              ? 'bg-[#10B981]/12'
-                              : 'bg-slate-100 dark:bg-[#0B0E11] group-hover/sub:bg-[#10B981]/12'
-                    }`}
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-150 group-hover/sub:scale-110 ${iconBgClass}`}
                   >
-                    <Icon className={`w-3.5 h-3.5 transition-colors ${iconAccent}`} />
+                    <Icon className={`w-3.5 h-3.5 ${iconAccent} ${iconAnimClass}`} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1.5">
@@ -436,6 +472,7 @@ export function FloatingCommandDock({
   soundEnabled,
   theme,
   canManage,
+  canAccessView,
   launcherOpen,
   notifOpen,
   onSelectView,
@@ -450,7 +487,8 @@ export function FloatingCommandDock({
   onLogout,
   notifSlot,
 }: FloatingDockProps) {
-  const pinned = ALL_MODULES.filter((m) => m.pinned);
+  const allowView = canAccessView ?? (() => true);
+  const pinned = ALL_MODULES.filter((m) => m.pinned && allowView(m.view));
   const shortcuts = useOsShortcuts();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -465,7 +503,10 @@ export function FloatingCommandDock({
   // Instant switch when hovering any dock item — zero delay, zero stuck menu
   const openHover = (id: string) => {
     cancelClose();
-    setHoveredId((prev) => (prev === id ? prev : id));
+    setHoveredId((prev) => {
+      if (prev !== id && soundEnabled) playUiSound('hover');
+      return prev === id ? prev : id;
+    });
   };
 
   // Gentle grace period ONLY when leaving the dock toward the popover above
@@ -506,7 +547,7 @@ export function FloatingCommandDock({
     items: [
       {
         id: 'open-launcher',
-        label: 'Open All 14 Modules',
+        label: `Open All ${ALL_MODULES.length} Modules`,
         description: 'Full-screen security matrix',
         icon: Grid2x2,
         action: 'open-launcher',
@@ -516,11 +557,13 @@ export function FloatingCommandDock({
       { id: 'quick-endpoints', label: 'Endpoints & CVEs', description: 'Hosts, IPs & vulnerabilities', icon: Laptop, view: 'endpoints' },
       { id: 'quick-usb', label: 'USB Control', description: 'Zero-Trust device queue', icon: Usb, view: 'usb', badge: pendingUsbCount },
       { id: 'quick-audit', label: 'Reports Studio', description: 'Excel, PDF & PPTX exports', icon: FileText, view: 'audit' },
+      { id: 'quick-users', label: 'Users & Settings', description: 'RBAC, IDs, passwords & activity', icon: Users, view: 'users' },
     ],
   };
 
   const handleSubItemClick = (item: DockSubItem) => {
     closeImmediately();
+    if (soundEnabled) playUiSound('click');
     if (item.action === 'open-launcher') {
       onToggleLauncher();
     } else if (item.action && onQuickAction) {
@@ -562,6 +605,7 @@ export function FloatingCommandDock({
                 config={launcherSubMenu}
                 activeView={activeView}
                 canManage={canManage}
+                canAccessView={allowView}
                 onPickItem={handleSubItemClick}
                 onPointerEnter={() => openHover('launcher')}
                 onPointerLeave={scheduleClose}
@@ -572,18 +616,29 @@ export function FloatingCommandDock({
             type="button"
             onClick={() => {
               closeImmediately();
+              if (soundEnabled) playUiSound('open');
               onToggleLauncher();
             }}
             aria-label="Open module launcher"
             aria-expanded={hoveredId === 'launcher' || launcherOpen}
             className={`group relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-all duration-150 ${
               launcherOpen || hoveredId === 'launcher'
-                ? 'bg-[#10B981]/18 ring-1 ring-[#10B981]/70'
+                ? 'bg-[#10B981]/20 ring-1 ring-[#10B981]/75 shadow-[0_0_20px_rgba(16,185,129,0.35)]'
                 : 'hover:bg-slate-100 dark:hover:bg-[#0B0E11]'
             }`}
           >
-            <span className="pointer-events-none inline-flex transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[22deg]">
-              <OctaGuardIcon size={28} />
+            {/* Continuously rotating emblem — pauses smoothly & zooms when hovered or clicked */}
+            <span
+              className={`pointer-events-none inline-flex transition-transform duration-200 ease-out ${
+                launcherOpen || hoveredId === 'launcher' ? 'scale-125' : 'group-hover:scale-125'
+              }`}
+            >
+              <OctaGuardIcon
+                size={28}
+                animated
+                pauseOnHover
+                paused={launcherOpen || hoveredId === 'launcher'}
+              />
             </span>
           </button>
         </div>
@@ -611,6 +666,7 @@ export function FloatingCommandDock({
                     config={subMenu}
                     activeView={activeView}
                     canManage={canManage}
+                    canAccessView={allowView}
                     onPickItem={handleSubItemClick}
                     onPointerEnter={() => openHover(mod.view)}
                     onPointerLeave={scheduleClose}
@@ -624,24 +680,25 @@ export function FloatingCommandDock({
                 type="button"
                 onClick={() => {
                   closeImmediately();
+                  if (soundEnabled) playUiSound('click');
                   onSelectView(mod.view);
                 }}
                 aria-label={mod.label}
                 aria-expanded={isHovered && Boolean(subMenu)}
-                className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-colors duration-150 ${
+                className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 cursor-pointer transition-all duration-150 ${
                   active
-                    ? 'bg-[#10B981]/16 text-[#10B981]'
+                    ? `${mod.iconBg} ring-1 ring-current/25 shadow-sm`
                     : isHovered
-                      ? 'text-slate-900 dark:text-[#F3F4F6] bg-slate-100 dark:bg-[#0B0E11]/90'
-                      : 'text-slate-600 dark:text-[#9CA3AF]'
+                      ? `${mod.iconBg} scale-105`
+                      : 'hover:bg-slate-100 dark:hover:bg-[#0B0E11]/80'
                 }`}
               >
                 <span
                   className={`pointer-events-none inline-flex transition-transform duration-150 ${
-                    isHovered ? '-translate-y-0.5 scale-110' : ''
+                    isHovered ? '-translate-y-0.5 scale-115' : ''
                   }`}
                 >
-                  <Icon className="w-[18px] h-[18px]" />
+                  <Icon className={`w-[18px] h-[18px] ${mod.iconColor} ${isHovered ? '' : mod.iconAnim}`} />
                 </span>
                 {mod.view === 'usb' && pendingUsbCount > 0 && (
                   <span className="pointer-events-none absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F97316] text-[#0B0E11] font-mono text-[9.5px] font-bold flex items-center justify-center tabular-nums shadow-sm">
@@ -670,27 +727,28 @@ export function FloatingCommandDock({
         >
           <AnimatePresence>
             {showHoverUI && hoveredId === 'all-modules' && (
-              <DockTooltipPill label="All Modules (14)" shortcut={shortcuts.apps} tone="emerald" />
+              <DockTooltipPill label={`All Modules (${ALL_MODULES.length})`} shortcut={shortcuts.apps} tone="emerald" />
             )}
           </AnimatePresence>
           <button
             type="button"
             onClick={() => {
               closeImmediately();
+              if (soundEnabled) playUiSound('open');
               onToggleLauncher();
             }}
             aria-label="All security modules"
             className={`relative flex items-center justify-center w-10 h-10 rounded-xl shrink-0 cursor-pointer transition-colors duration-150 ${
               launcherOpen
-                ? 'bg-[#10B981]/16 text-[#10B981]'
+                ? 'bg-[#6366F1]/18 text-[#6366F1] dark:text-[#818CF8]'
                 : hoveredId === 'all-modules'
-                  ? 'text-[#34D399] bg-slate-100 dark:bg-[#0B0E11]/90'
-                  : 'text-slate-600 dark:text-[#9CA3AF]'
+                  ? 'text-[#6366F1] dark:text-[#818CF8] bg-[#6366F1]/12'
+                  : 'text-[#6366F1] dark:text-[#818CF8]'
             }`}
           >
             <span
               className={`pointer-events-none inline-flex transition-transform duration-150 ${
-                hoveredId === 'all-modules' ? '-translate-y-0.5 scale-110' : ''
+                hoveredId === 'all-modules' ? '-translate-y-0.5 scale-110' : 'icon-anim-float'
               }`}
             >
               <Grid2x2 className="w-[18px] h-[18px]" />
@@ -724,7 +782,7 @@ export function FloatingCommandDock({
             }`}
             aria-label={`Global Search (${shortcuts.search})`}
           >
-            <Search className="w-3.5 h-3.5 shrink-0 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 shrink-0 pointer-events-none text-[#10B981] dark:text-[#34D399] icon-anim-pulse" />
             <span className="hidden lg:inline font-sans font-medium text-[11.5px] pointer-events-none">
               Search
             </span>
@@ -762,7 +820,7 @@ export function FloatingCommandDock({
                   hoveredId === 'warn' ? '-translate-y-0.5 scale-110' : ''
                 }`}
               >
-                <BellRing className="w-4 h-4" />
+                <BellRing className="w-4 h-4 icon-anim-wiggle" />
               </span>
             </button>
           </div>
@@ -797,7 +855,7 @@ export function FloatingCommandDock({
                 hoveredId === 'alerts' ? '-translate-y-0.5 scale-110' : ''
               }`}
             >
-              <Bell className="w-4 h-4" />
+              <Bell className={`w-4 h-4 ${notifBadge > 0 ? 'icon-anim-wiggle' : 'icon-anim-float'}`} />
             </span>
             {notifBadge > 0 && (
               <span className="pointer-events-none absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F97316] text-[#0B0E11] font-mono text-[9px] font-bold flex items-center justify-center tabular-nums shadow-sm">
@@ -833,7 +891,7 @@ export function FloatingCommandDock({
                 hoveredId === 'enroll' ? '-translate-y-0.5 scale-110' : ''
               }`}
             >
-              <KeyRound className="w-4 h-4" />
+              <KeyRound className="w-4 h-4 icon-anim-tilt" />
             </span>
           </button>
         </div>
@@ -899,7 +957,7 @@ export function FloatingCommandDock({
                 hoveredId === 'theme' ? 'scale-110' : ''
               }`}
             >
-              {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-[#34D399]" /> : <Moon className="w-3.5 h-3.5" />}
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-[#FACC15] icon-anim-spin" /> : <Moon className="w-3.5 h-3.5 text-[#6366F1] icon-anim-tilt" />}
             </span>
           </button>
         </div>
@@ -929,7 +987,7 @@ export function FloatingCommandDock({
                 hoveredId === 'logout' ? 'scale-110' : ''
               }`}
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-3.5 h-3.5 text-[#F97316]" />
             </span>
           </button>
         </div>
@@ -943,6 +1001,7 @@ interface LauncherProps {
   activeView: NavView;
   pendingUsbCount: number;
   canManage: boolean;
+  canAccessView?: (v: NavView) => boolean;
   onClose: () => void;
   onSelectView: (v: NavView) => void;
   onAction: (action: 'add-endpoint' | 'send-warning' | 'enroll' | 'sim-usb') => void;
@@ -960,10 +1019,12 @@ export function ModuleLauncherOverlay({
   activeView,
   pendingUsbCount,
   canManage,
+  canAccessView,
   onClose,
   onSelectView,
   onAction,
 }: LauncherProps) {
+  const allowView = canAccessView ?? (() => true);
   return (
     <AnimatePresence>
       {open && (
@@ -992,7 +1053,7 @@ export function ModuleLauncherOverlay({
                     OctaGuard Command Matrix
                   </h2>
                   <p className="font-mono text-[11px] text-slate-500 dark:text-[#9CA3AF]">
-                    14 Zero-Trust Security Modules · Press ⌘G to toggle anytime
+                    {ALL_MODULES.length} Zero-Trust Security Modules · Press ⌘G / Ctrl+G to toggle anytime
                   </p>
                 </div>
               </div>
@@ -1009,7 +1070,8 @@ export function ModuleLauncherOverlay({
             {/* 4-Domain Bento Module Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {DOMAINS.map((dom) => {
-                const items = ALL_MODULES.filter((m) => m.domain === dom.id);
+                const items = ALL_MODULES.filter((m) => m.domain === dom.id && allowView(m.view));
+                if (items.length === 0) return null;
                 return (
                   <div key={dom.id} className="space-y-2.5">
                     <div className="flex items-center justify-between px-1">
@@ -1037,7 +1099,9 @@ export function ModuleLauncherOverlay({
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <Icon className={`w-4 h-4 ${active ? 'text-[#34D399]' : 'text-slate-600 dark:text-[#9CA3AF] group-hover:text-[#34D399]'}`} />
+                              <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110 ${mod.iconBg}`}>
+                                <Icon className={`w-4 h-4 ${mod.iconColor} ${mod.iconAnim}`} />
+                              </span>
                               {mod.view === 'usb' && pendingUsbCount > 0 && (
                                 <span className="font-mono text-[10px] font-bold text-[#F97316] tabular-nums">
                                   {pendingUsbCount} held

@@ -1,257 +1,285 @@
 <div align="center">
 
-<!-- Animated SVG Hero Banner & 8-Blade Kinetic OctaGuard Logo (Renders natively on GitHub) -->
-<img src="./public/octaguard-hero.svg" alt="OctaGuard — Powered by Octesy" width="100%" />
+<img src="./public/octaguard-hero.svg" alt="OctaGuard — Enterprise EDR, Network Defense & Zero-Trust Control Plane" width="100%" />
 
-<br/><br/>
-
-[![React](https://img.shields.io/badge/React-19-10B981?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7-34D399?style=for-the-badge&logo=typescript&logoColor=0B0E11)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-10B981?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Express + WS](https://img.shields.io/badge/Control_Plane-Express_%2B_WS-F59E0B?style=for-the-badge&logo=node.js&logoColor=0B0E11)](https://expressjs.com/)
-[![Firebase](https://img.shields.io/badge/Persistence-Firestore_%2B_Auth-F97316?style=for-the-badge&logo=firebase&logoColor=white)](https://firebase.google.com/)
-[![Go Agent](https://img.shields.io/badge/Agent-Go_1.22%2B-10B981?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
+<br/>
 
 <p>
-  <a href="#-interactive-platform-showcase-1--10">Showcase (10)</a> ·
-  <a href="#-key-capabilities">Capabilities</a> ·
-  <a href="#-architecture">Architecture</a> ·
-  <a href="#-security-hardening">Security</a> ·
-  <a href="#-demo-credentials">Demo Login</a> ·
-  <a href="#-local-setup-vscode">Setup</a> ·
-  <a href="./docs/GUIDEBOOK.md">Guidebook</a>
+  <img src="https://img.shields.io/badge/Version-2.0.0-10B981?style=flat-square" alt="Version 2.0.0" />
+  <img src="https://img.shields.io/badge/React-19-06B6D4?style=flat-square&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-7-34D399?style=flat-square&logo=typescript&logoColor=0B0E11" alt="TypeScript 7" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-0EA5E9?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Control_Plane-Express_%2B_WS-F59E0B?style=flat-square&logo=node.js&logoColor=0B0E11" alt="Express + WebSocket" />
+  <img src="https://img.shields.io/badge/Agent-Go_1.22%2B-10B981?style=flat-square&logo=go&logoColor=white" alt="Go Agent" />
+  <img src="https://img.shields.io/badge/Tests-Vitest_%2B_Playwright-6366F1?style=flat-square" alt="Vitest + Playwright" />
+</p>
+
+<p>
+  <a href="#why-octaguard">Overview</a> &nbsp;·&nbsp;
+  <a href="#security-modules">Modules (15)</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#security-model">Security Model</a> &nbsp;·&nbsp;
+  <a href="#rbac--user-lifecycle">RBAC</a> &nbsp;·&nbsp;
+  <a href="#ecosystem">Ecosystem</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#testing--verification">Testing</a>
 </p>
 
 </div>
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
-## Overview
+## Why OctaGuard
 
-**OctaGuard** (`OctaGuard • Powered by Octesy`) is a production-grade, multi-tenant **Endpoint Detection, Network Security, Zero-Trust USB Control & Remote Containment** platform engineered for MSPs, enterprise SOC teams, and personal home/office networks.
+**OctaGuard** (`Powered by Octesy`) is a multi-tenant **Endpoint Detection & Response (EDR), Network Security, Zero-Trust USB Control, and Remote Containment** platform built for SOC teams, MSPs, enterprise IT operations, and home-lab defenders.
 
-Instead of cluttered legacy sidebars, OctaGuard delivers a full-viewport command canvas driven by a **Floating Command Dock** with interactive hover sub-menus, a **4-Domain Command Matrix (`⌘G`)**, and **Spotlight Global Search (`⌘K`)**.
-
-<img src="./public/octaguard-divider.svg" alt="" width="100%" />
-
-## Interactive Platform Showcase (1 – 10)
-
-> **Click any slide bar below (`01` → `10`)** to expand the full-resolution preview inside GitHub, or scroll down to browse the **Filmstrip Grid**. For an animated autoplay lightbox viewer with keyboard `←` / `→` controls, open **[`docs/GALLERY.html`](./docs/GALLERY.html)**.
-
-<!-- Modern GitHub-Native Interactive Slide Viewer (Zero JS Required) -->
-
-<details open>
-  <summary><strong>01 / 10 · Command Console Dashboard &amp; Live Alert Banner</strong> &nbsp;<code>OBSERVE</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/1.png">
-      <img src="./public/screenshots/1.png" alt="Command Console Dashboard & Live USB Alert Banner" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Real-time XDR posture dashboard with active Zero-Trust USB alert banner, interactive 24-hour event wave telemetry, Incident Risk breakdown, CVEs Found, Latest CVEs, and live Endpoint Status cards.</em>
-  </p>
-  <p align="center"><sub>Click image to view full resolution · Next: expand <strong>02 / 10</strong> below</sub></p>
-</details>
-
-<details>
-  <summary><strong>02 / 10 · Floating Command Dock &amp; Hover Sub-Menu</strong> &nbsp;<code>NAVIGATION</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/2.png">
-      <img src="./public/screenshots/2.png" alt="Floating Command Dock & Hover Sub-Menu" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Bottom Floating Command Dock replacing traditional sidebars and top bars—hovering any icon reveals an unclipped label and glassmorphic sub-menu flyout for instant navigation to grouped modules and quick actions.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>03 / 10 · Network Infrastructure Map &amp; Rogue Device Scanner</strong> &nbsp;<code>OBSERVE</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/3.png">
-      <img src="./public/screenshots/3.png" alt="Network Infrastructure Map & Rogue Device Scanner" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Live LAN/TCP topology diagram centered around the OctaGuard hub paired with a discovered device inventory displaying IPs, MAC addresses, vendors, open ports, trust toggles, and rogue host alerts.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>04 / 10 · Endpoint Fleet &amp; Vulnerability Scanner</strong> &nbsp;<code>PROTECT</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/4.png">
-      <img src="./public/screenshots/4.png" alt="Endpoint Fleet & Vulnerability Scanner" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Cross-platform fleet table (Windows, macOS &amp; Linux) tracking LAN Static IPs, MAC IDs, encryption, firewall state, CPU/RAM/Disk metrics, open CVEs, and one-click Probe, Edit, Warn, Inspect &amp; Control actions.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>05 / 10 · Malware, Ransomware &amp; Brute Force Defense</strong> &nbsp;<code>RESPOND</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/5.png">
-      <img src="./public/screenshots/5.png" alt="Malware, Ransomware & Brute Force Defense" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Threat defense dashboard monitoring ransomware shields, quarantined malware actions, failed authentication spikes, and brute-force indicator logs across protected hosts.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>06 / 10 · Remote PC Control &amp; Emergency Containment</strong> &nbsp;<code>RESPOND</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/6.png">
-      <img src="./public/screenshots/6.png" alt="Remote PC Control & Emergency Containment" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Replay-resistant HMAC-SHA256 remote operations panel supporting network isolation/reconnect, screen lock, scheduled restart/shutdown countdowns with user messages, and live process PID termination.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>07 / 10 · Register LAN / Static Endpoint Modal</strong> &nbsp;<code>PROTECT</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/7.png">
-      <img src="./public/screenshots/7.png" alt="Register LAN / Static Endpoint Modal" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Manual device onboarding &amp; editor modal supporting LAN Static, Go Agent, and Browser Probe modes—enter Hostname/FQDN, Static IPv4, optional auto-generated MAC ID, OS version, user, VLAN, and security posture.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>08 / 10 · Audit Chain &amp; Multi-Format Reports Studio</strong> &nbsp;<code>GOVERN</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/8.png">
-      <img src="./public/screenshots/8.png" alt="Audit Chain & Multi-Format Reports Studio" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Compliance export center generating 7 distinct cybersecurity reports in Excel (.xlsx), PDF (.pdf), and PowerPoint (.pptx), plus an append-only SHA-256 hash-chained audit ledger with live integrity verification.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>09 / 10 · OctaGuard Command Matrix (⌘G Launcher)</strong> &nbsp;<code>NAVIGATION</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/9.png">
-      <img src="./public/screenshots/9.png" alt="OctaGuard Command Matrix" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>Full-viewport 4-domain Bento matrix (Observe, Protect, Respond, Govern) organizing all 14 security modules alongside instant tactical actions like Add Static Endpoint, Send Warning, Enroll Agent, and Simulate USB Event.</em>
-  </p>
-</details>
-
-<details>
-  <summary><strong>10 / 10 · Real-Time Web Screening &amp; Webpage Blocker</strong> &nbsp;<code>PROTECT</code></summary>
-  <br/>
-  <p align="center">
-    <a href="./public/screenshots/10.png">
-      <img src="./public/screenshots/10.png" alt="Real-Time Web Screening & Webpage Blocker" width="98%" />
-    </a>
-  </p>
-  <p align="center">
-    <em>DNS/hosts rule engine with toggleable threat category feeds, SSRF-safe static URL phishing reputation scanner, and live blocked-domain rule management table.</em>
-  </p>
-</details>
-
-<br/>
-
-### Gallery Overview Grid (Click Any Thumbnail to Zoom)
-
-|                                                                       01 · Dashboard                                                                        |                                                                       02 · Command Dock                                                                       |                                                                      03 · Network Map                                                                      |                                                                   04 · Endpoints & CVEs                                                                    |                                                                      05 · Threat Defense                                                                      |
-| :---------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <a href="./public/screenshots/1.png"><img src="./public/screenshots/1.png" alt="01 Dashboard" width="190"/></a><br/><sub>Live posture &amp; USB alert</sub> | <a href="./public/screenshots/2.png"><img src="./public/screenshots/2.png" alt="02 Command Dock" width="190"/></a><br/><sub>Hover sub-menus &amp; pills</sub> | <a href="./public/screenshots/3.png"><img src="./public/screenshots/3.png" alt="03 Network Map" width="190"/></a><br/><sub>LAN topology &amp; rogues</sub> | <a href="./public/screenshots/4.png"><img src="./public/screenshots/4.png" alt="04 Endpoints" width="190"/></a><br/><sub>Fleet, IPs, MACs &amp; CVEs</sub> | <a href="./public/screenshots/5.png"><img src="./public/screenshots/5.png" alt="05 Threat Defense" width="190"/></a><br/><sub>Malware &amp; brute force</sub> |
-
-|                                                                       06 · Remote Control                                                                        |                                                                       07 · Add Endpoint                                                                        |                                                                     08 · Reports & Audit                                                                      |                                                                   09 · Command Matrix                                                                   |                                                                         10 · Web Blocker                                                                         |
-| :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <a href="./public/screenshots/6.png"><img src="./public/screenshots/6.png" alt="06 Remote Control" width="190"/></a><br/><sub>Isolate, lock &amp; kill PID</sub> | <a href="./public/screenshots/7.png"><img src="./public/screenshots/7.png" alt="07 Add Endpoint" width="190"/></a><br/><sub>Static IP &amp; Browser mode</sub> | <a href="./public/screenshots/8.png"><img src="./public/screenshots/8.png" alt="08 Reports Studio" width="190"/></a><br/><sub>XLSX · PDF · PPTX + chain</sub> | <a href="./public/screenshots/9.png"><img src="./public/screenshots/9.png" alt="09 Command Matrix" width="190"/></a><br/><sub>All 14 modules (⌘G)</sub> | <a href="./public/screenshots/10.png"><img src="./public/screenshots/10.png" alt="10 Web Blocker" width="190"/></a><br/><sub>Feeds &amp; URL phishing scan</sub> |
+| Traditional EDR Tools | OctaGuard Command Console |
+| :--- | :--- |
+| Rigid nested sidebars and sluggish page reloads | **Full-viewport command canvas** with a **Floating Command Dock**, animated colorful module icons, hover sub-menus, **Command Matrix (`Ctrl+G`)**, and **Spotlight Search (`Ctrl+S`)** |
+| Static fixed dashboards | **Draggable, resizable 12-column Overview Dashboard** — reorder, resize (`1/4` → `Full`), hide/restore panels, and apply layout presets saved **per user** |
+| Weak role boundaries & opaque actions | **5-role RBAC + per-menu access control**, editable auto-assigned User IDs, strict 12+ char passwords with generator, active/inactive revocation, and **Activity Monitor** tracking logins, settings, and report downloads |
+| Disconnected compliance & alerting | **SHA-256 hash-chained audit ledger**, 7 compliance reports × 3 formats (`.xlsx`, `.pdf`, `.pptx`), RFC 5424 Syslog / CEF SIEM export, STIX/TAXII feeds, and webhook scheduling |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
-## Key Capabilities
+## Security Modules
 
-| Domain      | Modules Included                                                                      | Core Evaluations & Actions                                                                                           |
-| :---------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
-| **Observe** | Dashboard Overview, Analytics & SLA, MITRE ATT&CK Matrix, Network Map                 | Live risk charts, MTTR KPIs, technique hunting, ARP/TCP rogue host discovery                                         |
-| **Protect** | Endpoints & CVEs, Zero-Trust USB Control, Web Blocker, Email Shield                   | LAN Static/Agent/Browser endpoints, health probes, USB holds (R/W, R/O, eject), URL phishing scanner, SPF/DKIM/DMARC |
-| **Respond** | Malware & Brute Force, Malicious IOC Intel, File Integrity Mon. (FIM), Remote Control | Ransomware defense, IOC blocklists, SHA-256 drift alerts, signed HMAC isolate/lock/restart/kill                      |
-| **Govern**  | CIS Conf. Assessment, Reports Studio & Audit Chain                                    | CIS hardening checks, **7 report types × 3 formats** (`.xlsx`, `.pdf`, `.pptx`), immutable SHA-256 ledger            |
+All **15 modules** are organized across four security domains, individually gated by role and per-user menu permissions.
 
-### Official Octesy Zero-Red Design Tokens
+### Observe — Visibility & Hunting
+| Module | Key Capabilities |
+| :--- | :--- |
+| **Dashboard Overview** | Customizable drag-and-drop widget grid (saved per user), interactive Recharts telemetry, radial posture gauges, live topographic mesh map, severity waves, and quick remediation queue |
+| **Network Map & Scanner** | Interactive ARP/TCP topology map, rogue device detection, open-port inspection, trust allow/block toggles, and real optional server-side ICMP/TCP health probes |
+| **Analytics & SLA** | Mean Time to Detect/Respond (MTTD/MTTR) KPIs, containment ratios, weekly block trends, and fleet SLA adherence |
+| **MITRE ATT&CK Matrix** | Technique hunting matrix mapping live endpoint alerts to adversary tactics (`T1003`, `T1021.004`, `T1059`, `T1078`, `T1110.001`, `T1187`, `T1548`, `T1574.001`) |
 
-| Role                     | Color                        | Hex                   |
-| :----------------------- | :--------------------------- | :-------------------- |
-| Primary Background       | Obsidian Charcoal            | `#0B0E11`             |
-| Surface / Cards          | Slate Onyx                   | `#14191F`             |
-| Borders / Dividers       | Tactical Ash                 | `#232B35`             |
-| Primary Accent           | Cyber Emerald                | `#10B981`             |
-| Secondary Accent         | Matrix Mint                  | `#34D399`             |
-| Warning / Elevated       | Signal Amber                 | `#F59E0B`             |
-| Critical Alert (No Red)  | Flare Orange                 | `#F97316`             |
-| Primary / Secondary Text | Crisp Platinum / Muted Steel | `#F3F4F6` / `#9CA3AF` |
+### Protect — Zero-Trust Defense
+| Module | Key Capabilities |
+| :--- | :--- |
+| **Endpoints & CVEs** | Cross-platform fleet inventory (Windows, macOS, Linux), LAN Static / Go Agent / Browser Probe modes, bulk CSV/JSON import, CVE severity tracking, patch remediation, and live warnings |
+| **Zero-Trust USB Control** | Real-time USB quarantine queue — Approve (R/W), Allow Read-Only, Block/Eject, and serial-number allowlist rules |
+| **Web Blocker & Phishing Scan** | DNS/hosts policy engine, toggleable threat category feeds, SSRF-safe URL phishing reputation scanner, and Chrome/Edge Manifest V3 extension sync |
+| **Email Shield** | SPF, DKIM, and DMARC telemetry monitoring, phishing trend visibility, and suspicious message quarantine |
+
+### Respond — Containment & Threat Intel
+| Module | Key Capabilities |
+| :--- | :--- |
+| **Malware & Brute Force** | Ransomware shield status, quarantined threat records, failed authentication spikes, and brute-force defense controls |
+| **Malicious IOC Intel** | Centralized hashes, IPs, and domains blocklist with automatic STIX/TAXII feed ingestion and fleet propagation |
+| **File Integrity Mon. (FIM)** | SHA-256 baseline tracking on critical system paths with instant drift detection and acknowledgement |
+| **Remote PC Control** | HMAC-SHA256 replay-resistant remote operations — isolate/reconnect host, lock screen, scheduled restart/shutdown countdown with user message, and live process PID termination |
+
+### Govern — Compliance, Access & Operations
+| Module | Key Capabilities |
+| :--- | :--- |
+| **Conf. Assessment (CIS)** | Automated CIS benchmark hardening posture checks with guided remediation and one-click hardening actions |
+| **Reports Studio & Audit Chain** | **7 executive & compliance reports** exported in **Excel (`.xlsx`)**, **PDF (`.pdf`)**, and **PowerPoint (`.pptx`)** (automatically logged as `REPORT_DOWNLOADED`), scheduled delivery rules, CEF/RFC 5424 SIEM export, and tamper-evident SHA-256 ledger verification |
+| **Users & Settings** | Complete operator lifecycle: create users, **auto-assigned editable User IDs**, **strict 12+ char passwords** + CSPRNG auto-generator, **active/inactive toggle**, admin password reset, granular **role + per-menu RBAC**, **Activity Monitor**, **RFC 6238 TOTP 2FA & session revocation**, and workspace branding/font settings |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
 ## Architecture
 
-```text
-┌────────────────────────────────────────────────────────────────────┐
-│  src/ — Command Console (React 19 · Vite 8 · Tailwind v4 · Motion) │
-│  • Full-viewport canvas + Floating Command Dock w/ hover sub-menus │
-│  • Command Matrix (⌘G) · Spotlight Search (⌘K) · Reports Studio    │
-└───────────────────────────┬────────────────────────────────────────┘
-                            │ HTTPS REST + WebSocket (ws://localhost:3000)
-┌───────────────────────────▼────────────────────────────────────────┐
-│  server.ts + server/ — Real-Time Control Plane (Express + ws)      │
-│  • Multi-tenant RBAC (Super Admin, Tenant Admin, Home/Pro User)    │
-│  • HMAC-SHA256 signed commands · SHA-256 hash-chained audit logs   │
-│  • 20s coalesced heartbeat flush · SSRF-safe URL phishing scanner  │
-└──────────────┬──────────────────────────────────┬──────────────────┘
-               │                                  │
-┌──────────────▼──────────────┐    ┌──────────────▼──────────────────┐
-│  Firebase (Firestore/Auth)  │    │  agents/octaguard-agent/ (Go)   │
-│  • Rules & schema blueprint │    │  • Privileged parent adapter    │
-│  • Multi-tenant persistence │    │  • Unprivileged WS worker       │
-└─────────────────────────────┘    └─────────────────────────────────┘
+```mermaid
+flowchart LR
+    UI["Command Console<br/>React 19 · Vite 8 · Tailwind v4<br/>Lazy Modules · Framer Motion"]
+    API["Control Plane<br/>Express + WebSocket (ws)<br/>server.ts & server/"]
+    DB[("Persistence<br/>Firebase Firestore / Auth<br/>+ Coalesced In-Memory Buffer")]
+    GO["Go Privilege-Split Agent<br/>agents/octaguard-agent/"]
+    EXT["Browser Extension (MV3)<br/>public/extension/"]
+    SIEM["External SIEM / Webhooks<br/>CEF · RFC 5424 · STIX · Slack"]
+
+    UI <-->|"REST + Live WS"| API
+    API <--> DB
+    GO <-->|"HMAC-SHA256 Commands<br/>& 20s Heartbeats"| API
+    EXT -->|"URL Policy Sync"| API
+    API -->|"Signed Exports & Alerts"| SIEM
 ```
 
-## Security Hardening
+### Repository Structure
 
-- **Privilege-Split Go Agent:** Separates the privileged OS adapter (USB hold/eject, `hosts`/firewall sync, containment) from the unprivileged WebSocket/JSON worker.
-- **Tamper-Evident Audit Ledger:** Strictly append-only `audit_logs` (zero `UPDATE`/`DELETE` routes) linked by a sequential SHA-256 hash chain for compliance verification.
-- **Replay-Resistant Commands:** Every remote action is signed with HMAC-SHA256 plus a timestamp nonce.
-- **Coalesced Telemetry Buffer:** Endpoint CPU/RAM/Disk heartbeats flush in-place every 20s so database writes stay flat and inexpensive.
-- **Auth Hardening:** Salted `scrypt` password hashing, optional 2FA verification, and login rate limiting.
-
----
-
-## Documentation & Viewers
-
-- **[Interactive Screenshot Carousel (`docs/GALLERY.html`)](./docs/GALLERY.html)** — Animated glassmorphic viewer for all 10 screenshots with keyboard navigation, autoplay, thumbnails & lightbox zoom.
-- **[Graphical Training Guidebook (`docs/OCTAGUARD_GUIDEBOOK.html`)](./docs/OCTAGUARD_GUIDEBOOK.html)** — Self-contained interactive manual with dock simulator, RBAC matrix, module breakdown & Print-to-PDF support.
-- **[Markdown Guidebook (`docs/GUIDEBOOK.md`)](./docs/GUIDEBOOK.md)** — Quick training guide on GitHub.
-
-<div align="center">
+```text
+octaguard/
+├── agents/octaguard-agent/    # Cross-platform privilege-split Go agent (Win/macOS/Linux)
+├── docs/                      # GUIDEBOOK.md, OCTAGUARD_GUIDEBOOK.html & GALLERY.html
+├── public/
+│   ├── extension/             # Manifest V3 Chrome/Edge web-protection extension
+│   ├── octaguard-hero.svg     # Vector README hero banner
+│   └── screenshots/           # Drop 1.png–10.png here for docs/GALLERY.html
+├── server/
+│   ├── probing.ts             # Strict IPv4 validation & optional TCP/ICMP LAN probes
+│   ├── security.ts            # scrypt, strict passwords, TOTP, HMAC, CEF/Syslog, SSRF guard
+│   └── store.ts               # Multi-tenant store, RBAC lifecycle, sessions & SHA-256 chain
+├── src/
+│   ├── components/            # CommandNavigation, FloatingUtilities, Modals, Logo, Admin
+│   ├── components/modules/    # All 15 lazy-loaded SOC modules
+│   ├── lib/                   # api.ts, audio.ts (Web Audio engine), rbac.ts, firebase.ts
+│   └── App.tsx                # Boot sequence, WS control plane, shortcuts & shell
+├── tests/                     # Vitest unit tests & Playwright E2E regression tests
+├── firestore.rules            # Tenant-isolated Firestore security rules
+└── server.ts                  # Unified Express + Vite dev/prod server on port 3000
+```
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
-<sub>Built with precision by <strong>Octesy</strong> · <strong>OctaGuard End Point Security</strong></sub>
+## Security Model
+
+OctaGuard is hardened by design across authentication, transport, execution, and auditing:
+
+- **Strict Password Policy:** Client and server both enforce **minimum 12 characters** containing uppercase, lowercase, numeric, and special characters. Passwords are stored using per-user random salted **`scrypt`** hashes with timing-safe verification.
+- **CSPRNG Auto-Password Generator:** Admins can generate cryptographically random compliant passwords during user creation or reset with one-click copy and show/hide controls.
+- **Immediate Session & WebSocket Revocation:** Deactivating a user, resetting their password, or renaming their User ID immediately revokes all active JWT/session `jti` tokens and closes live WebSocket connections.
+- **RFC 6238 TOTP 2FA & Recovery Codes:** QR enrollment URI generation, time-windowed 6-digit verification, single-use recovery codes, and per-session revocation controls.
+- **Privilege-Split Go Agent:** Separates the privileged OS adapter (USB hold/eject, hosts/firewall sync, containment) from the unprivileged network/JSON worker.
+- **HMAC-SHA256 Replay-Resistant Commands:** Remote actions (isolate, lock, restart, PID termination) carry signatures and timestamp nonces to prevent tampering and replay.
+- **Append-Only SHA-256 Audit Ledger:** Every critical action—including logins, USB decisions, remote commands, settings updates, RBAC changes, password resets, and **report downloads**—is linked sequentially via SHA-256 hashes with live tamper-detection verification.
+- **SSRF & Injection Guards:** Outbound webhooks block loopback, private RFC 1918, metadata (`169.254.169.254`), and non-HTTP schemes; LAN probes enforce strict IPv4 validation with zero shell interpolation; CEF/Syslog exports strip CRLF sequences.
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## RBAC & User Lifecycle
+
+Admins manage operators directly inside **Users & Settings → Users & RBAC**:
+
+- **Auto-Assigned Editable User ID:** Automatically generates clean IDs (e.g., `usr_<hex>`), with inline editing validated against `^[a-zA-Z0-9._-]{3,40}$` and uniqueness checks.
+- **Active / Inactive Status:** Toggle operators off without deleting history. Self-deactivation and `super_admin` lockout are blocked server-side.
+- **Per-Menu Access Control:** Assign any subset of the 15 menus independently of role defaults. Restricted modules are hidden in navigation and blocked in the route shell.
+- **Activity Monitor:** Organization-scoped searchable stream filterable by **operator**, **category** (`Logins & 2FA`, `Report Downloads`, `Settings & Policy`, `RBAC & Users`, `USB / Remote / Response`), and free-text query.
+
+| Capability | `super_admin` | `tenant_admin` | `soc_analyst` | `auditor` | `home_user` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Cross-organization switcher | Yes | — | — | — | — |
+| Manage users, IDs, passwords & menus | Yes | Yes (org) | — | — | — |
+| View Activity Monitor | Yes | Yes (org) | — | — | — |
+| Manage endpoints & bulk import | Yes | Yes | — | — | — |
+| Approve/eject USB & isolate hosts | Yes | Yes | Yes | — | — |
+| Remediate vulnerabilities | Yes | Yes | Yes | — | — |
+| Export compliance reports (`.xlsx`/`.pdf`/`.pptx`) | Yes | Yes | — | Yes | — |
+| Manage org security policies & webhooks | Yes | Yes | — | — | — |
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## Console UX & Performance
+
+- **Floating Command Dock:** Replaces sidebars with instant hover flyouts, colorful animated module icons, and a kinetic **OctaGuard launcher** that continuously orbits and smoothly pauses & zooms on hover/click.
+- **Keyboard-First Navigation:**
+  - `Ctrl+G` / `⌘G` — Toggle **OctaGuard Command Matrix** (all 15 modules)
+  - `Ctrl+S` / `⌘S` — Open **Spotlight Global Search** (modules, endpoints, IPs, MACs, CVEs, USBs, quick actions)
+  - `Esc` — Dismiss active overlay or flyout
+- **Draggable Per-User Dashboard:** Customize widget order, resize widths (`1/4`, `1/3`, `1/2`, `2/3`, `Full`), hide/restore panels, or switch presets — persisted per user.
+- **Scroll-to-Top & Web Audio Engine:** Fixed bottom-right **Sound & Ambient Music** toggle (zero external MP3 dependencies, separate Ambient Music & UI Effects controls + volume slider) paired with a scroll-progress **Go to Top** button that appears as you scroll.
+- **Performance Optimizations:** Code-split lazy-loaded modules (keeping heavy `xlsx`/`jspdf`/`pptxgenjs` bundles out of the initial load), passive `requestAnimationFrame`-throttled scroll handlers, compositor-only GPU animations, memoized org-scoped selectors, and full `prefers-reduced-motion` compliance.
+- **Dual Theme & Installable PWA:** Complete Light/Dark mode pairs with `@custom-variant dark` and offline-capable service worker registration.
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## Ecosystem
+
+- **Privilege-Split Go Agent (`agents/octaguard-agent/`):** Lightweight endpoint binary for Windows, macOS, and Linux.
+- **Manifest V3 Browser Extension (`public/extension/`):** Chrome & Edge real-time web phishing/domain blocking synced with the control plane.
+- **Zero-Install Onboarding (`/enroll`):** Self-service PWA enrollment portal for browser-managed endpoints.
+- **Automated Report Scheduling & Webhooks:** Weekly/monthly PDF or Excel deliveries and critical incident pushes to Slack, Microsoft Teams, or PagerDuty.
+- **SIEM / Syslog & STIX/TAXII:** Export the SHA-256 audit chain in CEF or RFC 5424 Syslog formats and synchronize live IOC feeds.
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## Quick Start
+
+### Prerequisites
+- **Node.js `20 LTS` or `22 LTS`** (`npm 10+`)
+- **Go `1.22+`** *(optional — only for compiling `agents/octaguard-agent`)*
+
+### 1. Install & Run Locally
+
+```bash
+npm install
+cp .env.example .env   # Optional: set persistent secrets
+npm run dev            # Launches API + WebSocket + Vite console on http://localhost:3000
+```
+
+### 2. Environment Variables (`.env.example`)
+
+| Variable | Purpose |
+| :--- | :--- |
+| `SESSION_SECRET` | Signs session tokens (`jti` + HMAC). Auto-generated ephemerally in dev if omitted. |
+| `COMMAND_HMAC_SECRET` | Signs replay-resistant remote endpoint commands. |
+| `PORT` | Server port (defaults to `3000`). |
+| `ALLOW_LAN_PROBING` | Enables optional server-side ICMP/TCP health probes for on-prem deployments. |
+
+> **Never commit `.env` or `firebase-applet-config.json`.** Both are excluded in `.gitignore`.
+
+### 3. Production Build & Start
+
+```bash
+npm run lint     # TypeScript type-check (tsc --noEmit)
+npm run build    # Production Vite bundle -> dist/
+npm start        # Serves compiled frontend + Express/WS control plane on port 3000
+```
+
+### 4. Cross-Compile the Go Agent (Optional)
+
+```bash
+cd agents/octaguard-agent
+GOOS=windows GOARCH=amd64 go build -o dist/octaguard-agent-windows-amd64.exe .
+GOOS=darwin  GOARCH=arm64 go build -o dist/octaguard-agent-darwin-arm64 .
+GOOS=linux   GOARCH=amd64 go build -o dist/octaguard-agent-linux-amd64 .
+```
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## Testing & Verification
+
+```bash
+npm test              # Vitest unit tests (security, TOTP, strict passwords, RBAC, hash chain)
+npm run test:watch    # Interactive Vitest watch mode
+npm run test:e2e      # Playwright end-to-end regression suite
+npm run lint          # Strict TypeScript check (tsc --noEmit)
+```
+
+Current unit coverage (`tests/unit/security-rbac.test.ts`) validates:
+- Per-user salted `scrypt` hashing & tamper-evident session tokens
+- Strict 12+ char multi-class password policy enforcement
+- RFC 6238 TOTP generation/verification & unique recovery codes
+- Outbound URL SSRF blocking, strict IPv4 checks & CRLF-safe CEF/Syslog exports
+- 5-role RBAC matrix, custom editable User IDs, active/inactive revocation & Activity Monitor filtering
+- Sequential SHA-256 audit hash-chain tamper detection
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## Demo Access
+
+For security, **1-click demo autofill is enabled for Super Admin only**. All additional tenant admins, SOC analysts, auditors, and standard users must be provisioned by an administrator inside **Users & Settings → Users & RBAC** with assigned roles, strict passwords, and menu permissions.
+
+| Role | Email | Password | Scope |
+| :--- | :--- | :--- | :--- |
+| **Super Admin (Octesy SOC)** | `admin@octesy.com` | `OctaGuard@2026` | All organizations |
+
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
+
+## Documentation
+
+- **[Graphical Training Guidebook (`docs/OCTAGUARD_GUIDEBOOK.html`)](./docs/OCTAGUARD_GUIDEBOOK.html)** — Interactive manual with dock simulator, RBAC matrix, module guide, and Print-to-PDF support.
+- **[Markdown Guidebook (`docs/GUIDEBOOK.md`)](./docs/GUIDEBOOK.md)** — Quick-reference operational handbook.
+- **[Screenshot Lightbox Viewer (`docs/GALLERY.html`)](./docs/GALLERY.html)** — Animated carousel viewer with keyboard navigation *(place captures `1.png`–`10.png` in `public/screenshots/` to populate)*.
+
+### Official Octesy Zero-Red Palette
+
+| Role | Name | Hex |
+| :--- | :--- | :--- |
+| Primary Canvas | Obsidian Charcoal | `#0B0E11` |
+| Elevated Surface | Slate Onyx | `#14191F` |
+| Structural Borders | Tactical Ash | `#232B35` |
+| Primary Accent | Cyber Emerald | `#10B981` |
+| Secondary Accent | Matrix Mint | `#34D399` |
+| Warning / Elevated | Signal Amber | `#F59E0B` |
+| Critical Alert (Zero-Red) | Flare Orange | `#F97316` |
+| Network / Info Accent | Precision Cyan | `#06B6D4` |
+
+---
+
+<div align="center">
+
+<sub>Engineered by <strong>Octesy</strong> &nbsp;·&nbsp; <strong>OctaGuard End Point Security v2.0.0</strong></sub>
 
 </div>

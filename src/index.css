@@ -167,6 +167,88 @@ html[data-font-vibe="soc"] {
   animation: octa-aurora 9s ease-in-out infinite;
 }
 
+/* Smooth pause when hovering/clicking the dock OctaGuard launcher */
+.octa-spin-paused,
+.group:hover .octa-pause-on-hover,
+.group:focus-visible .octa-pause-on-hover {
+  animation-play-state: paused !important;
+}
+
+/* Colorful, GPU-composited menu & utility icon micro-animations */
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.8px); }
+}
+
+@keyframes icon-soft-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-7deg); }
+  75% { transform: rotate(7deg); }
+}
+
+@keyframes icon-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes icon-breathe-glow {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.07); filter: brightness(1.18); }
+}
+
+@keyframes icon-tilt {
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50% { transform: rotate(4deg) translateY(-1px); }
+}
+
+@keyframes eq-dance {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.icon-anim-float {
+  animation: icon-float 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.icon-anim-pulse {
+  animation: icon-soft-pulse 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.icon-anim-wiggle {
+  animation: icon-wiggle 3.4s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.icon-anim-spin {
+  animation: icon-spin-slow 12s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.icon-anim-breathe {
+  animation: icon-breathe-glow 3s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.icon-anim-tilt {
+  animation: icon-tilt 3.8s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.eq-bar-1 { height: 14px; transform-origin: bottom; animation: eq-dance 0.85s ease-in-out infinite; }
+.eq-bar-2 { height: 14px; transform-origin: bottom; animation: eq-dance 0.65s ease-in-out 0.15s infinite; }
+.eq-bar-3 { height: 14px; transform-origin: bottom; animation: eq-dance 0.95s ease-in-out 0.3s infinite; }
+.eq-bar-4 { height: 14px; transform-origin: bottom; animation: eq-dance 0.72s ease-in-out 0.45s infinite; }
+
 /* Print-ready executive compliance report styles */
 @media print {
   body {
