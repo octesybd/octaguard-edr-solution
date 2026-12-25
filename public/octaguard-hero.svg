@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="OctaGuard — Enterprise Endpoint Detection, Network Defense & Zero-Trust Control Plane">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="OctaGuard — Enterprise Endpoint Detection, Network Defense &amp; Zero-Trust Control Plane">
   <defs>
     <!-- Obsidian Carbon Surface -->
     <linearGradient id="ogBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -75,8 +75,8 @@
     </clipPath>
 
     <style>
-      .og-rot { transform-box: view-box; transform-origin: 50px 50px; animation: ogSpin 18s linear infinite; }
-      .og-arc { transform-box: view-box; transform-origin: 155px 170px; animation: ogSpinRev 24s linear infinite; }
+      .og-rot { transform-box: fill-box; transform-origin: center; animation: ogSpin 18s linear infinite; }
+      .og-arc { transform-box: fill-box; transform-origin: center; animation: ogSpinRev 24s linear infinite; }
       .og-sweep { animation: ogSweep 5.2s ease-in-out infinite; }
       .og-pulse { animation: ogPulse 2.8s ease-in-out infinite; }
       .f-sans { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
