@@ -33,12 +33,12 @@
 
 **OctaGuard** (`Powered by Octesy`) is a multi-tenant **Endpoint Detection & Response (EDR), Network Security, Zero-Trust USB Control, and Remote Containment** platform built for SOC teams, MSPs, enterprise IT operations, and home-lab defenders.
 
-| Traditional EDR Tools | OctaGuard Command Console |
-| :--- | :--- |
-| Rigid nested sidebars and sluggish page reloads | **Full-viewport command canvas** with a **Floating Command Dock**, animated colorful module icons, hover sub-menus, **Command Matrix (`Ctrl+G`)**, and **Spotlight Search (`Ctrl+S`)** |
-| Static fixed dashboards | **Draggable, resizable 12-column Overview Dashboard** — reorder, resize (`1/4` → `Full`), hide/restore panels, and apply layout presets saved **per user** |
-| Weak role boundaries & opaque actions | **5-role RBAC + per-menu access control**, editable auto-assigned User IDs, strict 12+ char passwords with generator, active/inactive revocation, and **Activity Monitor** tracking logins, settings, and report downloads |
-| Disconnected compliance & alerting | **SHA-256 hash-chained audit ledger**, 7 compliance reports × 3 formats (`.xlsx`, `.pdf`, `.pptx`), RFC 5424 Syslog / CEF SIEM export, STIX/TAXII feeds, and webhook scheduling |
+| Traditional EDR Tools                           | OctaGuard Command Console                                                                                                                                                                                                  |
+| :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rigid nested sidebars and sluggish page reloads | **Full-viewport command canvas** with a **Floating Command Dock**, animated colorful module icons, hover sub-menus, **Command Matrix (`Ctrl+G`)**, and **Spotlight Search (`Ctrl+S`)**                                     |
+| Static fixed dashboards                         | **Draggable, resizable 12-column Overview Dashboard** — reorder, resize (`1/4` → `Full`), hide/restore panels, and apply layout presets saved **per user**                                                                 |
+| Weak role boundaries & opaque actions           | **5-role RBAC + per-menu access control**, editable auto-assigned User IDs, strict 12+ char passwords with generator, active/inactive revocation, and **Activity Monitor** tracking logins, settings, and report downloads |
+| Disconnected compliance & alerting              | **SHA-256 hash-chained audit ledger**, 7 compliance reports × 3 formats (`.xlsx`, `.pdf`, `.pptx`), RFC 5424 Syslog / CEF SIEM export, STIX/TAXII feeds, and webhook scheduling                                            |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
@@ -47,35 +47,39 @@
 All **15 modules** are organized across four security domains, individually gated by role and per-user menu permissions.
 
 ### Observe — Visibility & Hunting
-| Module | Key Capabilities |
-| :--- | :--- |
-| **Dashboard Overview** | Customizable drag-and-drop widget grid (saved per user), interactive Recharts telemetry, radial posture gauges, live topographic mesh map, severity waves, and quick remediation queue |
-| **Network Map & Scanner** | Interactive ARP/TCP topology map, rogue device detection, open-port inspection, trust allow/block toggles, and real optional server-side ICMP/TCP health probes |
-| **Analytics & SLA** | Mean Time to Detect/Respond (MTTD/MTTR) KPIs, containment ratios, weekly block trends, and fleet SLA adherence |
-| **MITRE ATT&CK Matrix** | Technique hunting matrix mapping live endpoint alerts to adversary tactics (`T1003`, `T1021.004`, `T1059`, `T1078`, `T1110.001`, `T1187`, `T1548`, `T1574.001`) |
+
+| Module                    | Key Capabilities                                                                                                                                                                       |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dashboard Overview**    | Customizable drag-and-drop widget grid (saved per user), interactive Recharts telemetry, radial posture gauges, live topographic mesh map, severity waves, and quick remediation queue |
+| **Network Map & Scanner** | Interactive ARP/TCP topology map, rogue device detection, open-port inspection, trust allow/block toggles, and real optional server-side ICMP/TCP health probes                        |
+| **Analytics & SLA**       | Mean Time to Detect/Respond (MTTD/MTTR) KPIs, containment ratios, weekly block trends, and fleet SLA adherence                                                                         |
+| **MITRE ATT&CK Matrix**   | Technique hunting matrix mapping live endpoint alerts to adversary tactics (`T1003`, `T1021.004`, `T1059`, `T1078`, `T1110.001`, `T1187`, `T1548`, `T1574.001`)                        |
 
 ### Protect — Zero-Trust Defense
-| Module | Key Capabilities |
-| :--- | :--- |
-| **Endpoints & CVEs** | Cross-platform fleet inventory (Windows, macOS, Linux), LAN Static / Go Agent / Browser Probe modes, bulk CSV/JSON import, CVE severity tracking, patch remediation, and live warnings |
-| **Zero-Trust USB Control** | Real-time USB quarantine queue — Approve (R/W), Allow Read-Only, Block/Eject, and serial-number allowlist rules |
-| **Web Blocker & Phishing Scan** | DNS/hosts policy engine, toggleable threat category feeds, SSRF-safe URL phishing reputation scanner, and Chrome/Edge Manifest V3 extension sync |
-| **Email Shield** | SPF, DKIM, and DMARC telemetry monitoring, phishing trend visibility, and suspicious message quarantine |
+
+| Module                          | Key Capabilities                                                                                                                                                                       |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Endpoints & CVEs**            | Cross-platform fleet inventory (Windows, macOS, Linux), LAN Static / Go Agent / Browser Probe modes, bulk CSV/JSON import, CVE severity tracking, patch remediation, and live warnings |
+| **Zero-Trust USB Control**      | Real-time USB quarantine queue — Approve (R/W), Allow Read-Only, Block/Eject, and serial-number allowlist rules                                                                        |
+| **Web Blocker & Phishing Scan** | DNS/hosts policy engine, toggleable threat category feeds, SSRF-safe URL phishing reputation scanner, and Chrome/Edge Manifest V3 extension sync                                       |
+| **Email Shield**                | SPF, DKIM, and DMARC telemetry monitoring, phishing trend visibility, and suspicious message quarantine                                                                                |
 
 ### Respond — Containment & Threat Intel
-| Module | Key Capabilities |
-| :--- | :--- |
-| **Malware & Brute Force** | Ransomware shield status, quarantined threat records, failed authentication spikes, and brute-force defense controls |
-| **Malicious IOC Intel** | Centralized hashes, IPs, and domains blocklist with automatic STIX/TAXII feed ingestion and fleet propagation |
-| **File Integrity Mon. (FIM)** | SHA-256 baseline tracking on critical system paths with instant drift detection and acknowledgement |
-| **Remote PC Control** | HMAC-SHA256 replay-resistant remote operations — isolate/reconnect host, lock screen, scheduled restart/shutdown countdown with user message, and live process PID termination |
+
+| Module                        | Key Capabilities                                                                                                                                                               |
+| :---------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Malware & Brute Force**     | Ransomware shield status, quarantined threat records, failed authentication spikes, and brute-force defense controls                                                           |
+| **Malicious IOC Intel**       | Centralized hashes, IPs, and domains blocklist with automatic STIX/TAXII feed ingestion and fleet propagation                                                                  |
+| **File Integrity Mon. (FIM)** | SHA-256 baseline tracking on critical system paths with instant drift detection and acknowledgement                                                                            |
+| **Remote PC Control**         | HMAC-SHA256 replay-resistant remote operations — isolate/reconnect host, lock screen, scheduled restart/shutdown countdown with user message, and live process PID termination |
 
 ### Govern — Compliance, Access & Operations
-| Module | Key Capabilities |
-| :--- | :--- |
-| **Conf. Assessment (CIS)** | Automated CIS benchmark hardening posture checks with guided remediation and one-click hardening actions |
-| **Reports Studio & Audit Chain** | **7 executive & compliance reports** exported in **Excel (`.xlsx`)**, **PDF (`.pdf`)**, and **PowerPoint (`.pptx`)** (automatically logged as `REPORT_DOWNLOADED`), scheduled delivery rules, CEF/RFC 5424 SIEM export, and tamper-evident SHA-256 ledger verification |
-| **Users & Settings** | Complete operator lifecycle: create users, **auto-assigned editable User IDs**, **strict 12+ char passwords** + CSPRNG auto-generator, **active/inactive toggle**, admin password reset, granular **role + per-menu RBAC**, **Activity Monitor**, **RFC 6238 TOTP 2FA & session revocation**, and workspace branding/font settings |
+
+| Module                           | Key Capabilities                                                                                                                                                                                                                                                                                                                   |
+| :------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Conf. Assessment (CIS)**       | Automated CIS benchmark hardening posture checks with guided remediation and one-click hardening actions                                                                                                                                                                                                                           |
+| **Reports Studio & Audit Chain** | **7 executive & compliance reports** exported in **Excel (`.xlsx`)**, **PDF (`.pdf`)**, and **PowerPoint (`.pptx`)** (automatically logged as `REPORT_DOWNLOADED`), scheduled delivery rules, CEF/RFC 5424 SIEM export, and tamper-evident SHA-256 ledger verification                                                             |
+| **Users & Settings**             | Complete operator lifecycle: create users, **auto-assigned editable User IDs**, **strict 12+ char passwords** + CSPRNG auto-generator, **active/inactive toggle**, admin password reset, granular **role + per-menu RBAC**, **Activity Monitor**, **RFC 6238 TOTP 2FA & session revocation**, and workspace branding/font settings |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
@@ -147,16 +151,16 @@ Admins manage operators directly inside **Users & Settings → Users & RBAC**:
 - **Per-Menu Access Control:** Assign any subset of the 15 menus independently of role defaults. Restricted modules are hidden in navigation and blocked in the route shell.
 - **Activity Monitor:** Organization-scoped searchable stream filterable by **operator**, **category** (`Logins & 2FA`, `Report Downloads`, `Settings & Policy`, `RBAC & Users`, `USB / Remote / Response`), and free-text query.
 
-| Capability | `super_admin` | `tenant_admin` | `soc_analyst` | `auditor` | `home_user` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Cross-organization switcher | Yes | — | — | — | — |
-| Manage users, IDs, passwords & menus | Yes | Yes (org) | — | — | — |
-| View Activity Monitor | Yes | Yes (org) | — | — | — |
-| Manage endpoints & bulk import | Yes | Yes | — | — | — |
-| Approve/eject USB & isolate hosts | Yes | Yes | Yes | — | — |
-| Remediate vulnerabilities | Yes | Yes | Yes | — | — |
-| Export compliance reports (`.xlsx`/`.pdf`/`.pptx`) | Yes | Yes | — | Yes | — |
-| Manage org security policies & webhooks | Yes | Yes | — | — | — |
+| Capability                                         | `super_admin` | `tenant_admin` | `soc_analyst` | `auditor` | `home_user` |
+| :------------------------------------------------- | :-----------: | :------------: | :-----------: | :-------: | :---------: |
+| Cross-organization switcher                        |      Yes      |       —        |       —       |     —     |      —      |
+| Manage users, IDs, passwords & menus               |      Yes      |   Yes (org)    |       —       |     —     |      —      |
+| View Activity Monitor                              |      Yes      |   Yes (org)    |       —       |     —     |      —      |
+| Manage endpoints & bulk import                     |      Yes      |      Yes       |       —       |     —     |      —      |
+| Approve/eject USB & isolate hosts                  |      Yes      |      Yes       |      Yes      |     —     |      —      |
+| Remediate vulnerabilities                          |      Yes      |      Yes       |      Yes      |     —     |      —      |
+| Export compliance reports (`.xlsx`/`.pdf`/`.pptx`) |      Yes      |      Yes       |       —       |    Yes    |      —      |
+| Manage org security policies & webhooks            |      Yes      |      Yes       |       —       |     —     |      —      |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
@@ -187,8 +191,9 @@ Admins manage operators directly inside **Users & Settings → Users & RBAC**:
 ## Quick Start
 
 ### Prerequisites
+
 - **Node.js `20 LTS` or `22 LTS`** (`npm 10+`)
-- **Go `1.22+`** *(optional — only for compiling `agents/octaguard-agent`)*
+- **Go `1.22+`** _(optional — only for compiling `agents/octaguard-agent`)_
 
 ### 1. Install & Run Locally
 
@@ -200,12 +205,12 @@ npm run dev            # Launches API + WebSocket + Vite console on http://local
 
 ### 2. Environment Variables (`.env.example`)
 
-| Variable | Purpose |
-| :--- | :--- |
-| `SESSION_SECRET` | Signs session tokens (`jti` + HMAC). Auto-generated ephemerally in dev if omitted. |
-| `COMMAND_HMAC_SECRET` | Signs replay-resistant remote endpoint commands. |
-| `PORT` | Server port (defaults to `3000`). |
-| `ALLOW_LAN_PROBING` | Enables optional server-side ICMP/TCP health probes for on-prem deployments. |
+| Variable              | Purpose                                                                            |
+| :-------------------- | :--------------------------------------------------------------------------------- |
+| `SESSION_SECRET`      | Signs session tokens (`jti` + HMAC). Auto-generated ephemerally in dev if omitted. |
+| `COMMAND_HMAC_SECRET` | Signs replay-resistant remote endpoint commands.                                   |
+| `PORT`                | Server port (defaults to `3000`).                                                  |
+| `ALLOW_LAN_PROBING`   | Enables optional server-side ICMP/TCP health probes for on-prem deployments.       |
 
 > **Never commit `.env` or `firebase-applet-config.json`.** Both are excluded in `.gitignore`.
 
@@ -238,6 +243,7 @@ npm run lint          # Strict TypeScript check (tsc --noEmit)
 ```
 
 Current unit coverage (`tests/unit/security-rbac.test.ts`) validates:
+
 - Per-user salted `scrypt` hashing & tamper-evident session tokens
 - Strict 12+ char multi-class password policy enforcement
 - RFC 6238 TOTP generation/verification & unique recovery codes
@@ -251,8 +257,8 @@ Current unit coverage (`tests/unit/security-rbac.test.ts`) validates:
 
 For security, **1-click demo autofill is enabled for Super Admin only**. All additional tenant admins, SOC analysts, auditors, and standard users must be provisioned by an administrator inside **Users & Settings → Users & RBAC** with assigned roles, strict passwords, and menu permissions.
 
-| Role | Email | Password | Scope |
-| :--- | :--- | :--- | :--- |
+| Role                         | Email              | Password         | Scope             |
+| :--------------------------- | :----------------- | :--------------- | :---------------- |
 | **Super Admin (Octesy SOC)** | `admin@octesy.com` | `OctaGuard@2026` | All organizations |
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
@@ -261,20 +267,20 @@ For security, **1-click demo autofill is enabled for Super Admin only**. All add
 
 - **[Graphical Training Guidebook (`docs/OCTAGUARD_GUIDEBOOK.html`)](./docs/OCTAGUARD_GUIDEBOOK.html)** — Interactive manual with dock simulator, RBAC matrix, module guide, and Print-to-PDF support.
 - **[Markdown Guidebook (`docs/GUIDEBOOK.md`)](./docs/GUIDEBOOK.md)** — Quick-reference operational handbook.
-- **[Screenshot Lightbox Viewer (`docs/GALLERY.html`)](./docs/GALLERY.html)** — Animated carousel viewer with keyboard navigation *(place captures `1.png`–`10.png` in `public/screenshots/` to populate)*.
+- **[Screenshot Lightbox Viewer (`docs/GALLERY.html`)](./docs/GALLERY.html)** — Animated carousel viewer with keyboard navigation _(place captures `1.png`–`10.png` in `public/screenshots/` to populate)_.
 
 ### Official Octesy Zero-Red Palette
 
-| Role | Name | Hex |
-| :--- | :--- | :--- |
-| Primary Canvas | Obsidian Charcoal | `#0B0E11` |
-| Elevated Surface | Slate Onyx | `#14191F` |
-| Structural Borders | Tactical Ash | `#232B35` |
-| Primary Accent | Cyber Emerald | `#10B981` |
-| Secondary Accent | Matrix Mint | `#34D399` |
-| Warning / Elevated | Signal Amber | `#F59E0B` |
-| Critical Alert (Zero-Red) | Flare Orange | `#F97316` |
-| Network / Info Accent | Precision Cyan | `#06B6D4` |
+| Role                      | Name              | Hex       |
+| :------------------------ | :---------------- | :-------- |
+| Primary Canvas            | Obsidian Charcoal | `#0B0E11` |
+| Elevated Surface          | Slate Onyx        | `#14191F` |
+| Structural Borders        | Tactical Ash      | `#232B35` |
+| Primary Accent            | Cyber Emerald     | `#10B981` |
+| Secondary Accent          | Matrix Mint       | `#34D399` |
+| Warning / Elevated        | Signal Amber      | `#F59E0B` |
+| Critical Alert (Zero-Red) | Flare Orange      | `#F97316` |
+| Network / Info Accent     | Precision Cyan    | `#06B6D4` |
 
 ---
 
