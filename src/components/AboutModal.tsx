@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BookOpen,
@@ -30,6 +30,47 @@ export function AboutModal({
   endpointCount,
   criticalSocCount,
 }: AboutModalProps) {
+  const [dlBusy, setDlBusy] = useState<"pdf" | "mp4" | null>(null);
+  const [dlMsg, setDlMsg] = useState<string | null>(null);
+
+  const handleDownload = async (
+    kind: "pdf" | "mp4",
+    url: string,
+    filename: string,
+  ) => {
+    setDlBusy(kind);
+    setDlMsg(null);
+    try {
+      const res = await fetch(url, {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      if (!res.ok) throw new Error(`File unavailable (HTTP ${res.status})`);
+      const ct = (res.headers.get("content-type") ?? "").toLowerCase();
+      if (ct.includes("text/html")) {
+        throw new Error(
+          "Stale cache intercepted download. Press Ctrl+Shift+R and retry.",
+        );
+      }
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+      setDlMsg(
+        `Downloaded ${filename} (${(blob.size / (1024 * 1024)).toFixed(1)} MB)`,
+      );
+    } catch (err) {
+      setDlMsg(err instanceof Error ? err.message : "Download failed.");
+    } finally {
+      setDlBusy(null);
+    }
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -170,30 +211,51 @@ export function AboutModal({
               </div>
 
               {/* Official v3.0.0 Guidebook, PDF & Video Downloads */}
-              <div className="grid grid-cols-3 gap-2">
-                <a
-                  href="/guidebook"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-[#10B981]" />
-                  <span>Guidebook</span>
-                </a>
-                <a
-                  href="/octaguard-v3-guidebook.pdf?download=1"
-                  download="OctaGuard-v3.0.0-Guidebook.pdf"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#06B6D4]" />
-                  <span>PDF Guide</span>
-                </a>
-                <a
-                  href="/octaguard-v3-walkthrough.mp4?download=1"
-                  download="OctaGuard-v3.0.0-Walkthrough.mp4"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
-                >
-                  <Play className="w-3.5 h-3.5 text-[#F59E0B]" />
-                  <span>Video MP4</span>
-                </a>
+              <div className="space-y-1.5">
+                <div className="grid grid-cols-3 gap-2">
+                  <a
+                    href="/guidebook"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-[#10B981]" />
+                    <span>Guidebook</span>
+                  </a>
+                  <button
+                    type="button"
+                    disabled={dlBusy !== null}
+                    onClick={() =>
+                      void handleDownload(
+                        "pdf",
+                        "/octaguard-v3-guidebook.pdf?download=1",
+                        "OctaGuard-v3.0.0-Guidebook.pdf",
+                      )
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#06B6D4]" />
+                    <span>{dlBusy === "pdf" ? "Saving..." : "PDF Guide"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={dlBusy !== null}
+                    onClick={() =>
+                      void handleDownload(
+                        "mp4",
+                        "/octaguard-v3-walkthrough.mp4?download=1",
+                        "OctaGuard-v3.0.0-Walkthrough.mp4",
+                      )
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
+                  >
+                    <Play className="w-3.5 h-3.5 text-[#F59E0B]" />
+                    <span>{dlBusy === "mp4" ? "Saving..." : "Video MP4"}</span>
+                  </button>
+                </div>
+                {dlMsg && (
+                  <p className="text-[10.5px] font-mono text-[#10B981] dark:text-[#34D399]">
+                    {dlMsg}
+                  </p>
+                )}
               </div>
 
               {/* Version Source Note */}

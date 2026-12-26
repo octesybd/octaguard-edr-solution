@@ -364,21 +364,16 @@ app.post("/api/setup/bootstrap", async (req, res) => {
   }
   const parsed = setupBootstrapSchema.safeParse(req.body);
   if (!parsed.success) {
-    res
-      .status(400)
-      .json({
-        error: parsed.error.issues[0]?.message ?? "Invalid setup form details.",
-      });
+    res.status(400).json({
+      error: parsed.error.issues[0]?.message ?? "Invalid setup form details.",
+    });
     return;
   }
   const pwCheck = validateStrictPassword(parsed.data.adminPassword);
   if (!pwCheck.valid) {
-    res
-      .status(400)
-      .json({
-        error:
-          pwCheck.error ?? "Password does not meet strict security policy.",
-      });
+    res.status(400).json({
+      error: pwCheck.error ?? "Password does not meet strict security policy.",
+    });
     return;
   }
 
@@ -455,24 +450,20 @@ app.post("/api/auth/login", (req, res) => {
     parsed.data.password,
   );
   if (authResult.inactive) {
-    res
-      .status(403)
-      .json({
-        error:
-          authResult.error ??
-          "Your account is inactive. Contact an administrator.",
-      });
+    res.status(403).json({
+      error:
+        authResult.error ??
+        "Your account is inactive. Contact an administrator.",
+    });
     return;
   }
   const user = authResult.user;
   if (!user) {
-    res
-      .status(401)
-      .json({
-        error:
-          authResult.error ??
-          "Invalid credentials. Verify username/email and password.",
-      });
+    res.status(401).json({
+      error:
+        authResult.error ??
+        "Invalid credentials. Verify username/email and password.",
+    });
     return;
   }
 
@@ -481,24 +472,20 @@ app.post("/api/auth/login", (req, res) => {
   let used2fa = false;
   if (record?.twoFactorEnabled && record.totpSecret) {
     if (!suppliedCode) {
-      res
-        .status(401)
-        .json({
-          error: "2FA verification code required for this account.",
-          requires2FA: true,
-        });
+      res.status(401).json({
+        error: "2FA verification code required for this account.",
+        requires2FA: true,
+      });
       return;
     }
     const totpOk = verifyTotpCode(record.totpSecret, suppliedCode);
     const recoveryOk =
       !totpOk && store.consumeRecoveryCode(record.id, suppliedCode);
     if (!totpOk && !recoveryOk) {
-      res
-        .status(401)
-        .json({
-          error: "Invalid 6-digit authenticator or recovery code.",
-          requires2FA: true,
-        });
+      res.status(401).json({
+        error: "Invalid 6-digit authenticator or recovery code.",
+        requires2FA: true,
+      });
       return;
     }
     used2fa = true;
@@ -550,12 +537,10 @@ app.post("/api/auth/google-session", async (req, res) => {
   }
 
   if (!FIREBASE_API_KEY) {
-    res
-      .status(503)
-      .json({
-        error:
-          "Google sign-in is not configured on this server. Use username and password.",
-      });
+    res.status(503).json({
+      error:
+        "Google sign-in is not configured on this server. Use username and password.",
+    });
     return;
   }
 
@@ -650,11 +635,9 @@ app.get("/api/auth/me", requireAuth, (req: AuthedRequest, res) => {
 app.post("/api/auth/2fa/setup", requireAuth, (req: AuthedRequest, res) => {
   const user = store.getUserRecordById(req.user!.id);
   if (!user) {
-    res
-      .status(400)
-      .json({
-        error: "2FA enrollment is available for credential-managed accounts.",
-      });
+    res.status(400).json({
+      error: "2FA enrollment is available for credential-managed accounts.",
+    });
     return;
   }
   const secret = generateTotpSecret();
@@ -673,12 +656,10 @@ app.post("/api/auth/2fa/enable", requireAuth, (req: AuthedRequest, res) => {
     return;
   }
   if (!verifyTotpCode(user.pendingTotpSecret, code)) {
-    res
-      .status(400)
-      .json({
-        error:
-          "Invalid 6-digit authenticator code. Check device clock and try again.",
-      });
+    res.status(400).json({
+      error:
+        "Invalid 6-digit authenticator code. Check device clock and try again.",
+    });
     return;
   }
   store.activatePendingTotp(user.id);
@@ -708,12 +689,10 @@ app.post("/api/auth/2fa/disable", requireAuth, (req: AuthedRequest, res) => {
     verifyTotpCode(user.totpSecret, code) ||
     store.consumeRecoveryCode(user.id, code);
   if (!ok) {
-    res
-      .status(400)
-      .json({
-        error:
-          "Enter a valid 6-digit code or unused recovery code to disable 2FA.",
-      });
+    res.status(400).json({
+      error:
+        "Enter a valid 6-digit code or unused recovery code to disable 2FA.",
+    });
     return;
   }
   store.disableTotp(user.id);
@@ -1087,13 +1066,10 @@ app.patch(
     }
     const parsed = updateEndpointSchema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error:
-            parsed.error.issues[0]?.message ??
-            "Invalid endpoint update payload.",
-        });
+      res.status(400).json({
+        error:
+          parsed.error.issues[0]?.message ?? "Invalid endpoint update payload.",
+      });
       return;
     }
 
@@ -1300,13 +1276,10 @@ app.post(
   (req: AuthedRequest, res) => {
     const parsed = sendWarningSchema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error:
-            parsed.error.issues[0]?.message ??
-            "Invalid warning message payload.",
-        });
+      res.status(400).json({
+        error:
+          parsed.error.issues[0]?.message ?? "Invalid warning message payload.",
+      });
       return;
     }
 
@@ -2089,11 +2062,9 @@ app.post(
     }
 
     if (added.length === 0) {
-      res
-        .status(400)
-        .json({
-          error: `Rejected invalid domain input: ${rejected.join(", ")}`,
-        });
+      res.status(400).json({
+        error: `Rejected invalid domain input: ${rejected.join(", ")}`,
+      });
       return;
     }
 
@@ -2409,21 +2380,16 @@ const createOrgSchema = z.object({
 
 app.post("/api/orgs", requireAuth, async (req: AuthedRequest, res) => {
   if (req.user!.role !== "super_admin") {
-    res
-      .status(403)
-      .json({
-        error: "Only Super Admin can provision new clean tenant organizations.",
-      });
+    res.status(403).json({
+      error: "Only Super Admin can provision new clean tenant organizations.",
+    });
     return;
   }
   const parsed = createOrgSchema.safeParse(req.body);
   if (!parsed.success) {
-    res
-      .status(400)
-      .json({
-        error:
-          parsed.error.issues[0]?.message ?? "Invalid organization details.",
-      });
+    res.status(400).json({
+      error: parsed.error.issues[0]?.message ?? "Invalid organization details.",
+    });
     return;
   }
   const org = store.addOrganization(parsed.data);
@@ -2576,11 +2542,9 @@ app.post(
   async (req: AuthedRequest, res) => {
     const parsed = bulkImportSchema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: "Provide between 1 and 200 endpoint records per batch.",
-        });
+      res.status(400).json({
+        error: "Provide between 1 and 200 endpoint records per batch.",
+      });
       return;
     }
     const defaultOrgId = req.user!.orgId ?? store.organizations[0]?.id ?? "";
@@ -2837,11 +2801,9 @@ app.post(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: parsed.error.issues[0]?.message ?? "Invalid invite details.",
-        });
+      res.status(400).json({
+        error: parsed.error.issues[0]?.message ?? "Invalid invite details.",
+      });
       return;
     }
     if (
@@ -2939,11 +2901,9 @@ app.post(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: parsed.error.issues[0]?.message ?? "Invalid operator details.",
-        });
+      res.status(400).json({
+        error: parsed.error.issues[0]?.message ?? "Invalid operator details.",
+      });
       return;
     }
     const pwCheck = validateStrictPassword(parsed.data.password);
@@ -3047,11 +3007,9 @@ app.patch(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: parsed.error.issues[0]?.message ?? "Invalid access update.",
-        });
+      res.status(400).json({
+        error: parsed.error.issues[0]?.message ?? "Invalid access update.",
+      });
       return;
     }
     if (parsed.data.password) {
@@ -3196,11 +3154,9 @@ app.patch(
       return;
     }
     if (existing.role === "super_admin" && req.user!.role !== "super_admin") {
-      res
-        .status(403)
-        .json({
-          error: "Only Super Admin can change a Super Admin account status.",
-        });
+      res.status(403).json({
+        error: "Only Super Admin can change a Super Admin account status.",
+      });
       return;
     }
     if (existing.id === req.user!.id && !parsed.data.active) {
@@ -3480,13 +3436,10 @@ app.post(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error:
-            parsed.error.issues[0]?.message ??
-            "Invalid schedule configuration.",
-        });
+      res.status(400).json({
+        error:
+          parsed.error.issues[0]?.message ?? "Invalid schedule configuration.",
+      });
       return;
     }
     const orgId =
@@ -3606,11 +3559,9 @@ app.post(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: parsed.error.issues[0]?.message ?? "Invalid webhook payload.",
-        });
+      res.status(400).json({
+        error: parsed.error.issues[0]?.message ?? "Invalid webhook payload.",
+      });
       return;
     }
     const urlCheck = validateOutboundUrl(parsed.data.url);
@@ -3751,11 +3702,9 @@ app.post(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: parsed.error.issues[0]?.message ?? "Invalid SIEM target.",
-        });
+      res.status(400).json({
+        error: parsed.error.issues[0]?.message ?? "Invalid SIEM target.",
+      });
       return;
     }
     const orgId =
@@ -3876,11 +3825,9 @@ app.post(
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      res
-        .status(400)
-        .json({
-          error: parsed.error.issues[0]?.message ?? "Invalid STIX/TAXII feed.",
-        });
+      res.status(400).json({
+        error: parsed.error.issues[0]?.message ?? "Invalid STIX/TAXII feed.",
+      });
       return;
     }
     const urlCheck = validateOutboundUrl(parsed.data.collectionUrl);
@@ -4052,22 +3999,18 @@ app.post("/api/enrollment/browser-enroll", (req, res) => {
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res
-      .status(400)
-      .json({
-        error: parsed.error.issues[0]?.message ?? "Invalid enrollment details.",
-      });
+    res.status(400).json({
+      error: parsed.error.issues[0]?.message ?? "Invalid enrollment details.",
+    });
     return;
   }
 
   const validTok = store.validateEnrollmentToken(parsed.data.token);
   if (!validTok) {
-    res
-      .status(401)
-      .json({
-        error:
-          "Invalid or expired enrollment token. Ask your admin for a fresh link.",
-      });
+    res.status(401).json({
+      error:
+        "Invalid or expired enrollment token. Ask your admin for a fresh link.",
+    });
     return;
   }
 
@@ -4190,9 +4133,19 @@ app.get("/guidebook/:file", (req, res) => {
     res.status(400).send("Invalid asset name.");
     return;
   }
-  const assetRoot = path.resolve(process.cwd(), "public", "guidebook");
-  const fullPath = path.resolve(assetRoot, safeName);
-  if (!fullPath.startsWith(assetRoot + path.sep) || !fs.existsSync(fullPath)) {
+  const roots = [
+    path.resolve(process.cwd(), "public", "guidebook"),
+    path.resolve(process.cwd(), "dist", "guidebook"),
+  ];
+  const fullPath = roots
+    .map((root) => {
+      const candidate = path.resolve(root, safeName);
+      return candidate.startsWith(root + path.sep) && fs.existsSync(candidate)
+        ? candidate
+        : null;
+    })
+    .find(Boolean);
+  if (!fullPath) {
     res.status(404).send("Guidebook illustration not found.");
     return;
   }
@@ -4200,38 +4153,35 @@ app.get("/guidebook/:file", (req, res) => {
 });
 
 app.get("/octaguard-v3-guidebook.pdf", (req, res) => {
-  const pdfPath = path.resolve(
-    process.cwd(),
-    "public",
-    "octaguard-v3-guidebook.pdf",
-  );
-  if (!fs.existsSync(pdfPath)) {
+  const candidates = [
+    path.resolve(process.cwd(), "public", "octaguard-v3-guidebook.pdf"),
+    path.resolve(process.cwd(), "dist", "octaguard-v3-guidebook.pdf"),
+  ];
+  const pdfPath = candidates.find((p) => fs.existsSync(p));
+  if (!pdfPath) {
     res.status(404).send("PDF guidebook not found.");
     return;
   }
+  const stat = fs.statSync(pdfPath);
   res.setHeader("Content-Type", "application/pdf");
+  res.setHeader("Content-Length", String(stat.size));
   res.setHeader("Cache-Control", "no-store");
-  if (req.query["download"] === "1") {
-    res.setHeader(
-      "Content-Disposition",
-      'attachment; filename="OctaGuard-v3.0.0-Guidebook.pdf"',
-    );
-  } else {
-    res.setHeader(
-      "Content-Disposition",
-      'inline; filename="OctaGuard-v3.0.0-Guidebook.pdf"',
-    );
-  }
-  res.sendFile(pdfPath);
+  res.setHeader(
+    "Content-Disposition",
+    req.query["download"] === "1"
+      ? 'attachment; filename="OctaGuard-v3.0.0-Guidebook.pdf"'
+      : 'inline; filename="OctaGuard-v3.0.0-Guidebook.pdf"',
+  );
+  fs.createReadStream(pdfPath).pipe(res);
 });
 
 app.get("/octaguard-v3-walkthrough.mp4", (req, res) => {
-  const mp4Path = path.resolve(
-    process.cwd(),
-    "public",
-    "octaguard-v3-walkthrough.mp4",
-  );
-  if (!fs.existsSync(mp4Path)) {
+  const candidates = [
+    path.resolve(process.cwd(), "public", "octaguard-v3-walkthrough.mp4"),
+    path.resolve(process.cwd(), "dist", "octaguard-v3-walkthrough.mp4"),
+  ];
+  const mp4Path = candidates.find((p) => fs.existsSync(p));
+  if (!mp4Path) {
     res.status(404).send("Walkthrough video not found.");
     return;
   }
