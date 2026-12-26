@@ -3,583 +3,880 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OctaGuard Training Guidebook — Powered by Octesy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>OctaGuard v3.0.0 Official Guidebook — Powered by Octesy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B0E11;
-      --surface: #14191F;
-      --surface-2: #192028;
-      --border: #232B35;
+      --bg: #070A0D;
+      --bg-elev: #0D1217;
+      --surface: #11171E;
+      --border: #202B36;
+      --border-soft: #19222B;
       --emerald: #10B981;
       --mint: #34D399;
+      --cyan: #06B6D4;
       --amber: #F59E0B;
       --orange: #F97316;
       --text: #F3F4F6;
+      --text-soft: #D1D5DB;
       --muted: #9CA3AF;
+      --code-bg: #090D12;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 65% 40% at 85% 0%, rgba(16, 185, 129, 0.09), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 10% 35%, rgba(6, 182, 212, 0.06), transparent 65%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
-    .mono { font-family: 'IBM Plex Mono', monospace; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 32px 24px 96px; }
-    .hero {
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 10, 13, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: var(--text);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .brand span { color: var(--emerald); }
+    .nav-links {
+      display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 500;
+      overflow-x: auto; white-space: nowrap;
+    }
+    .nav-links a { color: var(--muted); transition: color 0.15s; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--emerald); color: #06100C; font-weight: 700; font-size: 12.5px;
+      padding: 8px 14px; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
+      text-decoration: none; transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--mint); text-decoration: none; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 32px 24px 88px; }
+
+    /* README-Style Hero Header */
+    .readme-hero {
+      text-align: center; margin-bottom: 28px;
+    }
+    .hero-banner {
+      width: 100%; border-radius: 18px; display: block;
       border: 1px solid var(--border);
-      background: radial-gradient(circle at 85% 20%, rgba(16,185,129,0.14), transparent 45%), var(--surface);
-      border-radius: 24px;
-      padding: 40px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .eyebrow {
+    .hero-meta {
+      margin-top: 18px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--mint);
+      font-size: 12px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
     }
-    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.02em; margin-top: 8px; }
-    h1 span { color: var(--emerald); }
-    h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
-    h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .lead { color: var(--muted); max-width: 680px; margin-top: 10px; font-size: 14.5px; }
+    .hero-meta strong { color: var(--text-soft); font-weight: 600; }
+    .hero-lead {
+      max-width: 780px; margin: 16px auto 0;
+      font-size: 15.5px; color: var(--text-soft); line-height: 1.6;
+    }
+    .hero-actions {
+      margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--emerald); color: #0B0E11; font-weight: 700; font-size: 12.5px;
-      border: none; border-radius: 10px; padding: 11px 18px; cursor: pointer;
-      text-decoration: none;
+      font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 10px;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
+      text-decoration: none; white-space: nowrap;
     }
-    .btn:hover { background: var(--mint); }
-    .btn-ghost {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--emerald); color: #05110C; font-weight: 700; }
+    .btn-primary:hover { background: var(--mint); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border-color: var(--border);
     }
-    .btn-ghost:hover { border-color: var(--mint); color: var(--mint); background: transparent; }
-    .toc {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px;
-      padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
-      position: sticky; top: 12px; z-index: 20; backdrop-filter: blur(12px);
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--mint); }
+
+    .divider-svg { width: 100%; display: block; margin: 36px 0; opacity: 0.9; }
+
+    /* Sections */
+    .section { margin-bottom: 42px; scroll-margin-top: 76px; }
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600;
+      color: var(--mint); letter-spacing: 0.08em; margin-bottom: 6px;
     }
-    .toc a {
-      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--muted);
-      text-decoration: none; padding: 6px 12px; border-radius: 8px; transition: 0.15s;
+    h2 {
+      font-size: clamp(24px, 3vw, 31px); font-weight: 800; letter-spacing: -0.025em;
+      color: var(--text); margin-bottom: 10px; text-wrap: balance;
     }
-    .toc a:hover { background: rgba(16,185,129,0.14); color: var(--mint); }
-    section {
-      border: 1px solid var(--border); background: var(--surface);
-      border-radius: 20px; padding: 28px; margin-bottom: 24px;
+    h3 { font-size: 16.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .section-desc { font-size: 14.5px; color: var(--muted); max-width: 780px; margin-bottom: 20px; }
+
+    /* Video Block */
+    .video-shell {
+      border: 1px solid var(--border); background: var(--bg-elev);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .video-shell video { width: 100%; display: block; background: #05080B; aspect-ratio: 16 / 9; }
+    .chapter-bar {
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--surface);
+    }
+    .chapter-btn {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 500;
+      color: var(--text-soft); background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .chapter-btn:hover, .chapter-btn.active {
+      border-color: var(--emerald); color: var(--mint); background: rgba(16, 185, 129, 0.1);
+    }
+
+    /* Feature Splits & Illustrations */
+    .split {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: stretch;
+      margin-top: 16px;
+    }
+    .split.reverse { grid-template-columns: 1fr 1.05fr; }
+    .art-card {
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      background: var(--bg-elev); display: flex; flex-direction: column;
+    }
+    .art-card img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; display: block; }
+    .art-caption {
+      padding: 10px 14px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border-soft); background: var(--surface);
+    }
+
+    /* Grids & Cards (Single Elevation) */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
     .card {
-      border: 1px solid var(--border); background: var(--bg);
-      border-radius: 14px; padding: 16px;
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 14px; padding: 18px 20px;
     }
-    .card p, .card li { font-size: 12.5px; color: var(--muted); }
-    .card ul { padding-left: 16px; margin-top: 8px; display: grid; gap: 4px; }
-    .badge {
-      display: inline-block; font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.08em;
+    .card p, .card li { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .card ul, .card ol { padding-left: 18px; margin-top: 8px; display: grid; gap: 5px; }
+    .step-list { display: grid; gap: 10px; }
+    .step-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface);
     }
-    .b-emerald { background: rgba(16,185,129,0.16); color: var(--mint); border: 1px solid rgba(16,185,129,0.35); }
-    .b-amber { background: rgba(245,158,11,0.14); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
-    .b-orange { background: rgba(249,115,22,0.14); color: var(--orange); border: 1px solid rgba(249,115,22,0.35); }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12.5px; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; background: rgba(11,14,17,0.65); }
-    .ok { color: var(--mint); font-weight: 700; }
-    .no { color: var(--muted); opacity: 0.55; }
-    .warn { color: var(--amber); font-weight: 700; }
-    /* Interactive Floating Dock Demo */
-    .dock-demo-wrap {
-      margin-top: 18px; border: 1px solid var(--border); border-radius: 16px;
-      background: radial-gradient(circle at 50% 100%, rgba(16,185,129,0.09), transparent 55%), var(--bg);
-      padding: 24px 20px 28px;
-    }
-    .dock-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin: 0 auto; width: fit-content; max-width: 100%;
-      padding: 10px 14px; border-radius: 16px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
-    }
-    .dock-btn {
-      width: 44px; height: 44px; border-radius: 12px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); cursor: pointer; font-size: 18px;
-      display: flex; align-items: center; justify-content: center; transition: 0.15s;
-    }
-    .dock-btn:hover, .dock-btn.active {
-      background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.45);
-      color: var(--mint); transform: translateY(-2px);
-    }
-    .dock-preview {
-      margin: 0 auto 18px; max-width: 680px; border: 1px solid rgba(16,185,129,0.4);
-      background: var(--surface); border-radius: 14px; padding: 16px 20px; min-height: 112px;
-    }
-    .dock-preview-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
-    .dock-preview-item {
-      border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 11.5px;
-    }
-    .step-row { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; margin-top: 14px; }
     .step-num {
-      width: 32px; height: 32px; border-radius: 10px; background: rgba(16,185,129,0.16);
-      border: 1px solid rgba(16,185,129,0.4); color: var(--mint); font-family: 'IBM Plex Mono', monospace;
-      font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700;
+      color: var(--mint); min-width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.1);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-row strong { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 2px; }
+    .step-row span { font-size: 12.5px; color: var(--muted); }
+
+    /* Code Blocks */
+    pre {
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.65;
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; overflow-x: auto; color: #D1FAE5; margin-top: 12px;
     }
     code {
-      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;
-      background: #0F141A; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: var(--mint);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 5px;
+      color: var(--mint);
     }
-    pre {
-      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; background: #0B0E11;
-      border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; margin-top: 10px; color: #D1FAE5;
+    pre code { background: transparent; padding: 0; color: inherit; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface); margin-top: 16px;
     }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+      color: var(--muted); background: var(--bg-elev); white-space: nowrap;
+    }
+    td.ok { color: var(--mint); font-weight: 600; text-align: center; }
+    td.no { color: #6B7280; text-align: center; }
+    th.center { text-align: center; }
+
+    /* Interactive Dock Simulator */
+    .dock-sim {
+      margin-top: 16px; border: 1px solid var(--border); border-radius: 16px;
+      background: var(--bg-elev); padding: 24px 20px;
+    }
+    .dock-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      width: fit-content; max-width: 100%; margin: 0 auto;
+      padding: 10px 14px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .dock-key {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--text-soft); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .dock-key:hover, .dock-key.active {
+      background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45);
+      color: var(--mint);
+    }
+    .dock-detail {
+      margin-top: 16px; padding: 14px 18px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border-soft);
+      font-size: 13px; color: var(--text-soft); text-align: center;
+    }
+
+    /* Callout Note */
+    .note {
+      margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 13px; color: #FDE68A;
+    }
+    .note strong { color: var(--amber); }
+
+    /* Palette Swatches */
+    .swatch {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: var(--surface);
+    }
+    .swatch-color { height: 48px; }
+    .swatch-info { padding: 10px 12px; font-size: 12px; }
+    .swatch-info strong { display: block; color: var(--text); }
+    .swatch-info span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 24px 48px;
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      font-size: 12.5px; color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .split, .split.reverse, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* Crisp Printable / PDF Export Styles */
     @media print {
-      body { background: #ffffff; color: #0f172a; }
-      .toc, .no-print { display: none !important; }
-      section, .hero, .card { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; box-shadow: none !important; break-inside: avoid; }
-      .lead, .card p, .card li, th, td { color: #334155 !important; }
-      pre, code { background: #f1f5f9 !important; color: #0f172a !important; }
+      @page { size: A4; margin: 14mm 12mm; }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .topbar, .hero-actions, .video-section, .dock-sim, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .divider-svg { margin: 18px 0; }
+      .hero-banner { box-shadow: none; border-radius: 12px; border: 1px solid #D1D5DB; }
+      .hero-meta, .hero-meta strong { color: #374151 !important; }
+      .hero-lead, .section-desc, .card p, .card li, .step-row span, .art-caption { color: #374151 !important; }
+      h2, h3, .step-row strong, .swatch-info strong { color: #0F172A !important; }
+      .kicker { color: #047857 !important; }
+      .card, .step-row, .table-wrap, .art-card, .swatch {
+        background: #F9FAFB !important;
+        border-color: #D1D5DB !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      th { background: #E5E7EB !important; color: #111827 !important; }
+      td { border-bottom-color: #E5E7EB !important; color: #1F2937 !important; }
+      td.ok { color: #047857 !important; }
+      pre {
+        background: #0F172A !important; color: #D1FAE5 !important;
+        border-color: #334155 !important; break-inside: avoid;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      code { background: #E5E7EB !important; color: #065F46 !important; }
+      .note { background: #FEF3C7 !important; border-color: #F59E0B !important; color: #78350F !important; break-inside: avoid; }
+      .section { margin-bottom: 22px; }
+      .split, .split.reverse { gap: 16px; }
+      .art-card img { min-height: 170px; max-height: 220px; }
+      footer { color: #4B5563 !important; border-top-color: #D1D5DB !important; padding: 14px 0 0; }
+      .print-break { break-before: page; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="OctaGuard Logo">
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#10B981"/>
-            </linearGradient>
-            <linearGradient id="g2" x1="64" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#047857"/>
-            </linearGradient>
-          </defs>
-          <g transform="translate(32,32)">
-            <path d="M 4,-26 L 17,-18 L 10,-6 L 2,-14 Z" fill="url(#g1)"/>
-            <path d="M 21,-15 L 26,0 L 14,5 L 11,-7 Z" fill="url(#g2)"/>
-            <path d="M 24,8 L 14,22 L 4,14 L 11,4 Z" fill="url(#g1)"/>
-            <path d="M 9,25 L -6,26 L -5,14 L 6,13 Z" fill="url(#g2)"/>
-            <path d="M -11,24 L -23,12 L -14,3 L -5,12 Z" fill="url(#g1)"/>
-            <path d="M -25,6 L -24,-10 L -12,-7 L -13,5 Z" fill="url(#g2)"/>
-            <path d="M -20,-15 L -7,-25 L -1,-14 L -11,-7 Z" fill="url(#g1)"/>
-            <path d="M -1,-26 L 12,-23 L 7,-12 L -2,-15 Z" fill="url(#g2)"/>
-            <circle r="7.5" fill="#0B0E11" stroke="#34D399" stroke-width="1.5"/>
-            <circle r="3" fill="#34D399"/>
-          </g>
-        </svg>
-        <div>
-          <div class="eyebrow">Octesy Official Training Manual · v2.4</div>
-          <h1>Octa<span>Guard</span> Operator Guidebook</h1>
-          <p class="lead">
-            Complete graphical training manual covering roles &amp; permissions, every floating dock menu &amp; sub-menu,
-            evaluation workflows, Excel/PDF/PPTX report generation, LAN Static IP endpoint onboarding, and future browser-based endpoints.
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Octa<span>Guard</span></a>
+      <nav class="nav-links" aria-label="Guidebook sections">
+        <a href="#whats-new">What's New</a>
+        <a href="#clean-mode">Setup Wizard</a>
+        <a href="#smart-import">Smart Import</a>
+        <a href="#lan-discovery">LAN Discovery</a>
+        <a href="#modules">Modules</a>
+        <a href="#deployment">On-Prem</a>
+      </nav>
+      <a class="nav-cta" href="/octaguard-v3-guidebook.pdf" download="OctaGuard-v3.0.0-Guidebook.pdf">Download PDF</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- README-Style Hero Header -->
+    <section class="readme-hero">
+      <img class="hero-banner" src="/octaguard-hero.svg" alt="OctaGuard v3.0.0 — Enterprise EDR, Network Defense &amp; Zero-Trust Control Plane" />
+      <div class="hero-meta">
+        <span><strong>Version 3.0.0</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>React 19</span>
+        <span aria-hidden="true">·</span>
+        <span>TypeScript 7</span>
+        <span aria-hidden="true">·</span>
+        <span>Express + WebSocket</span>
+        <span aria-hidden="true">·</span>
+        <span>SQLite WAL / PostgreSQL 16</span>
+        <span aria-hidden="true">·</span>
+        <span>Docker Compose + Caddy HTTPS</span>
+        <span aria-hidden="true">·</span>
+        <span>Go Split-Priv Agent</span>
+      </div>
+      <p class="hero-lead">
+        Complete user, company administrator, and on-premise deployment handbook for <strong>OctaGuard v3.0.0</strong> (Powered by Octesy) — covering Clean Mode zero-data onboarding, Smart CSV/Excel auto-categorization, real RFC1918 LAN auto-discovery, all 15 security modules, RBAC, compliance reporting, and one-command server setup.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/octaguard-v3-guidebook.pdf" download="OctaGuard-v3.0.0-Guidebook.pdf">Download Guidebook (PDF)</a>
+        <a class="btn btn-secondary" href="/octaguard-v3-walkthrough.mp4" download="OctaGuard-v3.0.0-Walkthrough.mp4">Download Walkthrough (MP4)</a>
+        <button class="btn btn-secondary" type="button" onclick="downloadCsvTemplate()">Download CSV Template</button>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print / Save Custom PDF</button>
+        <a class="btn btn-secondary" href="/">Open Console</a>
+      </div>
+    </section>
+
+    <!-- Walkthrough Video Section -->
+    <section id="video" class="section video-section">
+      <div class="kicker">Guided Video Walkthrough · 1280×720 H.264 MP4 · 41 Seconds</div>
+      <h2>Watch &amp; Share the OctaGuard v3.0.0 Onboarding Video</h2>
+      <p class="section-desc">
+        Play right here in the browser or download the universal MP4 file to share with company IT teams, clients, and SOC analysts over WhatsApp, Slack, Microsoft Teams, or email.
+      </p>
+      <div class="video-shell">
+        <video id="ogVideo" controls preload="metadata" poster="/guidebook/defense-plane.jpg">
+          <source src="/octaguard-v3-walkthrough.mp4" type="video/mp4" />
+          Your browser does not support embedded MP4 playback. <a href="/octaguard-v3-walkthrough.mp4" download>Download the MP4 video</a>.
+        </video>
+        <div class="chapter-bar" aria-label="Video chapters">
+          <button class="chapter-btn active" type="button" data-seek="0">00:00 Overview</button>
+          <button class="chapter-btn" type="button" data-seek="7">00:07 Clean Mode</button>
+          <button class="chapter-btn" type="button" data-seek="14">00:14 Smart Import</button>
+          <button class="chapter-btn" type="button" data-seek="21">00:21 LAN Discovery</button>
+          <button class="chapter-btn" type="button" data-seek="28">00:28 Zero-Trust Defense</button>
+          <button class="chapter-btn" type="button" data-seek="34.5">00:34 Docker &amp; Reports</button>
+        </div>
+      </div>
+    </section>
+
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 1: What's New in v3.0.0 -->
+    <section id="whats-new" class="section">
+      <div class="kicker">Release Highlights · v3.0.0</div>
+      <h2>What's New in OctaGuard v3.0.0</h2>
+      <p class="section-desc">
+        Version 3.0.0 upgrades OctaGuard from a demo-ready command deck into a turnkey commercial multi-tenant product you can deploy cleanly to any company server in minutes.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>01. Clean Mode &amp; Setup Wizard</h3>
+          <p>Start any new customer with 0 demo organizations, 0 endpoints, and 0 alerts using <code>CLEAN_MODE=true</code>. The built-in 2-step Setup Wizard creates Organization #1 and Super Admin #1 automatically.</p>
+        </div>
+        <div class="card">
+          <h3>02. Smart CSV/Excel Auto-Import</h3>
+          <p>Upload messy <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.xls</code>, or <code>.json</code> lists. Headers map automatically, files over 200 devices chunk in batches, and assets classify into 7 categories instantly.</p>
+        </div>
+        <div class="card">
+          <h3>03. Real LAN Auto-Discovery</h3>
+          <p>Safely scan RFC1918 private subnets (<code>/24</code>–<code>/30</code>) from the local server using bounded TCP probes, ARP lookup, MAC OUI vendor resolution, and reverse DNS with one-click registration.</p>
+        </div>
+        <div class="card">
+          <h3>04. Persistent SQLite &amp; PostgreSQL</h3>
+          <p>Built-in zero-addon SQLite WAL persistence (<code>data/octaguard.db</code>) works out of the box on Node 22+, with automatic PostgreSQL 16 switching when <code>DATABASE_URL</code> is configured.</p>
+        </div>
+        <div class="card">
+          <h3>05. One-Command Docker Compose</h3>
+          <p>Production bundle includes multi-stage Node 22 Alpine container, PostgreSQL 16, and Caddy reverse proxy serving internal HTTPS on port <code>8443</code> (plus optional HTTP on <code>3000</code>).</p>
+        </div>
+        <div class="card">
+          <h3>06. Live Obsidian Backdrop &amp; PWA Hardening</h3>
+          <p>Deep obsidian radar/aurora ambient canvas with a persisted <code>Live Backdrop</code> toggle, <code>no-store</code> setup-status checks, and NetworkOnly PWA rules so API responses are never stale.</p>
+        </div>
+      </div>
+    </section>
+
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 2: Clean Mode & Setup Wizard -->
+    <section id="clean-mode" class="section print-break">
+      <div class="kicker">Step 1 · Zero-Data Customer Onboarding</div>
+      <h2>Clean Mode &amp; First-Run Setup Wizard</h2>
+      <p class="section-desc">
+        Deliver a completely spotless environment to every client company. Demo credentials and autofill cards stay hidden automatically whenever Clean Mode is active.
+      </p>
+      <div class="split">
+        <div class="step-list">
+          <div class="step-row">
+            <div class="step-num">01</div>
+            <div>
+              <strong>Remove any previous demo database</strong>
+              <span>Before starting a fresh client instance, delete <code>data/octaguard.db</code>, <code>data/octaguard.db-shm</code>, and <code>data/octaguard.db-wal</code> (or set a new <code>SQLITE_PATH</code>).</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">02</div>
+            <div>
+              <strong>Enable Clean Mode environment flags</strong>
+              <span>Set <code>CLEAN_MODE=true</code>, <code>SEED_DEMO_DATA=false</code>, and <code>HIDE_DEMO_LOGIN=true</code> in <code>.env</code> or your terminal session.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">03</div>
+            <div>
+              <strong>Complete Step 1: Organization &amp; Subnet</strong>
+              <span>Enter the client company name, segment (<code>enterprise</code>, <code>smb</code>, or <code>home</code>), private LAN CIDR (e.g., <code>192.168.10.0/24</code>), and optional white-label title.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">04</div>
+            <div>
+              <strong>Complete Step 2: First Super Admin</strong>
+              <span>Create the administrator account with a strict 12+ character password (or click <strong>Generate</strong> for a CSPRNG password). The wizard locks automatically after first completion.</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-card">
+          <img src="/guidebook/setup-wizard.jpg" alt="OctaGuard First-Run Setup Wizard illustration" referrerpolicy="no-referrer" />
+          <div class="art-caption">Figure 1 — Atomic one-time Setup Wizard creating Organization #1 and Super Admin #1 with zero seeded demo data.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Windows PowerShell (Clean Start)</h3>
+          <pre><code>Remove-Item -Force -ErrorAction SilentlyContinue `
+  data\octaguard.db, data\octaguard.db-shm, data\octaguard.db-wal
+$env:CLEAN_MODE="true"
+$env:SEED_DEMO_DATA="false"
+$env:HIDE_DEMO_LOGIN="true"
+npm start</code></pre>
+        </div>
+        <div class="card">
+          <h3>Linux / macOS (Clean Start + Optional Demo DB)</h3>
+          <pre><code># Fresh 0-data client instance
+rm -f data/octaguard.db*
+CLEAN_MODE=true SEED_DEMO_DATA=false HIDE_DEMO_LOGIN=true npm start
+
+# Separate demo environment for live sales presentations
+CLEAN_MODE=false SQLITE_PATH=./data/octaguard-demo.db npm start</code></pre>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Note on Headless Automation:</strong> You can also skip the browser wizard by supplying <code>BOOTSTRAP_ORG_NAME</code>, <code>BOOTSTRAP_ORG_SUBNET</code>, <code>BOOTSTRAP_ADMIN_USERNAME</code>, <code>BOOTSTRAP_ADMIN_EMAIL</code>, and a strict 12+ character <code>BOOTSTRAP_ADMIN_PASSWORD</code> in <code>.env</code>.
+      </div>
+    </section>
+
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 3: Smart Auto-Import & Categorizer -->
+    <section id="smart-import" class="section print-break">
+      <div class="kicker">Step 2 · Bulk Fleet Onboarding</div>
+      <h2>Smart Auto-Import &amp; Asset Categorizer</h2>
+      <p class="section-desc">
+        Go to <strong>Endpoints &amp; CVEs → Bulk Import</strong>. Upload Excel (<code>.xlsx</code>, <code>.xls</code>), CSV, TSV, or JSON exports from any IT inventory spreadsheet — OctaGuard maps headers, splits large files into batches of 200, and classifies devices automatically.
+      </p>
+
+      <div class="split reverse">
+        <div class="art-card">
+          <img src="/guidebook/smart-import.jpg" alt="Smart CSV and Excel Auto-Import Categorizer illustration" referrerpolicy="no-referrer" />
+          <div class="art-caption">Figure 2 — Automated header mapping and multi-signal asset categorization across 7 device types.</div>
+        </div>
+        <div class="card">
+          <h3>Auto-Classified Asset Categories</h3>
+          <ul>
+            <li><strong>server</strong> — Linux/Windows Server hosts, <code>SRV</code>/<code>DC</code>/<code>DB</code>/<code>APP</code> names, or ports <code>22</code>, <code>1433</code>, <code>3306</code>, <code>5432</code>, <code>80</code>/<code>443</code>.</li>
+            <li><strong>workstation</strong> — Corporate laptops and desktops running Windows 10/11, macOS, or Ubuntu desktop.</li>
+            <li><strong>printer</strong> — HP, Canon, Epson, Brother, Xerox, Ricoh, or ports <code>9100</code>/<code>631</code>/<code>515</code>.</li>
+            <li><strong>network_gear</strong> — Switches, routers, firewalls, Cisco, Ubiquiti, MikroTik, Aruba, Fortinet, or access points.</li>
+            <li><strong>camera</strong> — IP cameras, NVRs, Hikvision, Dahua, Axis, or RTSP port <code>554</code>.</li>
+            <li><strong>mobile</strong> — iOS, Android, iPad, or randomized mobile MAC addresses.</li>
+            <li><strong>rogue</strong> — Unrecognized/unmanaged hosts flagged for SOC review.</li>
+          </ul>
+          <p style="margin-top:12px;">
+            Infrastructure devices (<code>printer</code>, <code>network_gear</code>, <code>camera</code>, <code>rogue</code>) can be routed straight into <strong>Network Map &amp; Scanner</strong> automatically using the modal checkbox.
           </p>
         </div>
       </div>
-      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn" onclick="window.print()">Print / Save as PDF</button>
-        <a class="btn btn-ghost" href="#dock">Interactive Dock Demo</a>
-      </div>
-    </header>
 
-    <nav class="toc no-print">
-      <a href="#roles">1. Roles &amp; RBAC</a>
-      <a href="#dock">2. Interactive Dock Demo</a>
-      <a href="#modules">3. All 14 Modules</a>
-      <a href="#reports">4. Reports Studio</a>
-      <a href="#static-ip">5. Static &amp; Bulk Import</a>
-      <a href="#browser">6. /enroll PWA &amp; MV3 Extension</a>
-      <a href="#automation">7. Schedules &amp; Webhooks</a>
-      <a href="#siem">8. SIEM / Syslog &amp; STIX</a>
-      <a href="#auth-testing">9. 2FA, Sessions &amp; Tests</a>
-      <a href="#training">10. Training Script</a>
-    </nav>
-
-    <!-- 1. ROLES & PERMISSIONS -->
-    <section id="roles">
-      <div class="eyebrow">Section 01 · Access Control (RBAC v2.0.0)</div>
-      <h2>5-Role Granular RBAC Matrix &amp; Demo Accounts</h2>
-      <p style="font-size:13.5px; color:var(--muted);">
-        OctaGuard enforces server-authoritative Role-Based Access Control across the UI and Express API. Invite operators, assign roles, or revoke access inside <strong>Reports Studio → Team &amp; RBAC</strong>.
+      <h3 style="margin-top:24px;">Official 11-Column CSV / Excel Template Format</h3>
+      <p class="section-desc" style="margin-bottom:8px;">
+        Share this spreadsheet format with client IT departments so you can bulk-import their entire device fleet cleanly in one upload (aliases like <code>Computer Name</code>, <code>IPv4 Address</code>, <code>HW Addr</code>, <code>Platform</code>, and <code>Dept</code> are also recognized automatically).
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Capability / Action</th>
-            <th>Super Admin</th>
-            <th>IT Admin</th>
-            <th>SOC Analyst</th>
-            <th>Read-Only Auditor</th>
-            <th>Home / Pro</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Demo Credentials</td><td class="mono">admin@octesy.com<br/>OctaGuard@2026</td><td class="mono">it@dhakafintech.com<br/>ClientPass@123</td><td class="mono">analyst@octesy.com<br/>Analyst@2026</td><td class="mono">auditor@dhakafintech.com<br/>Auditor@2026</td><td class="mono">home@octaguard.io<br/>HomeSafe@123</td></tr>
-          <tr><td>Organization Scope</td><td class="ok">All Orgs</td><td class="warn">Own Org</td><td class="warn">Own Org</td><td class="warn">Own Org</td><td class="warn">Personal</td></tr>
-          <tr><td>View 14 Modules &amp; Live Graphs</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
-          <tr><td>Export Excel / PDF / PPTX Reports</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
-          <tr><td>Approve / Eject USB &amp; Isolate Hosts</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">403</td><td class="no">403</td></tr>
-          <tr><td>Add / Edit / Bulk Import Endpoints</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">403</td><td class="no">403</td><td class="no">403</td></tr>
-          <tr><td>Invite Users &amp; Manage Roles</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">403</td><td class="no">403</td><td class="no">403</td></tr>
-          <tr><td>Schedules, Webhooks, SIEM &amp; STIX</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="warn">Read</td><td class="warn">Read</td><td class="no">403</td></tr>
-          <tr><td>Verify SHA-256 Audit Ledger</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Own Logs</td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:12px; color:var(--muted); margin-top:12px;">
-        <span class="badge b-emerald">Shortcuts</span> Press <code>Ctrl+S</code> / <code>⌘S</code> for Global Search, <code>Ctrl+G</code> / <code>⌘G</code> for the 14-Module Matrix, and click the pulsating top-left threat counter or <code>v2.0.0</code> pill anytime.
-      </p>
-    </section>
-
-    <!-- 2. INTERACTIVE FLOATING DOCK DEMO -->
-    <section id="dock">
-      <div class="eyebrow">Section 02 · Interactive Demonstration</div>
-      <h2>Floating Command Dock &amp; Hover Sub-Menus</h2>
-      <p style="font-size:13.5px; color:var(--muted);">
-        Click or hover any icon in the simulator below to preview the exact sub-menus and shortcuts built into OctaGuard's bottom dock.
-        Use <code>⌘G</code> (or <code>Ctrl+G</code>) to open the full 14-module matrix and <code>⌘K</code> (or <code>Ctrl+K</code>) for instant Global Search.
-      </p>
-      <div class="dock-demo-wrap">
-        <div class="dock-preview" id="dockPreview"></div>
-        <div class="dock-bar" id="dockBar"></div>
-      </div>
-    </section>
-
-    <!-- 3. ALL 14 MODULES -->
-    <section id="modules">
-      <div class="eyebrow">Section 03 · Complete Module Reference</div>
-      <h2>Every Menu, Sub-Menu &amp; What You Can Evaluate</h2>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge b-emerald">Observe</span>
-          <h3 style="margin-top:8px;">Dashboard Overview</h3>
-          <p>Executive posture command screen with live interactive hover charts.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Total events, Incident Risk, CVE trends, Endpoint status, Ransomware/Brute-force gauges, Network Map topology, MITRE matrix.</li>
-            <li><strong>Actions:</strong> Trigger threat simulator events, hover bars/lines for live breakdowns, click any card to drill down.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Observe</span>
-          <h3 style="margin-top:8px;">Analytics &amp; SLA <span class="mono" style="color:var(--muted);">(Dashboard sub-menu)</span></h3>
-          <p>Operational SLA and detection performance tracking.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Mean Time to Respond (MTTR), weekly block ratios, alert velocity, and remediation KPIs.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Observe</span>
-          <h3 style="margin-top:8px;">MITRE ATT&amp;CK Matrix <span class="mono" style="color:var(--muted);">(Dashboard sub-menu)</span></h3>
-          <p>Technique-level adversary behavior hunting grid.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Suspicious events mapped to ATT&amp;CK techniques (e.g., Credential Dumping, Execution, Persistence) per endpoint.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Respond</span>
-          <h3 style="margin-top:8px;">File Integrity Monitoring (FIM) <span class="mono" style="color:var(--muted);">(Dashboard sub-menu)</span></h3>
-          <p>SHA-256 baseline drift detection for sensitive system files.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Modified, created, or deleted config/registry files (<code>/etc/hosts</code>, SSH configs, system binaries).</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Observe</span>
-          <h3 style="margin-top:8px;">Network Map &amp; Scanner</h3>
-          <p>Live LAN topology and rogue device discovery.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Discovered IPs, MAC addresses, vendor fingerprints, open TCP ports, and randomized-MAC rogue alerts.</li>
-            <li><strong>Actions:</strong> Run subnet scan, mark devices Trusted/Rogue, inspect open port risk.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-amber">Govern</span>
-          <h3 style="margin-top:8px;">Conf. Assessment (CIS) <span class="mono" style="color:var(--muted);">(Network sub-menu)</span></h3>
-          <p>Hardening benchmark checks against CIS guidelines.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Pass/fail hardening posture across firewalls, password rules, SSH, encryption, and services.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Protect</span>
-          <h3 style="margin-top:8px;">Endpoints &amp; CVEs</h3>
-          <p>Fleet inventory, static LAN hosts, browser probes &amp; vulnerability patching.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> OS version, encryption (BitLocker/FileVault/LUKS), FW/AV state, CPU/RAM/Disk, live processes, latency, open CVEs.</li>
-            <li><strong>Actions:</strong> <strong>Add Static Endpoint</strong>, <strong>Edit</strong>, <strong>Test Probe</strong>, <strong>Warn User</strong>, <strong>Inspect</strong>, <strong>Control</strong>, <strong>1-Click Remediate</strong>, <strong>Copy Enroll Cmd</strong>.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-orange">Respond</span>
-          <h3 style="margin-top:8px;">Malware &amp; Brute Force <span class="mono" style="color:var(--muted);">(Endpoints sub-menu)</span></h3>
-          <p>Ransomware shield and repeated authentication attack telemetry.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Blocked malware/ransomware payloads, quarantined files, failed login spikes.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-orange">Respond</span>
-          <h3 style="margin-top:8px;">Remote PC Control <span class="mono" style="color:var(--muted);">(Endpoints sub-menu)</span></h3>
-          <p>Signed HMAC-SHA256 containment commands with timestamp nonces.</p>
-          <ul>
-            <li><strong>Actions:</strong> Network Isolate / Reconnect, Screen Lock, Scheduled Restart/Shutdown with countdown message, Kill Process PID.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-orange">Protect</span>
-          <h3 style="margin-top:8px;">USB Control</h3>
-          <p>Zero-Trust removable storage hold, allowlisting &amp; ejection queue.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Device name, VID/PID, Serial Number, user, endpoint, decision history.</li>
-            <li><strong>Actions:</strong> Approve Read/Write, Approve Read-Only, Decline &amp; Eject, Blacklist Serial, Simulate USB Insert.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Protect</span>
-          <h3 style="margin-top:8px;">Web Blocker &amp; URL Scanner</h3>
-          <p>DNS/hosts domain blocking plus SSRF-safe static phishing analyzer.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Blocked hit counts, threat category, rule author, phishing risk score.</li>
-            <li><strong>Actions:</strong> Add/remove domain rules, sync threat feeds, scan suspicious URLs safely without visiting them.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-orange">Respond</span>
-          <h3 style="margin-top:8px;">Malicious IOC Intel <span class="mono" style="color:var(--muted);">(Web sub-menu)</span></h3>
-          <p>Indicator of Compromise (IOC) blocklist manager.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> File hashes, malicious IPs, domains, severity tags, and active enforcement status.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-emerald">Protect</span>
-          <h3 style="margin-top:8px;">Email Shield <span class="mono" style="color:var(--muted);">(Web sub-menu)</span></h3>
-          <p>Authentication telemetry and spoof/phishing quarantine.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> SPF, DKIM, DMARC pass/fail telemetry and quarantined message risk.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge b-amber">Govern</span>
-          <h3 style="margin-top:8px;">Reports Studio &amp; SHA-256 Audit Chain</h3>
-          <p>Compliance exports (XLSX/PDF/PPTX), font theme selector &amp; immutable ledger.</p>
-          <ul>
-            <li><strong>Evaluate:</strong> Every admin action with sequence number, operator email, IP, and chained SHA-256 hash verification.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. REPORTS STUDIO -->
-    <section id="reports">
-      <div class="eyebrow">Section 04 · Executive &amp; Compliance Exports</div>
-      <h2>Can You Generate Reports? Yes — 7 Types × 3 Formats</h2>
-      <p style="font-size:13.5px; color:var(--muted);">
-        Open the <strong>Reports Studio</strong> icon on the bottom dock (far right pinned icon). Select any report type, choose your organization scope, and download instantly in <strong>Excel (.xlsx)</strong>, <strong>PDF (.pdf)</strong>, or <strong>PowerPoint (.pptx)</strong>.
-      </p>
-      <div class="grid-3">
-        <div class="card"><span class="badge b-emerald">XLSX · PDF · PPTX</span><h3 style="margin-top:8px;">Executive Security Posture</h3><p>Board-ready KPI overview, risk score &amp; cross-domain summary.</p></div>
-        <div class="card"><span class="badge b-emerald">XLSX · PDF · PPTX</span><h3 style="margin-top:8px;">Incident &amp; Threat Telemetry</h3><p>Chronological alerts, blocked threats &amp; admin warning broadcasts.</p></div>
-        <div class="card"><span class="badge b-emerald">XLSX · PDF · PPTX</span><h3 style="margin-top:8px;">Vulnerability &amp; CVE Assessment</h3><p>Severity breakdown, affected hosts &amp; CLI remediation commands.</p></div>
-        <div class="card"><span class="badge b-emerald">XLSX · PDF · PPTX</span><h3 style="margin-top:8px;">Endpoint Fleet Inventory</h3><p>Static IPs, hostnames, MAC IDs, encryption, firewall &amp; AV posture.</p></div>
-        <div class="card"><span class="badge b-emerald">XLSX · PDF · PPTX</span><h3 style="margin-top:8px;">Zero-Trust USB Audit</h3><p>Removable media VID/PID signatures, holds &amp; operator decisions.</p></div>
-        <div class="card"><span class="badge b-emerald">XLSX · PDF · PPTX</span><h3 style="margin-top:8px;">Network Map &amp; Rogues</h3><p>Discovered LAN hosts, open TCP ports &amp; rogue MAC alerts.</p></div>
-        <div class="card"><span class="badge b-amber">Compliance Proof</span><h3 style="margin-top:8px;">Immutable SHA-256 Audit Ledger</h3><p>Append-only tamper-evident operator log with hash chain head proof.</p></div>
-      </div>
-    </section>
-
-    <!-- 5. ADD STATIC LAN ENDPOINTS -->
-    <section id="static-ip">
-      <div class="eyebrow">Section 05 · Device Onboarding</div>
-      <h2>How to Add Devices / Endpoints with LAN Static IP or Hostname</h2>
-      <p style="font-size:13.5px; color:var(--muted);">
-        You can launch the <strong>Register LAN / Static Endpoint</strong> modal from <strong>3 places</strong> (requires Super Admin or IT Manager):
-      </p>
-      <div class="step-row"><div class="step-num">1</div><div><strong>From the Endpoints Module:</strong> Hover <em>Dashboard / Endpoints</em> on the bottom dock → open <code>Endpoints &amp; CVEs</code> → click the green <code>+ Add Static Endpoint</code> button at top-right.</div></div>
-      <div class="step-row"><div class="step-num">2</div><div><strong>Directly from the Bottom Dock:</strong> Hover the <strong>Laptop (Endpoints)</strong> icon → click <code>+ Add Static Endpoint</code> in the flyout sub-menu.</div></div>
-      <div class="step-row"><div class="step-num">3</div><div><strong>From Global Search (⌘K) or Command Matrix (⌘G):</strong> Press <code>⌘K</code>, type <code>Add</code>, and pick <em>Add Static Endpoint</em>.</div></div>
-      <div class="card" style="margin-top:18px;">
-        <h3>Visual Field Checklist</h3>
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Field</th><th>Required?</th><th>Example</th><th>Notes</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Column</th>
+              <th>Required</th>
+              <th>Example Value</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td>Enrollment Mode</td><td class="ok">Yes</td><td><code>LAN Static</code> / <code>Go Agent</code> / <code>Browser Probe</code></td><td>Choose <code>LAN Static</code> for routers/PCs/servers added manually.</td></tr>
-            <tr><td>Hostname / FQDN</td><td class="ok">Yes</td><td><code>FIN-WS-09.corp.local</code></td><td>Auto-uppercased; allows letters, numbers, dots, underscores, hyphens.</td></tr>
-            <tr><td>LAN Static IPv4</td><td class="ok">Yes</td><td><code>192.168.1.45</code> or <code>10.42.10.145</code></td><td>Strict IPv4 validation; duplicates within the same org are rejected.</td></tr>
-            <tr><td>MAC ID</td><td>Optional</td><td><code>AA:BB:CC:DD:EE:FF</code></td><td>Leave blank to auto-assign a local MAC (<code>02:xx:...</code>) or click <strong>Auto</strong>.</td></tr>
-            <tr><td>OS, User, Dept/VLAN</td><td class="ok">OS &amp; User</td><td><code>Windows 11 Pro</code>, <code>john@org.com</code>, <code>VLAN 20</code></td><td>Also toggle BitLocker/FileVault/LUKS, Firewall, and AV status.</td></tr>
+            <tr><td><code>hostname</code></td><td>Yes</td><td><code>FIN-LAPTOP-01</code></td><td>Unique device or computer name</td></tr>
+            <tr><td><code>ip</code></td><td>Yes</td><td><code>192.168.10.25</code></td><td>IPv4 address on the company LAN</td></tr>
+            <tr><td><code>mac</code></td><td>Recommended</td><td><code>00:1B:44:11:3A:B7</code></td><td>Hardware address for OUI vendor detection</td></tr>
+            <tr><td><code>os</code></td><td>Recommended</td><td><code>Windows 11 Pro 24H2</code></td><td>Operating system or firmware version</td></tr>
+            <tr><td><code>owner</code></td><td>Optional</td><td><code>Amina Rahman</code></td><td>Assigned employee or custodian</td></tr>
+            <tr><td><code>department</code></td><td>Optional</td><td><code>Finance</code></td><td>Business unit or floor/branch</td></tr>
+            <tr><td><code>connection_mode</code></td><td>Optional</td><td><code>agent</code></td><td><code>agent</code>, <code>static_lan</code>, or <code>browser_probe</code></td></tr>
+            <tr><td><code>role</code></td><td>Optional</td><td><code>workstation</code></td><td>Optional override hint for categorizer</td></tr>
+            <tr><td><code>open_ports</code></td><td>Optional</td><td><code>443,3389</code></td><td>Comma-separated open TCP ports</td></tr>
+            <tr><td><code>vendor</code></td><td>Optional</td><td><code>Dell</code></td><td>Hardware manufacturer</td></tr>
+            <tr><td><code>notes</code></td><td>Optional</td><td><code>HQ Floor 3 Desk 12</code></td><td>Location, asset tag, or remarks</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 6. BROWSER ENDPOINT ROADMAP -->
-    <section id="browser">
-      <div class="eyebrow">Section 06 · Future Architecture</div>
-      <h2>How to Use &amp; Monitor Endpoints Directly From a Browser</h2>
-      <p style="font-size:13.5px; color:var(--muted);">
-        Modern browsers sandbox direct OS access (they cannot silently block USB ports or read raw processes without a helper). To offer browser-based endpoint onboarding safely in the future, combine these 4 progressive layers:
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 4: Real LAN Auto-Discovery -->
+    <section id="lan-discovery" class="section print-break">
+      <div class="kicker">Step 3 · Active On-Prem Scanning</div>
+      <h2>Real LAN Subnet Auto-Discovery</h2>
+      <p class="section-desc">
+        Open <strong>Network Map &amp; Scanner → Real LAN Auto-Discovery</strong> to discover connected devices live from the local company server without typing spreadsheets by hand.
       </p>
+      <div class="split">
+        <div class="step-list">
+          <div class="step-row">
+            <div class="step-num">01</div>
+            <div>
+              <strong>Select a detected local network interface</strong>
+              <span>OctaGuard automatically reads private IPv4 NICs from the host server and displays ready-to-click CIDR chips.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">02</div>
+            <div>
+              <strong>Strict RFC1918 safety boundaries</strong>
+              <span>Only private subnets (<code>10.x</code>, <code>172.16–31.x</code>, <code>192.168.x</code>) sized <code>/24</code> through <code>/30</code> (max 254 hosts) are allowed. Public IPs, loopback, and oversized ranges are blocked server-side.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">03</div>
+            <div>
+              <strong>Bounded TCP + ARP + DNS fingerprinting</strong>
+              <span>Scans 16 common service ports (24 concurrent sockets), reads the local ARP table safely without shell interpolation, resolves reverse DNS hostnames, and matches MAC vendors offline.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">04</div>
+            <div>
+              <strong>One-click register &amp; categorize</strong>
+              <span>Enable <strong>Auto-register discovered devices</strong> to populate both the Network Map and Endpoints inventory immediately with live category breakdowns.</span>
+            </div>
+          </div>
+        </div>
+        <div class="art-card">
+          <img src="/guidebook/lan-discovery.jpg" alt="Real RFC1918 LAN Subnet Auto-Discovery radar illustration" referrerpolicy="no-referrer" />
+          <div class="art-caption">Figure 3 — Safe RFC1918 subnet radar scanning workstations, servers, access points, and flagged rogue nodes.</div>
+        </div>
+      </div>
+    </section>
+
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 5: All 15 Modules -->
+    <section id="modules" class="section print-break">
+      <div class="kicker">Step 4 · Daily Security Operations</div>
+      <h2>Complete 15-Module Guide</h2>
+      <p class="section-desc">
+        Every module is individually gated by role and per-user menu permissions so each employee only sees what they need.
+      </p>
+
+      <div class="art-card" style="margin-bottom:20px;">
+        <img src="/guidebook/defense-plane.jpg" alt="OctaGuard Zero-Trust Defense Plane architecture illustration" style="max-height:300px;" referrerpolicy="no-referrer" />
+        <div class="art-caption">Figure 4 — Unified Zero-Trust control plane connecting USB quarantine, web phishing shield, remote containment, and the SHA-256 audit ledger.</div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
-          <span class="badge b-emerald">Layer 1 · Ready Today</span>
-          <h3 style="margin-top:8px;">Browser Probe (HTTPS Heartbeat)</h3>
-          <p>Enroll a device with mode <code>Browser Probe</code>. A lightweight browser tab / bookmarklet / PWA sends authenticated JSON heartbeats every 20s to your control plane:</p>
-          <pre>POST /api/endpoints/heartbeat
-Authorization: Bearer &lt;token&gt;
-{ "endpointId": "ep_xxxx", "cpu": 24, "ram": 42, "disk": 55 }</pre>
+          <h3>Observe — Visibility &amp; Hunting</h3>
+          <ul>
+            <li><strong>Dashboard Overview:</strong> Drag-and-drop 12-column widget grid saved per user, radial posture gauges, topology map, and quick fix queue.</li>
+            <li><strong>Network Map &amp; Scanner:</strong> Interactive LAN topology, real auto-discovery, open-port inspection, trust allow/block toggles, and ICMP/TCP probes.</li>
+            <li><strong>Analytics &amp; SLA:</strong> MTTD/MTTR KPIs, containment ratios, block trends, and fleet SLA tracking.</li>
+            <li><strong>MITRE ATT&amp;CK Matrix:</strong> Maps live alerts to adversary tactics (<code>T1003</code>, <code>T1021.004</code>, <code>T1059</code>, <code>T1078</code>, <code>T1110.001</code>, <code>T1187</code>, <code>T1548</code>, <code>T1574.001</code>).</li>
+          </ul>
         </div>
         <div class="card">
-          <span class="badge b-amber">Layer 2 · Recommended</span>
-          <h3 style="margin-top:8px;">Chrome / Edge Security Extension (MV3)</h3>
-          <p>Install a signed OctaGuard browser extension to enforce phishing/URL blocking, collect tab domain telemetry, detect malicious downloads, and show live Admin Warning banners right inside the user's browser—with zero OS admin rights required.</p>
+          <h3>Protect — Zero-Trust Defense</h3>
+          <ul>
+            <li><strong>Endpoints &amp; CVEs:</strong> Fleet inventory, smart CSV/Excel bulk import, CVE patch triage, LAN reachability probes, and live user warnings.</li>
+            <li><strong>Zero-Trust USB Control:</strong> Real-time quarantine queue — Approve (R/W), Allow Read-Only, Block/Eject, and serial-number allowlists.</li>
+            <li><strong>Web Blocker &amp; Phishing Scan:</strong> DNS/hosts policy feeds, SSRF-safe URL reputation scanner, and Chrome/Edge MV3 extension sync.</li>
+            <li><strong>Email Shield:</strong> SPF, DKIM, and DMARC posture tracking with suspicious message quarantine.</li>
+          </ul>
         </div>
         <div class="card">
-          <span class="badge b-emerald">Layer 3 · Zero-Install Portal</span>
-          <h3 style="margin-top:8px;">One-Click Enrollment Link (PWA)</h3>
-          <p>Send users a scoped HTTPS URL (<code>/enroll?token=...</code>). When opened, it installs the OctaGuard PWA, verifies identity via SSO/2FA, and registers the device automatically while offering an optional download button for the Go privilege-split agent.</p>
+          <h3>Respond — Containment &amp; Threat Intel</h3>
+          <ul>
+            <li><strong>Malware &amp; Brute Force:</strong> Ransomware shield monitoring, quarantined threats, and failed login spike controls.</li>
+            <li><strong>Malicious IOC Intel:</strong> Hashes, IPs, and domains blocklist with automatic STIX/TAXII feed synchronization.</li>
+            <li><strong>File Integrity Monitoring (FIM):</strong> SHA-256 baseline checks on critical system paths with instant drift acknowledgement.</li>
+            <li><strong>Remote PC Control:</strong> HMAC-SHA256 replay-resistant isolate/reconnect, screen lock, countdown restart/shutdown, and PID termination.</li>
+          </ul>
         </div>
         <div class="card">
-          <span class="badge b-orange">Layer 4 · Full Remote Console</span>
-          <h3 style="margin-top:8px;">Browser-Based Remote Shell &amp; Screen</h3>
-          <p>To run live terminal/desktop sessions inside the browser without installing VNC/RDP clients, proxy WebSockets through <strong>Apache Guacamole</strong>, <strong>noVNC</strong>, or <strong>xterm.js + Go agent PTY</strong> behind your HMAC-SHA256 command signer.</p>
+          <h3>Govern — Compliance, Access &amp; Ops</h3>
+          <ul>
+            <li><strong>Conf. Assessment (CIS):</strong> Automated CIS benchmark hardening checks with one-click remediation.</li>
+            <li><strong>Reports Studio &amp; Audit Chain:</strong> 7 executive reports in <strong>Excel (.xlsx)</strong>, <strong>PDF (.pdf)</strong>, and <strong>PowerPoint (.pptx)</strong>, scheduled deliveries, CEF/RFC 5424 SIEM export, and SHA-256 tamper verification.</li>
+            <li><strong>Users &amp; Settings:</strong> Create/deactivate users, editable auto-assigned User IDs, strict 12+ char passwords + generator, per-menu RBAC, Activity Monitor, TOTP 2FA, session revocation, and white-label branding.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Floating Dock Simulator (Hidden in Print PDF) -->
+      <div class="dock-sim no-print">
+        <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+          Interactive Dock Preview — Click any group to inspect its modules and keyboard shortcuts (<code>Ctrl+G</code> Matrix · <code>Ctrl+S</code> Spotlight Search · <code>Esc</code> Close)
+        </div>
+        <div class="dock-row">
+          <button class="dock-key active" type="button" data-dock="overview">Dashboard</button>
+          <button class="dock-key" type="button" data-dock="network">Network Map</button>
+          <button class="dock-key" type="button" data-dock="endpoints">Endpoints &amp; CVEs</button>
+          <button class="dock-key" type="button" data-dock="usb">USB Control</button>
+          <button class="dock-key" type="button" data-dock="web">Web Blocker</button>
+          <button class="dock-key" type="button" data-dock="reports">Reports &amp; Audit</button>
+          <button class="dock-key" type="button" data-dock="settings">Users &amp; Settings</button>
+        </div>
+        <div class="dock-detail" id="dockDetail">
+          <strong>Dashboard:</strong> Overview (drag-and-drop grid), Analytics &amp; SLA, MITRE ATT&amp;CK Matrix, and File Integrity Monitoring.
         </div>
       </div>
     </section>
 
-    <!-- 7. AUTOMATED REPORT SCHEDULING & ALERT WEBHOOKS -->
-    <section id="automation">
-      <div class="eyebrow">Section 07 · Automation &amp; Paging</div>
-      <h2>Automated Report Scheduling &amp; Alert Webhooks</h2>
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 6: Roles, RBAC & Security -->
+    <section id="rbac" class="section">
+      <div class="kicker">Step 5 · Access Control &amp; Hardening</div>
+      <h2>5-Role RBAC Matrix &amp; Operator Security</h2>
+      <p class="section-desc">
+        Configure teams in <strong>Users &amp; Settings → Users &amp; RBAC</strong>. Every password enforces 12+ characters across uppercase, lowercase, digits, and symbols with salted <code>scrypt</code> hashing and instant session/WebSocket revocation.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="center">super_admin</th>
+              <th class="center">tenant_admin</th>
+              <th class="center">soc_analyst</th>
+              <th class="center">auditor</th>
+              <th class="center">home_user</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Cross-organization switcher &amp; create new org</td><td class="ok">Yes</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Manage users, editable User IDs, passwords &amp; menus</td><td class="ok">Yes</td><td class="ok">Org</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>View Activity Monitor &amp; audit trails</td><td class="ok">Yes</td><td class="ok">Org</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Endpoints CRUD, Smart CSV/Excel import &amp; LAN scan</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Approve/eject USB &amp; isolate/control hosts</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Remediate CVEs &amp; CIS hardening checks</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>Export XLSX / PDF / PPTX compliance reports</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">—</td><td class="ok">Yes</td><td class="no">—</td></tr>
+            <tr><td>Manage policies, webhooks, SIEM &amp; STIX feeds</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <h3>RFC 6238 TOTP 2FA</h3>
+          <p>Operators enroll under <strong>Users &amp; Settings → 2FA &amp; Sessions</strong> using an offline QR code and 8 single-use recovery codes compatible with Google/Microsoft Authenticator and 1Password.</p>
+        </div>
+        <div class="card">
+          <h3>SHA-256 Audit Chain</h3>
+          <p>Logins, USB actions, remote commands, RBAC edits, settings updates, and report downloads append sequentially with SHA-256 hash links and one-click tamper verification.</p>
+        </div>
+        <div class="card">
+          <h3>Live Backdrop &amp; Audio</h3>
+          <p>Use the bottom-right <strong>Ambience &amp; Audio</strong> panel to toggle the 30fps obsidian radar backdrop, synthesized ambient music, alert chimes, and volume independently.</p>
+        </div>
+      </div>
+    </section>
+
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
+
+    <!-- Section 7: On-Prem Deployment & Ecosystem -->
+    <section id="deployment" class="section print-break">
+      <div class="kicker">Step 6 · Local Server Hosting &amp; Agent Rollout</div>
+      <h2>On-Prem Deployment, Local IP:Port &amp; Ecosystem</h2>
+      <p class="section-desc">
+        Host OctaGuard inside any customer's office server so employees browse it securely from their local IP address and port.
+      </p>
+
       <div class="grid-2">
         <div class="card">
-          <span class="badge b-emerald">Weekly / Monthly</span>
-          <h3 style="margin-top:8px;">Scheduled Report Deliveries</h3>
-          <p>Inside <strong>Reports Studio → Schedules &amp; Webhooks</strong>, automate PDF, Excel (<code>.xlsx</code>), or PowerPoint (<code>.pptx</code>) report delivery to stakeholder emails. Click <strong>Run Now</strong> to verify delivery timestamps immediately.</p>
+          <h3>Option A — Docker Compose (Recommended)</h3>
+          <p>Launches <code>app</code> (Node 22 Alpine), <code>db</code> (PostgreSQL 16), and <code>caddy</code> (automatic internal TLS proxy).</p>
+          <pre><code>cp .env.example .env
+# Edit CLEAN_MODE=true &amp; strong POSTGRES_PASSWORD
+docker compose up -d --build
+
+# Open in any LAN browser:
+# HTTPS (recommended): https://&lt;SERVER-IP&gt;:8443
+# HTTP (optional):     http://&lt;SERVER-IP&gt;:3000</code></pre>
         </div>
         <div class="card">
-          <span class="badge b-orange">Real-Time Alerts</span>
-          <h3 style="margin-top:8px;">Slack, Teams, PagerDuty &amp; Webhooks</h3>
-          <p>Configure validated public <code>https://</code> endpoints (internal/loopback/metadata hosts are automatically blocked, and stored secrets are masked in the UI). Critical host isolation, USB quarantine, and rogue LAN alerts dispatch automatically.</p>
+          <h3>Option B — Direct Node.js 22 (SQLite WAL)</h3>
+          <p>Ideal for lightweight Windows/Linux single-server installs with zero external database service required.</p>
+          <pre><code>npm ci
+npm run build
+CLEAN_MODE=true SEED_DEMO_DATA=false HIDE_DEMO_LOGIN=true \
+  PORT=3000 SQLITE_PATH=./data/octaguard.db npm start
+
+# Allow port 3000 (or 8443) through Windows Defender Firewall / ufw</code></pre>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <h3>Zero-Install <code>/enroll</code> Portal</h3>
+          <p>Generate a 24-hour pairing key from the Enroll button in the dock and send <code>https://&lt;host&gt;/enroll?token=...</code> to BYOD, remote, or Chromebook users.</p>
+        </div>
+        <div class="card">
+          <h3>Privilege-Split Go Agent</h3>
+          <p>Cross-compile <code>agents/octaguard-agent/</code> for Windows, macOS, and Linux to enforce OS-level USB hold/eject, hosts blocking, and HMAC-signed containment.</p>
+        </div>
+        <div class="card">
+          <h3>Chrome / Edge MV3 Extension</h3>
+          <p>Load unpacked from <code>public/extension/</code> via <code>chrome://extensions</code> or <code>edge://extensions</code> to sync phishing and malicious domain rules live.</p>
         </div>
       </div>
     </section>
 
-    <!-- 8. SIEM / SYSLOG & STIX/TAXII -->
-    <section id="siem">
-      <div class="eyebrow">Section 08 · Threat Intel &amp; Telemetry Streaming</div>
-      <h2>SIEM / Syslog Export &amp; STIX/TAXII Feeds</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>CEF / RFC 5424 / NDJSON</h3>
-          <p>Stream or download the immutable SHA-256 audit ledger in SIEM-ready formats via <strong>SIEM &amp; STIX</strong>. Log fields strip control characters and CRLF newlines automatically.</p>
-        </div>
-        <div class="card">
-          <h3>STIX 2.1 Bundle Export</h3>
-          <p>Export active IOCs and web block rules as a standards-compliant STIX 2.1 JSON bundle via <code>/api/integrations/stix/bundle</code> for sharing with SOC peers or ISACs.</p>
-        </div>
-        <div class="card">
-          <h3>Live TAXII / Feed Sync</h3>
-          <p>Register external STIX/TAXII feeds and click <strong>Sync Feed</strong> to pull fresh malicious domains, IPs, and hashes directly into IOC Intel and Web Blocker rules.</p>
-        </div>
-      </div>
-    </section>
+    <img class="divider-svg" src="/octaguard-divider.svg" alt="" />
 
-    <!-- 9. ENHANCED AUTH, BULK IMPORT, EXTENSION & TESTING -->
-    <section id="auth-testing">
-      <div class="eyebrow">Section 09 · Enterprise Hardening &amp; Verification</div>
-      <h2>Bulk Import, LAN Probes, 2FA, Sessions &amp; Tests</h2>
+    <!-- Section 8: Troubleshooting & Brand Palette -->
+    <section id="faq" class="section">
+      <div class="kicker">Quick Reference</div>
+      <h2>Troubleshooting FAQ &amp; Official Octesy Palette</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Bulk CSV/JSON Import &amp; TCP/ICMP Probes</h3>
-          <p>Upload or paste up to <strong>200 endpoints</strong> via <strong>Endpoints &amp; CVEs → Bulk Import</strong> with schema checks and deduplication. Switch the probe selector between <code>Simulated</code>, <code>TCP Socket</code> (custom port), and strict IPv4 <code>ICMP Ping</code>.</p>
+          <h3>Why did demo login say "Invalid credentials"?</h3>
+          <p>When <code>CLEAN_MODE=true</code> is enabled on an empty database, zero demo accounts exist. Refresh with <code>Ctrl+Shift+R</code> so the Setup Wizard opens, and create Organization #1 and Super Admin #1 there.</p>
         </div>
         <div class="card">
-          <h3>/enroll PWA Portal &amp; MV3 Extension</h3>
-          <p>Generate a 24h key in the Enroll modal and share <code>/enroll?token=...</code> so remote or Chromebook users pair with zero native install, install the OctaGuard PWA, and load the Chrome/Edge <strong>Manifest V3</strong> web shield from <code>public/extension/</code>.</p>
+          <h3>I set CLEAN_MODE=true but still see 3 demo orgs</h3>
+          <p>An existing <code>data/octaguard.db</code> from an earlier demo run was restored. Stop the server, delete <code>data/octaguard.db*</code> (or set a new <code>SQLITE_PATH</code>), and start again.</p>
         </div>
         <div class="card">
-          <h3>TOTP / QR 2FA &amp; Session Revocation</h3>
-          <p>Open <strong>Reports Studio → 2FA &amp; Sessions</strong> to enroll any authenticator app via offline QR code, save 8 single-use recovery codes, and immediately revoke individual or other active sessions across HTTP and WebSockets.</p>
+          <h3>Can I keep a separate demo copy for sales pitches?</h3>
+          <p>Yes — point sales demos at <code>SQLITE_PATH=./data/octaguard-demo.db</code> with <code>CLEAN_MODE=false</code> so your production clean instance stays completely untouched.</p>
         </div>
         <div class="card">
-          <h3>Automated Regression Tests</h3>
-          <p>Run unit and E2E checks locally or in CI:</p>
-          <p class="mono" style="margin-top:6px; color:#34D399;">npm test &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Vitest unit suite<br/>npm run test:e2e &nbsp;# Playwright E2E suite</p>
+          <h3>Why is my LAN scan blocking a subnet?</h3>
+          <p>For safety, discovery strictly accepts private RFC1918 CIDRs sized <code>/24</code>–<code>/30</code> (max 254 hosts). Split larger <code>/16</code> networks into <code>/24</code> segments per floor or VLAN.</p>
         </div>
       </div>
-    </section>
 
-    <!-- 10. TEAM TRAINING CHECKLIST -->
-    <section id="training">
-      <div class="eyebrow">Section 10 · Onboarding Workshop (15 Minutes)</div>
-      <h2>Step-by-Step Team Training Script</h2>
-      <div class="grid-3">
-        <div class="card"><h3>Min 0–5: Navigation &amp; Roles</h3><p>Compare <strong>Super Admin</strong>, <strong>SOC Analyst</strong>, and <strong>Auditor</strong> → hover bottom dock icons → press <code>Ctrl+G</code> (Apps) and <code>Ctrl+S</code> (Search) → open <code>v2.0.0</code> About modal.</p></div>
-        <div class="card"><h3>Min 5–10: Fleet &amp; Enrollment</h3><p>Bulk-import sample CSV endpoints → test <code>Simulated</code> / <code>TCP</code> probe modes → open <code>/enroll</code> to pair a browser endpoint and inspect the MV3 extension bundle.</p></div>
-        <div class="card"><h3>Min 10–15: SIEM, 2FA &amp; Tests</h3><p>Configure a schedule/webhook → export CEF/Syslog &amp; STIX 2.1 → enroll TOTP 2FA and revoke a session → verify the SHA-256 Audit Chain → run <code>npm test</code>.</p></div>
+      <h3 style="margin-top:24px;">Official Octesy Zero-Red Palette</h3>
+      <div class="grid-4">
+        <div class="swatch"><div class="swatch-color" style="background:#0B0E11;"></div><div class="swatch-info"><strong>Obsidian Charcoal</strong><span>#0B0E11 · Primary Canvas</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#10B981;"></div><div class="swatch-info"><strong>Cyber Emerald</strong><span>#10B981 · Primary Accent</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#06B6D4;"></div><div class="swatch-info"><strong>Precision Cyan</strong><span>#06B6D4 · Network / Info</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F59E0B;"></div><div class="swatch-info"><strong>Signal Amber</strong><span>#F59E0B · Alert / Warning</span></div></div>
       </div>
     </section>
+  </main>
 
-    <footer style="text-align:center; color:var(--muted); font-size:11.5px; margin-top:20px;">
-      OctaGuard v2.0.0 Training Guidebook · Powered by Octesy · Open this file in any browser or click <strong>Print / Save as PDF</strong> to share with your team.
-    </footer>
-  </div>
+  <footer>
+    <span><strong>OctaGuard v3.0.0</strong> · Engineered by Octesy Security</span>
+    <span class="mono">PDF &amp; MP4 edition · Zero-Trust Endpoint Control Plane</span>
+  </footer>
 
   <script>
-    const dockItems = [
-      { id: 'apps', icon: '✦', title: 'OctaGuard Apps', eyebrow: 'Command Matrix · ⌘G', desc: 'Open all 14 modules in a full-viewport 4-domain Bento matrix or jump to favorites.', subs: ['Open All 14 Modules', 'Dashboard Overview', 'Endpoints & CVEs', 'USB Control', 'Reports Studio'] },
-      { id: 'overview', icon: '▦', title: 'Dashboard', eyebrow: 'Observe', desc: 'Real-time security posture, interactive graphs, heatmaps & hunting tools.', subs: ['Dashboard Overview', 'Analytics & SLA', 'MITRE ATT&CK Matrix', 'File Integrity Mon. (FIM)'] },
-      { id: 'network', icon: '☍', title: 'Network Map', eyebrow: 'Observe & Harden', desc: 'ARP/TCP LAN topology, rogue MAC detection & CIS hardening benchmarks.', subs: ['Network Map & Scanner', 'Conf. Assessment (CIS)'] },
-      { id: 'endpoints', icon: '💻', title: 'Endpoints & CVEs', eyebrow: 'Fleet & Response', desc: 'Inspect hosts, run health probes, edit static IPs/MACs, remediate CVEs & isolate remotely.', subs: ['Endpoints & CVEs', 'Malware & Brute Force', 'Remote PC Control', '+ Add Static Endpoint'] },
-      { id: 'usb', icon: 'ψ', title: 'USB Control', eyebrow: 'Zero-Trust Device', desc: 'Hold unknown drives automatically until an admin approves R/W, Read-Only, or Eject.', subs: ['USB Device Queue', 'Simulate USB Insert'] },
-      { id: 'web', icon: '◎', title: 'Web Blocker', eyebrow: 'Web & Threat Intel', desc: 'DNS/hosts rules, SSRF-safe URL phishing scan, IOC blocklists & Email Shield.', subs: ['Web Blocker & Scanner', 'Malicious IOC Intel', 'Email Shield'] },
-      { id: 'audit', icon: '▤', title: 'Reports Studio', eyebrow: 'Govern & Compliance', desc: 'Generate Excel (.xlsx), PDF (.pdf) & PPTX (.pptx) reports + verify SHA-256 audit ledger.', subs: ['Reports Studio (7 Types)', 'Audit Chain & Policy'] },
-    ];
-    const bar = document.getElementById('dockBar');
-    const preview = document.getElementById('dockPreview');
-    function selectDock(id) {
-      const item = dockItems.find(x => x.id === id) || dockItems[0];
-      bar.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.id === item.id));
-      preview.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div>
-            <div class="eyebrow">${item.eyebrow}</div>
-            <h3 style="margin-top:2px;">${item.title}</h3>
-          </div>
-          <span class="badge b-emerald">${item.subs.length} Sub-Menu Items</span>
-        </div>
-        <p style="font-size:12.5px; color:#9CA3AF; margin-top:4px;">${item.desc}</p>
-        <div class="dock-preview-list">
-          ${item.subs.map(s => `<div class="dock-preview-item"><strong style="color:#F3F4F6;">${s}</strong></div>`).join('')}
-        </div>
-      `;
-    }
-    dockItems.forEach(item => {
-      const btn = document.createElement('button');
-      btn.className = 'dock-btn';
-      btn.dataset.id = item.id;
-      btn.title = item.title;
-      btn.textContent = item.icon;
-      btn.onmouseenter = () => selectDock(item.id);
-      btn.onclick = () => selectDock(item.id);
-      bar.appendChild(btn);
+    // Video chapter jump controls
+    const video = document.getElementById('ogVideo');
+    const chapterBtns = document.querySelectorAll('.chapter-btn');
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = Number(btn.getAttribute('data-seek') || '0');
+        chapterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (video) {
+          video.currentTime = sec;
+          void video.play().catch(() => {});
+        }
+      });
     });
-    selectDock('endpoints');
+
+    // Interactive dock preview
+    const dockCopy = {
+      overview: '<strong>Dashboard:</strong> Overview (drag-and-drop grid), Analytics &amp; SLA, MITRE ATT&amp;CK Matrix, and File Integrity Monitoring.',
+      network: '<strong>Network Map:</strong> Interactive LAN topology, Real RFC1918 LAN Auto-Discovery, CIS Configuration Assessment, and trust allow/block toggles.',
+      endpoints: '<strong>Endpoints &amp; CVEs:</strong> Fleet inventory, Smart CSV/Excel Bulk Import, Malware &amp; Brute Force, Remote PC Control, and + Add Static Endpoint.',
+      usb: '<strong>USB Control:</strong> Zero-Trust quarantine queue (Approve R/W, Read-Only, Eject) and serial-number allowlist rules.',
+      web: '<strong>Web Blocker:</strong> DNS/hosts category feeds, SSRF-safe URL phishing scanner, Malicious IOC Intel (STIX/TAXII), and Email Shield.',
+      reports: '<strong>Reports &amp; Audit:</strong> 7 report types exported in XLSX, PDF &amp; PPTX, scheduled deliveries, CEF/RFC 5424 SIEM, and SHA-256 chain verification.',
+      settings: '<strong>Users &amp; Settings:</strong> Create/deactivate operators, editable User IDs, strict 12+ char passwords, per-menu RBAC, Activity Monitor, TOTP 2FA &amp; branding.',
+    };
+    const dockDetail = document.getElementById('dockDetail');
+    document.querySelectorAll('.dock-key').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-dock') || 'overview';
+        document.querySelectorAll('.dock-key').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (dockDetail) dockDetail.innerHTML = dockCopy[key] || dockCopy.overview;
+      });
+    });
+
+    // Download official 11-column CSV template
+    window.downloadCsvTemplate = function () {
+      const csv = [
+        'hostname,ip,mac,os,owner,department,connection_mode,role,open_ports,vendor,notes',
+        'FIN-LAPTOP-01,192.168.10.25,00:1B:44:11:3A:B7,Windows 11 Pro 24H2,Amina Rahman,Finance,agent,workstation,"443,3389",Dell,HQ Floor 3 Desk 12',
+        'APP-SRV-01,192.168.10.10,3C:FD:FE:9E:12:04,Ubuntu Server 24.04 LTS,IT Infrastructure,Core IT,agent,server,"22,443,5432",HPE,Primary ERP host',
+        'HP-PRN-FLOOR2,192.168.10.60,10:1F:74:AA:22:01,HP JetDirect,Shared Facilities,Admin,static_lan,printer,"9100,631,80",HP,Color laser floor 2',
+        'SW-CORE-01,192.168.10.2,F4:CF:E2:44:18:90,Cisco IOS XE,NetOps,Network,static_lan,network_gear,"22,443,161",Cisco,Core rack A',
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'OctaGuard-v3.0.0-Device-Import-Template.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    };
   </script>
 </body>
 </html>

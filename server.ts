@@ -3232,6 +3232,15 @@ app.get('/api/extension/files', requireAuth, (_req, res) => {
   res.json({ files: files.sort((a, b) => a.name.localeCompare(b.name)) });
 });
 
+app.get('/guidebook', (_req, res) => {
+  const guidePath = path.resolve(process.cwd(), 'docs', 'OCTAGUARD_GUIDEBOOK.html');
+  if (fs.existsSync(guidePath)) {
+    res.sendFile(guidePath);
+    return;
+  }
+  res.status(404).send('Guidebook not found.');
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,

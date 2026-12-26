@@ -1,149 +1,136 @@
-# OctaGuard v2.0.0 Operator Guidebook & Training Manual
+# OctaGuard v3.0.0 Official Guidebook & Training Manual
 
-> For the **interactive graphical version** (with live Floating Dock hover simulator, architecture diagrams, and Print-to-PDF support), open **[`docs/OCTAGUARD_GUIDEBOOK.html`](./OCTAGUARD_GUIDEBOOK.html)** in your browser or VSCode Live Preview.
+<div align="center">
+
+<img src="../public/octaguard-hero.svg" alt="OctaGuard v3.0.0 — Enterprise EDR, Network Defense &amp; Zero-Trust Control Plane" width="100%" />
+
+**Version 3.0.0** · **Interactive HTML (`/guidebook`)** · **[Download PDF](../public/octaguard-v3-guidebook.pdf)** · **[Download Walkthrough Video (MP4)](../public/octaguard-v3-walkthrough.mp4)**
+
+</div>
+
+<img src="../public/octaguard-divider.svg" alt="" width="100%" />
+
+## What's New in v3.0.0
+
+1. **Clean Mode (`CLEAN_MODE=true` / `SEED_DEMO_DATA=false`) + First-Run Setup Wizard** — Zero demo data for every new customer; 2-step wizard creates Organization #1 and Super Admin #1 automatically and locks after setup.
+2. **Smart CSV / Excel Auto-Import & Categorizer** — Accepts `.csv`, `.tsv`, `.xlsx`, `.xls`, and `.json`, auto-maps messy headers, chunks files larger than 200 rows sequentially, and classifies devices into `server`, `workstation`, `printer`, `network_gear`, `camera`, `mobile`, and `rogue`.
+3. **Real LAN Subnet Auto-Discovery** — Safely scans RFC1918 private subnets (`/24`–`/30`, max 254 hosts) with bounded TCP probes, ARP lookup, MAC OUI vendor detection, reverse DNS, and one-click registration.
+4. **Persistent On-Prem Database + Docker Compose** — Built-in SQLite WAL (`data/octaguard.db`) by default, automatic PostgreSQL 16 switching via `DATABASE_URL`, and one-command `docker compose up -d --build` with Caddy internal TLS on port `8443`.
+5. **Deep Obsidian Live Backdrop & Hardened Setup Boot** — Toggleable 30fps radar/aurora backdrop (`Ambience & Audio` console), `no-store` setup-status API, and Workbox `NetworkOnly` rules for `/api/` and `/ws`.
 
 ---
 
-## 1. Roles, Demo Accounts & Granular RBAC Matrix
+## 1. Clean Zero-Data Onboarding
 
-OctaGuard enforces **server-authoritative Role-Based Access Control (RBAC)** across all 5 roles via `src/lib/rbac.ts` and backend `requirePermission(...)` guards. Manage team members, issue invite links, and adjust roles in **Reports Studio → Team & RBAC**.
+<img src="../public/guidebook/setup-wizard.jpg" alt="OctaGuard First-Run Setup Wizard" width="100%" />
 
-| Capability | Super Admin (`admin@octesy.com` / `OctaGuard@2026`) | IT Admin (`it@dhakafintech.com` / `ClientPass@123`) | SOC Analyst (`analyst@octesy.com` / `Analyst@2026`) | Read-Only Auditor (`auditor@dhakafintech.com` / `Auditor@2026`) | Home / Pro (`home@octaguard.io` / `HomeSafe@123`) |
+### Windows PowerShell
+```powershell
+Remove-Item -Force -ErrorAction SilentlyContinue data\octaguard.db, data\octaguard.db-shm, data\octaguard.db-wal
+$env:CLEAN_MODE="true"
+$env:SEED_DEMO_DATA="false"
+$env:HIDE_DEMO_LOGIN="true"
+npm start
+```
+
+### Linux / macOS
+```bash
+rm -f data/octaguard.db*
+CLEAN_MODE=true SEED_DEMO_DATA=false HIDE_DEMO_LOGIN=true npm start
+```
+
+### Separate Demo Database for Sales Pitches
+```bash
+CLEAN_MODE=false SQLITE_PATH=./data/octaguard-demo.db npm start
+```
+
+Open `http://localhost:3000` (or `https://<SERVER-IP>:8443`) to complete the 2-step **Setup Wizard**:
+1. **Organization & Subnet** — Name, segment (`enterprise` / `smb` / `home`), private LAN CIDR, optional white-label name.
+2. **First Super Admin** — Full name, username, email, and strict 12+ character password (or click **Generate**).
+
+---
+
+## 2. Smart CSV / Excel Auto-Import
+
+<img src="../public/guidebook/smart-import.jpg" alt="Smart Auto-Import & Asset Categorizer" width="100%" />
+
+Navigate to **Endpoints & CVEs → Bulk Import → Upload CSV / Excel / JSON**.
+
+| Column | Required | Example | Purpose |
+| :--- | :--- | :--- | :--- |
+| `hostname` | Yes | `FIN-LAPTOP-01` | Device / computer name |
+| `ip` | Yes | `192.168.10.25` | IPv4 LAN address |
+| `mac` | Recommended | `00:1B:44:11:3A:B7` | Hardware address for vendor detection |
+| `os` | Recommended | `Windows 11 Pro 24H2` | OS or firmware version |
+| `owner` | Optional | `Amina Rahman` | Assigned custodian |
+| `department` | Optional | `Finance` | Branch or department |
+| `connection_mode` | Optional | `agent` | `agent`, `static_lan`, or `browser_probe` |
+| `role` | Optional | `workstation` | Optional category hint |
+| `open_ports` | Optional | `443,3389` | Comma-separated TCP ports |
+| `vendor` | Optional | `Dell` | Hardware manufacturer |
+| `notes` | Optional | `HQ Floor 3 Desk 12` | Location or asset tag |
+
+---
+
+## 3. Real LAN Subnet Auto-Discovery
+
+<img src="../public/guidebook/lan-discovery.jpg" alt="Real RFC1918 LAN Auto-Discovery" width="100%" />
+
+Navigate to **Network Map & Scanner → Real LAN Auto-Discovery**:
+1. Pick a detected local private IPv4 interface or enter a `/24`–`/30` CIDR (`10.x`, `172.16–31.x`, `192.168.x`).
+2. Click **Scan Subnet** to run bounded TCP probes across 16 curated ports, ARP inspection, reverse DNS, and OUI vendor classification.
+3. Enable **Auto-register discovered devices** to populate both Network Map and Endpoints in one click.
+
+---
+
+## 4. Complete 15-Module Guide
+
+<img src="../public/guidebook/defense-plane.jpg" alt="OctaGuard Zero-Trust Defense Plane" width="100%" />
+
+- **Observe:** Dashboard Overview (draggable grid), Network Map & Scanner, Analytics & SLA, MITRE ATT&CK Matrix.
+- **Protect:** Endpoints & CVEs, Zero-Trust USB Control, Web Blocker & Phishing Scan, Email Shield.
+- **Respond:** Malware & Brute Force, Malicious IOC Intel (STIX/TAXII), File Integrity Monitoring (FIM), Remote PC Control.
+- **Govern:** Conf. Assessment (CIS), Reports Studio & Audit Chain (`.xlsx`, `.pdf`, `.pptx`, CEF/Syslog), Users & Settings (RBAC, TOTP 2FA, Activity Monitor).
+
+### Keyboard Shortcuts
+- **`Ctrl+G` / `⌘G`** — 15-Module Command Matrix
+- **`Ctrl+S` / `⌘S`** — Spotlight Global Search
+- **`Esc`** — Close active modal or flyout
+
+---
+
+## 5. Roles & RBAC Matrix
+
+| Capability | `super_admin` | `tenant_admin` | `soc_analyst` | `auditor` | `home_user` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Organization Scope | All Orgs | Own Org | Own Org | Own Org | Personal |
-| View 14 Modules & Telemetry | Yes | Yes | Yes | Yes | Yes |
-| Export Excel / PDF / PPTX Reports | Yes | Yes | Yes | Yes | Yes |
-| Approve / Eject USB Devices | Yes | Yes | Yes | Blocked (403) | Blocked (403) |
-| Isolate Hosts & Kill Processes | Yes | Yes | Yes | Blocked (403) | Blocked (403) |
-| Manage Static Endpoints / Bulk Import | Yes | Yes | Blocked (403) | Blocked (403) | Blocked (403) |
-| Send Live Warning Broadcasts | Yes | Yes | Yes | Blocked (403) | Blocked (403) |
-| Manage Web Rules & Policies | Yes | Yes | Blocked (403) | Blocked (403) | Blocked (403) |
-| Invite Users & Change Roles | Yes | Yes | Blocked (403) | Blocked (403) | Blocked (403) |
-| Schedules, Webhooks, SIEM & STIX | Yes | Yes | Read Only | Read Only | Blocked (403) |
-| Verify SHA-256 Audit Chain | Yes | Yes | Yes | Yes | View Own |
-
-### User Invite Workflow
-1. Navigate to **Reports Studio → Team & RBAC**.
-2. Enter the operator's **Name**, **Email**, **Role** (`Admin`, `SOC Analyst`, or `Read-Only Auditor`), and **Organization**.
-3. Click **Send Invite** — OctaGuard generates a tracked invite link with a SHA-256 hashed token and logs the action in the immutable audit ledger.
-4. Change or revoke an existing user's role at any time from the Active Operators table.
+| Cross-organization switcher & org creation | Yes | — | — | — | — |
+| Manage users, editable User IDs, passwords & menus | Yes | Org | — | — | — |
+| View Activity Monitor | Yes | Org | — | — | — |
+| Endpoints CRUD, Smart Import & LAN Discovery | Yes | Yes | — | — | — |
+| Approve / eject USB & isolate / control hosts | Yes | Yes | Yes | — | — |
+| Remediate CVEs & CIS hardening checks | Yes | Yes | Yes | — | — |
+| Export XLSX / PDF / PPTX compliance reports | Yes | Yes | — | Yes | — |
+| Policies, webhooks, SIEM & STIX feeds | Yes | Yes | — | — | — |
 
 ---
 
-## 2. Floating Dock Navigation & Shortcuts
-
-- **`Ctrl+G` / `⌘G`** — Opens the **14-Module Command Matrix** (Observe, Protect, Respond, Govern).
-- **`Ctrl+S` / `⌘S`** — Opens **Global Search** across modules, endpoints, IPs, MAC IDs, CVEs, network nodes, USB events, and quick actions.
-- **Top-Left Critical SOC Badge** — Live pulsating counter aggregating pending USB holds, open critical CVEs, rogue LAN devices, and critical warnings. Click it to jump straight into the Alert Center.
-- **Top-Right Version Pill (`v2.0.0`)** — Opens the **About OctaGuard** modal showing the live version sourced directly from `package.json`.
-
-| Dock Icon | Sub-Menus & Quick Actions |
-| :--- | :--- |
-| **OctaGuard Emblem** | All 14 Modules, Quick Jumps |
-| **Dashboard** | Overview, Analytics & SLA, MITRE ATT&CK Matrix, File Integrity Monitoring |
-| **Network Map** | Network Map & Scanner, CIS Configuration Assessment |
-| **Endpoints & CVEs** | Endpoints & CVEs, Bulk Import, Malware & Brute Force, Remote PC Control, `+ Add Static Endpoint` |
-| **USB Control** | USB Device Queue, Simulate USB Insert |
-| **Web Blocker** | Web Blocker & Scanner, Malicious IOC Intel, Email Shield |
-| **Reports Studio** | Reports, Audit Chain, Team & RBAC, Schedules & Webhooks, SIEM & STIX, 2FA & Sessions, Policy & Fonts |
-
----
-
-## 3. Automated Report Scheduling & Alert Webhooks
-
-Open **Reports Studio → Schedules & Webhooks** to automate recurring executive reporting and incident paging.
-
-### Scheduled Report Deliveries
-- Choose any report type (Executive Posture, CVE Assessment, USB Control, etc.), format (**PDF**, **Excel `.xlsx`**, or **PowerPoint `.pptx`**), cadence (**Weekly** or **Monthly**), and recipient email list.
-- Click **Run Now** to trigger an immediate dispatch test and verify status timestamps.
-
-### Critical Alert Webhooks (Slack, Teams, PagerDuty & Generic)
-- Add a webhook target using a validated public `https://` endpoint (internal/loopback/metadata addresses are automatically blocked).
-- Stored webhook URLs are masked in API responses and UI tables so secrets are never re-exposed.
-- Critical **Endpoint Isolation**, **Zero-Trust USB Quarantine**, and **Rogue LAN Device** alerts automatically dispatch provider-formatted payloads. Use **Test** to send a synthetic ping.
-
----
-
-## 4. SIEM / Syslog Export & STIX/TAXII Threat Feeds
-
-Open **Reports Studio → SIEM & STIX** to integrate OctaGuard with external SOC tooling.
-
-### Audit Ledger Streaming & Export
-- Register SIEM forwarder targets (`CEF`, `RFC 5424 Syslog`, or `NDJSON`).
-- Download formatted audit exports immediately via:
-  - `GET /api/integrations/siem/export?format=cef`
-  - `GET /api/integrations/siem/export?format=rfc5424`
-  - `GET /api/integrations/siem/export?format=ndjson`
-- All exported fields sanitize control characters and newlines (`CR`/`LF`) to keep syslog streams intact.
-
-### STIX 2.1 Bundle Export & TAXII Feed Sync
-- Export OctaGuard's active IOCs and web block rules as a standards-compliant **STIX 2.1 JSON bundle** (`GET /api/integrations/stix/bundle`).
-- Register TAXII / STIX feed URLs and click **Sync Feed** to automatically ingest new malicious domains, IPs, and hashes into OctaGuard's live IOC intel and Web Blocker rules.
-
----
-
-## 5. Bulk Endpoint Import & Real LAN Health Probing
-
-Open **Endpoints & CVEs** to onboard large fleets and test host reachability.
-
-### Bulk CSV / JSON Import
-1. Click **Bulk Import** next to **Add Static Endpoint**.
-2. Download the sample **CSV** or **JSON** template, upload your file, or paste up to **200 rows** directly.
-3. OctaGuard validates every row (`hostname`, `ip`, optional `mac`, `os`, `connectionMode`), skips duplicates automatically, and displays a per-row status table (`imported`, `duplicate`, `invalid`).
-
-### Selectable LAN Health Probes
-- Use the **Probe Mode** selector in the Endpoints toolbar:
-  - **`Simulated`** — Fast deterministic heartbeat refresh for demos and sandboxes.
-  - **`TCP Socket`** — Server-side TCP connect check against a chosen port (e.g., `443`, `22`, `3389`, `445`) with a 1.2s timeout.
-  - **`ICMP Ping`** — Server-side ICMP echo check strictly restricted to validated IPv4 addresses.
-- In restricted cloud sandboxes where outbound LAN routing is unavailable, probe errors are reported gracefully without crashing or stalling the console.
-
----
-
-## 6. Browser Extension (Chrome/Edge MV3) & `/enroll` PWA Portal
-
-### Zero-Install Enrollment Portal (`/enroll`)
-1. Generate a 24-hour pairing key via the **Enroll Agent** modal (`Key` icon in the bottom dock).
-2. Share the pre-filled link: `https://<your-host>/enroll?token=octg_...`
-3. Remote, Chromebook, or BYOD users open the link, confirm their auto-detected OS and hostname, and click **Pair Browser-Managed Endpoint** with zero native installation.
-
-### Progressive Web App (PWA)
-- OctaGuard ships with a compliant Web App Manifest, standalone icons (`192x192`, `512x512`, maskable `512x512`, `180x180` Apple touch icon), and auto-updating service worker.
-- Click **Install App** in the top-right pill or on `/enroll` (or **Share → Add to Home Screen** on iOS Safari) for offline-ready standalone launch.
-
-### Chrome / Edge Manifest V3 Web Shield Extension
-1. Visit `/enroll` and download the extension files (or copy `public/extension/` from the repository).
-2. Open `chrome://extensions` or `edge://extensions`.
-3. Enable **Developer mode** → click **Load unpacked** → select the extension folder.
-4. The extension blocks known phishing, crypto-miner, and malicious domains via `declarativeNetRequest` and exposes a compact status popup.
-
----
-
-## 7. Enhanced Auth (TOTP / QR 2FA, Sessions) & Automated Testing
-
-Open **Reports Studio → 2FA & Sessions** to harden operator accounts.
-
-### TOTP / QR 2FA Enrollment (RFC 6238)
-1. Click **Enable 2FA** to generate a Base32 secret, an offline-rendered QR code, and 8 single-use recovery codes.
-2. Scan the QR code with Google Authenticator, 1Password, Microsoft Authenticator, or Authy.
-3. Enter the 6-digit code to activate 2FA. Subsequent logins require either a live 6-digit TOTP code or one of your unused recovery codes.
-4. Save your recovery codes securely before leaving the screen.
-
-### Active Session Revocation
-- Every session token includes a unique server-tracked ID (`jti`).
-- Inspect active sessions with device/IP and issue timestamps.
-- Revoke any single session immediately, click **Sign Out All Other Sessions**, or sign out — revoked sessions are dropped from both HTTP APIs and live WebSocket streams instantly.
-
-### Automated Regression Test Suites
-Run unit and end-to-end checks locally or in CI:
+## 6. On-Prem Docker Compose & Agent Ecosystem
 
 ```bash
-# Vitest unit tests (auth, TOTP, RBAC matrix, URL/IPv4 guards, SIEM sanitization, audit chain)
-npm test
-
-# Watch mode during development
-npm run test:watch
-
-# Playwright E2E regression tests (login, pulsating badge, About v2.0.0, Ctrl+S, Auditor RBAC, /enroll)
-npm run test:e2e
+cp .env.example .env
+docker compose up -d --build
+# Browse HTTPS: https://<SERVER-IP>:8443
+# Browse HTTP:  http://<SERVER-IP>:3000
 ```
+
+- **Zero-Install `/enroll` Portal** — Share `https://<host>/enroll?token=octg_...` for BYOD/Chromebook onboarding.
+- **Go Privilege-Split Agent** — Build from `agents/octaguard-agent/` for Windows, macOS, and Linux.
+- **Chrome / Edge MV3 Extension** — Load unpacked from `public/extension/`.
+
+---
+
+## 7. Downloads & Viewer
+
+- **Interactive HTML Guidebook:** Open `/guidebook` in the running app or `docs/OCTAGUARD_GUIDEBOOK.html` locally.
+- **Printable PDF Guidebook:** `public/octaguard-v3-guidebook.pdf` (`/octaguard-v3-guidebook.pdf`).
+- **Shareable Walkthrough Video (MP4):** `public/octaguard-v3-walkthrough.mp4` (`/octaguard-v3-walkthrough.mp4`).

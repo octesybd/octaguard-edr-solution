@@ -1,10 +1,13 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  BookOpen,
+  Download,
   FileSpreadsheet,
   Info,
   Keyboard,
   Lock,
+  Play,
   ShieldCheck,
   Terminal,
   X,
@@ -101,7 +104,7 @@ export function AboutModal({ open, onClose, endpointCount, criticalSocCount }: A
               {/* Architecture Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {[
-                  { icon: ShieldCheck, label: '14 Security Modules', sub: 'Observe · Protect · Respond · Govern' },
+                  { icon: ShieldCheck, label: '15 Security Modules', sub: 'Observe · Protect · Respond · Govern' },
                   { icon: Lock, label: 'SHA-256 Audit Chain', sub: 'Append-only tamper-evident ledger' },
                   { icon: Terminal, label: 'Privilege-Split Go Agent', sub: 'HMAC-SHA256 + nonce command signing' },
                   { icon: FileSpreadsheet, label: 'Multi-Format Reports', sub: '7 report types · XLSX, PDF & PPTX' },
@@ -129,6 +132,33 @@ export function AboutModal({ open, onClose, endpointCount, criticalSocCount }: A
                   Shortcuts
                 </span>
                 <span className="font-mono text-[10.5px]">Ctrl/⌘+S Search · Ctrl/⌘+G Apps · Esc Close</span>
+              </div>
+
+              {/* Official v3.0.0 Guidebook, PDF & Video Downloads */}
+              <div className="grid grid-cols-3 gap-2">
+                <a
+                  href="/guidebook"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-[#10B981]" />
+                  <span>Guidebook</span>
+                </a>
+                <a
+                  href="/octaguard-v3-guidebook.pdf"
+                  download="OctaGuard-v3.0.0-Guidebook.pdf"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#06B6D4]" />
+                  <span>PDF Guide</span>
+                </a>
+                <a
+                  href="/octaguard-v3-walkthrough.mp4"
+                  download="OctaGuard-v3.0.0-Walkthrough.mp4"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-2 text-[11px] font-semibold text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors whitespace-nowrap"
+                >
+                  <Play className="w-3.5 h-3.5 text-[#F59E0B]" />
+                  <span>Video MP4</span>
+                </a>
               </div>
 
               {/* Version Source Note */}
