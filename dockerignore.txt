@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+.git
+.env
+data
+*.log
+firebase-applet-config.json
+public/assets/aistudio

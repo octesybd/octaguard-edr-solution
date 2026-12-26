@@ -269,7 +269,7 @@ const tooltipStyle = {
 };
 
 const panelClass =
-  'rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#11161C] p-5 transition-colors';
+  'rounded-2xl border border-slate-200/90 dark:border-[#1F2D36] bg-white/92 dark:bg-[#0D1319]/82 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-[0_12px_34px_rgba(0,0,0,0.36)] hover:dark:border-[#10B981]/30 p-5 transition-colors';
 
 const formatShortAgo = (iso: string) => {
   const diffMin = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));

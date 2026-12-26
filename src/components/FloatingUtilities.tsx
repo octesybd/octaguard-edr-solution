@@ -1,15 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Music2, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUp, Music2, Radar, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { playUiSound } from '../lib/audio';
 
 interface FloatingUtilitiesProps {
   soundEnabled: boolean;
   ambientEnabled: boolean;
   volume: number;
+  bgFxEnabled: boolean;
   onToggleSound: () => void;
   onToggleAmbient: () => void;
   onChangeVolume: (vol: number) => void;
+  onToggleBgFx: () => void;
 }
 
 /**
@@ -22,9 +24,11 @@ export function FloatingUtilities({
   soundEnabled,
   ambientEnabled,
   volume,
+  bgFxEnabled,
   onToggleSound,
   onToggleAmbient,
   onChangeVolume,
+  onToggleBgFx,
 }: FloatingUtilitiesProps) {
   const [showTop, setShowTop] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
@@ -172,7 +176,7 @@ export function FloatingUtilities({
               <div className="rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/96 dark:bg-[#14191F]/96 backdrop-blur-2xl shadow-2xl p-3 space-y-2.5">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#232B35]/80 pb-2">
                   <span className="font-display text-xs font-bold text-slate-900 dark:text-[#F3F4F6]">
-                    Audio Console
+                    Ambience &amp; Audio
                   </span>
                   <span
                     className={`font-mono text-[10px] font-semibold ${
@@ -218,6 +222,25 @@ export function FloatingUtilities({
                   </span>
                   <span className="font-mono text-[10px] font-bold">
                     {soundEnabled ? 'ON' : 'OFF'}
+                  </span>
+                </button>
+
+                {/* Live EDR Backdrop Toggle */}
+                <button
+                  type="button"
+                  onClick={onToggleBgFx}
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                    bgFxEnabled
+                      ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#059669] dark:text-[#34D399]'
+                      : 'border-slate-200 dark:border-[#232B35] hover:bg-slate-50 dark:hover:bg-[#0B0E11] text-slate-700 dark:text-[#F3F4F6]'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold">
+                    <Radar className={`w-3.5 h-3.5 ${bgFxEnabled ? 'text-[#34D399] icon-anim-spin' : 'text-slate-400'}`} />
+                    Live Backdrop
+                  </span>
+                  <span className="font-mono text-[10px] font-bold">
+                    {bgFxEnabled ? 'ON' : 'OFF'}
                   </span>
                 </button>
 

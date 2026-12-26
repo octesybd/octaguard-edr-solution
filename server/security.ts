@@ -1,22 +1,42 @@
-import crypto from 'node:crypto';
-import net from 'node:net';
-import type { AuditLogEntry, AuditVerificationResult, AuthUser, SignedCommandPayload } from '../src/types.ts';
+import crypto from "node:crypto";
+import net from "node:net";
+import type {
+  AuditLogEntry,
+  AuditVerificationResult,
+  AuthUser,
+  SignedCommandPayload,
+} from "../src/types.ts";
+import { checkPasswordStrength } from "../src/lib/rbac.ts";
 
 // Runtime-only signing secrets (prefer env vars, fall back to CSPRNG in memory)
-const SESSION_SECRET = process.env['SESSION_SECRET'] || crypto.randomBytes(32).toString('hex');
-const AGENT_HMAC_SECRET = process.env['AGENT_HMAC_SECRET'] || crypto.randomBytes(32).toString('hex');
+const SESSION_SECRET =
+  process.env["SESSION_SECRET"] || crypto.randomBytes(32).toString("hex");
+const AGENT_HMAC_SECRET =
+  process.env["AGENT_HMAC_SECRET"] || crypto.randomBytes(32).toString("hex");
+
+export function validateStrictPassword(password: string): {
+  valid: boolean;
+  error?: string;
+} {
+  const check = checkPasswordStrength(password);
+  if (check.valid) return { valid: true };
+  return {
+    valid: false,
+    error: `Password does not meet strict security policy. Missing: ${check.missing.join(", ")}.`,
+  };
+}
 
 export function hashPassword(password: string): string {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
   return `${salt}:${derived}`;
 }
 
 export function verifyPassword(password: string, storedHash: string): boolean {
-  const [salt, keyHex] = storedHash.split(':');
+  const [salt, keyHex] = storedHash.split(":");
   if (!salt || !keyHex) return false;
   const derived = crypto.scryptSync(password, salt, 64);
-  const storedBuf = Buffer.from(keyHex, 'hex');
+  const storedBuf = Buffer.from(keyHex, "hex");
   if (derived.length !== storedBuf.length) return false;
   return crypto.timingSafeEqual(derived, storedBuf);
 }
@@ -35,22 +55,27 @@ export interface IssuedSessionResult {
   expiresAt: string;
 }
 
-export function issueSessionTokenWithMeta(user: AuthUser, ttlSeconds = 60 * 60 * 8): IssuedSessionResult {
+export function issueSessionTokenWithMeta(
+  user: AuthUser,
+  ttlSeconds = 60 * 60 * 8,
+): IssuedSessionResult {
   const now = Math.floor(Date.now() / 1000);
-  const jti = `ses_${crypto.randomBytes(10).toString('hex')}`;
+  const jti = `ses_${crypto.randomBytes(10).toString("hex")}`;
   const exp = now + ttlSeconds;
   const body: SessionTokenBody = {
     jti,
     user,
     iat: now,
     exp,
-    nonce: crypto.randomBytes(8).toString('hex'),
+    nonce: crypto.randomBytes(8).toString("hex"),
   };
-  const payload = Buffer.from(JSON.stringify(body), 'utf8').toString('base64url');
+  const payload = Buffer.from(JSON.stringify(body), "utf8").toString(
+    "base64url",
+  );
   const sig = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac("sha256", SESSION_SECRET)
     .update(payload)
-    .digest('base64url');
+    .digest("base64url");
   return {
     token: `${payload}.${sig}`,
     jti,
@@ -58,27 +83,32 @@ export function issueSessionTokenWithMeta(user: AuthUser, ttlSeconds = 60 * 60 *
   };
 }
 
-export function issueSessionToken(user: AuthUser, ttlSeconds = 60 * 60 * 8): string {
+export function issueSessionToken(
+  user: AuthUser,
+  ttlSeconds = 60 * 60 * 8,
+): string {
   return issueSessionTokenWithMeta(user, ttlSeconds).token;
 }
 
 export function parseSessionToken(token: string): SessionTokenBody | null {
-  const parts = token.split('.');
+  const parts = token.split(".");
   if (parts.length !== 2) return null;
   const [payload, providedSig] = parts;
   if (!payload || !providedSig) return null;
 
   const expectedSig = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac("sha256", SESSION_SECRET)
     .update(payload)
-    .digest('base64url');
+    .digest("base64url");
 
-  const a = Buffer.from(providedSig, 'utf8');
-  const b = Buffer.from(expectedSig, 'utf8');
+  const a = Buffer.from(providedSig, "utf8");
+  const b = Buffer.from(expectedSig, "utf8");
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
 
   try {
-    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as SessionTokenBody;
+    const parsed = JSON.parse(
+      Buffer.from(payload, "base64url").toString("utf8"),
+    ) as SessionTokenBody;
     const now = Math.floor(Date.now() / 1000);
     if (!parsed.exp || parsed.exp < now) return null;
     return parsed;
@@ -96,14 +126,21 @@ export function signAgentCommand(
   endpointId: string,
   params: Record<string, unknown> = {},
 ): SignedCommandPayload {
-  const commandId = `cmd_${crypto.randomBytes(6).toString('hex')}`;
+  const commandId = `cmd_${crypto.randomBytes(6).toString("hex")}`;
   const timestamp = new Date().toISOString();
-  const nonce = crypto.randomBytes(12).toString('hex');
-  const canonical = JSON.stringify({ commandId, action, endpointId, params, timestamp, nonce });
+  const nonce = crypto.randomBytes(12).toString("hex");
+  const canonical = JSON.stringify({
+    commandId,
+    action,
+    endpointId,
+    params,
+    timestamp,
+    nonce,
+  });
   const signature = crypto
-    .createHmac('sha256', AGENT_HMAC_SECRET)
+    .createHmac("sha256", AGENT_HMAC_SECRET)
     .update(canonical)
-    .digest('hex');
+    .digest("hex");
 
   return {
     commandId,
@@ -113,17 +150,19 @@ export function signAgentCommand(
     timestamp,
     nonce,
     signature,
-    algorithm: 'HMAC-SHA256',
+    algorithm: "HMAC-SHA256",
   };
 }
 
 export function sha256Hex(value: string): string {
-  return crypto.createHash('sha256').update(value, 'utf8').digest('hex');
+  return crypto.createHash("sha256").update(value, "utf8").digest("hex");
 }
 
-export const GENESIS_HASH = '0'.repeat(64);
+export const GENESIS_HASH = "0".repeat(64);
 
-export function computeAuditRowHash(entry: Omit<AuditLogEntry, 'rowHash'>): string {
+export function computeAuditRowHash(
+  entry: Omit<AuditLogEntry, "rowHash">,
+): string {
   const canonical = [
     entry.prevHash,
     String(entry.seq),
@@ -136,11 +175,13 @@ export function computeAuditRowHash(entry: Omit<AuditLogEntry, 'rowHash'>): stri
     entry.ip,
     entry.signaturePrefix,
     entry.timestamp,
-  ].join('|');
+  ].join("|");
   return sha256Hex(canonical);
 }
 
-export function verifyAuditChain(entries: AuditLogEntry[]): AuditVerificationResult {
+export function verifyAuditChain(
+  entries: AuditLogEntry[],
+): AuditVerificationResult {
   const sorted = [...entries].sort((a, b) => a.seq - b.seq);
   let expectedPrev = GENESIS_HASH;
   let verifiedCount = 0;
@@ -183,7 +224,8 @@ export function verifyAuditChain(entries: AuditLogEntry[]): AuditVerificationRes
 }
 
 // Strict domain sanitizer to prevent hosts-file / shell injection
-const DOMAIN_REGEX = /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/;
+const DOMAIN_REGEX =
+  /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/;
 
 export function sanitizeDomain(rawInput: string): string | null {
   const trimmed = rawInput.trim().toLowerCase();
@@ -191,31 +233,32 @@ export function sanitizeDomain(rawInput: string): string | null {
   if (/[\s;|&$`\\'"<>(){}[\]]/.test(trimmed)) return null;
 
   let candidate = trimmed;
-  if (candidate.includes('://')) {
+  if (candidate.includes("://")) {
     try {
       const parsed = new URL(candidate);
-      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+        return null;
       candidate = parsed.hostname.toLowerCase();
     } catch {
       return null;
     }
   } else {
-    candidate = candidate.split('/')[0]?.split('?')[0]?.split('#')[0] ?? '';
+    candidate = candidate.split("/")[0]?.split("?")[0]?.split("#")[0] ?? "";
   }
 
-  candidate = candidate.replace(/^\*\./, '').replace(/^www\./, '');
+  candidate = candidate.replace(/^\*\./, "").replace(/^www\./, "");
   if (!DOMAIN_REGEX.test(candidate)) return null;
-  if (candidate === 'localhost' || candidate.endsWith('.local')) return null;
+  if (candidate === "localhost" || candidate.endsWith(".local")) return null;
   return candidate;
 }
 
 // ---------- RFC 6238 TOTP (HMAC-SHA1, Base32) ----------
-const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const BASE32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 export function base32Encode(buffer: Buffer): string {
   let bits = 0;
   let value = 0;
-  let output = '';
+  let output = "";
   for (const byte of buffer) {
     value = (value << 8) | byte;
     bits += 8;
@@ -231,7 +274,7 @@ export function base32Encode(buffer: Buffer): string {
 }
 
 export function base32Decode(input: string): Buffer {
-  const clean = input.toUpperCase().replace(/[^A-Z2-7]/g, '');
+  const clean = input.toUpperCase().replace(/[^A-Z2-7]/g, "");
   let bits = 0;
   let value = 0;
   const bytes: number[] = [];
@@ -252,53 +295,73 @@ export function generateTotpSecret(): string {
   return base32Encode(crypto.randomBytes(20));
 }
 
-export function computeTotpCode(secretBase32: string, timestampMs = Date.now(), stepSec = 30): string {
+export function computeTotpCode(
+  secretBase32: string,
+  timestampMs = Date.now(),
+  stepSec = 30,
+): string {
   const key = base32Decode(secretBase32);
   const counter = Math.floor(timestampMs / 1000 / stepSec);
   const counterBuf = Buffer.alloc(8);
   counterBuf.writeUInt32BE(Math.floor(counter / 0x100000000), 0);
   counterBuf.writeUInt32BE(counter >>> 0, 4);
-  const hmac = crypto.createHmac('sha1', key).update(counterBuf).digest();
+  const hmac = crypto.createHmac("sha1", key).update(counterBuf).digest();
   const offset = (hmac[hmac.length - 1] ?? 0) & 0x0f;
   const code =
     (((hmac[offset] ?? 0) & 0x7f) << 24) |
     (((hmac[offset + 1] ?? 0) & 0xff) << 16) |
     (((hmac[offset + 2] ?? 0) & 0xff) << 8) |
     ((hmac[offset + 3] ?? 0) & 0xff);
-  return String(code % 1_000_000).padStart(6, '0');
+  return String(code % 1_000_000).padStart(6, "0");
 }
 
-export function verifyTotpCode(secretBase32: string, code: string, windowSteps = 1, nowMs = Date.now()): boolean {
+export function verifyTotpCode(
+  secretBase32: string,
+  code: string,
+  windowSteps = 1,
+  nowMs = Date.now(),
+): boolean {
   const normalized = code.trim();
   if (!/^\d{6}$/.test(normalized)) return false;
-  const providedBuf = Buffer.from(normalized, 'utf8');
+  const providedBuf = Buffer.from(normalized, "utf8");
   for (let delta = -windowSteps; delta <= windowSteps; delta += 1) {
     const candidate = computeTotpCode(secretBase32, nowMs + delta * 30_000);
-    const candidateBuf = Buffer.from(candidate, 'utf8');
-    if (candidateBuf.length === providedBuf.length && crypto.timingSafeEqual(candidateBuf, providedBuf)) {
+    const candidateBuf = Buffer.from(candidate, "utf8");
+    if (
+      candidateBuf.length === providedBuf.length &&
+      crypto.timingSafeEqual(candidateBuf, providedBuf)
+    ) {
       return true;
     }
   }
   return false;
 }
 
-export function buildOtpAuthUri(email: string, secretBase32: string, issuer = 'OctaGuard'): string {
+export function buildOtpAuthUri(
+  email: string,
+  secretBase32: string,
+  issuer = "OctaGuard",
+): string {
   const label = encodeURIComponent(`${issuer}:${email}`);
   return `otpauth://totp/${label}?secret=${encodeURIComponent(secretBase32)}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 }
 
 export function generateRecoveryCodes(count = 6): string[] {
   return Array.from({ length: count }, () => {
-    const partA = crypto.randomBytes(2).toString('hex').toUpperCase();
-    const partB = crypto.randomBytes(2).toString('hex').toUpperCase();
+    const partA = crypto.randomBytes(2).toString("hex").toUpperCase();
+    const partB = crypto.randomBytes(2).toString("hex").toUpperCase();
     return `${partA}-${partB}`;
   });
 }
 
 // ---------- Outbound URL / Webhook Safety Validator ----------
 function isPrivateOrReservedIpv4(ip: string): boolean {
-  const parts = ip.split('.').map(Number);
-  if (parts.length !== 4 || parts.some((n) => Number.isNaN(n) || n < 0 || n > 255)) return false;
+  const parts = ip.split(".").map(Number);
+  if (
+    parts.length !== 4 ||
+    parts.some((n) => Number.isNaN(n) || n < 0 || n > 255)
+  )
+    return false;
   const [a, b] = parts;
   if (a === 0 || a === 10 || a === 127) return true;
   if (a === 169 && b === 254) return true;
@@ -308,34 +371,55 @@ function isPrivateOrReservedIpv4(ip: string): boolean {
   return false;
 }
 
-export function validateOutboundUrl(rawUrl: string): { valid: boolean; parsed?: URL; reason?: string } {
+export function validateOutboundUrl(rawUrl: string): {
+  valid: boolean;
+  parsed?: URL;
+  reason?: string;
+} {
   let parsed: URL;
   try {
     parsed = new URL(rawUrl.trim());
   } catch {
-    return { valid: false, reason: 'Invalid URL syntax.' };
+    return { valid: false, reason: "Invalid URL syntax." };
   }
-  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-    return { valid: false, reason: 'Only http:// and https:// URLs are permitted.' };
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return {
+      valid: false,
+      reason: "Only http:// and https:// URLs are permitted.",
+    };
   }
   const host = parsed.hostname.toLowerCase();
   if (
-    host === 'localhost' ||
-    host === '::1' ||
-    host === '[::1]' ||
-    host.endsWith('.local') ||
-    host.endsWith('.internal') ||
-    host === 'metadata.google.internal'
+    host === "localhost" ||
+    host === "::1" ||
+    host === "[::1]" ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    host === "metadata.google.internal"
   ) {
-    return { valid: false, reason: 'Loopback and internal metadata hosts are blocked.' };
+    return {
+      valid: false,
+      reason: "Loopback and internal metadata hosts are blocked.",
+    };
   }
   if (net.isIPv4(host) && isPrivateOrReservedIpv4(host)) {
-    return { valid: false, reason: 'Private, loopback, and link-local IP ranges are blocked.' };
+    return {
+      valid: false,
+      reason: "Private, loopback, and link-local IP ranges are blocked.",
+    };
   }
-  if (net.isIPv6(host.replace(/^\[|\]$/g, ''))) {
-    const clean = host.replace(/^\[|\]$/g, '');
-    if (clean === '::1' || clean.startsWith('fe80:') || clean.startsWith('fc') || clean.startsWith('fd')) {
-      return { valid: false, reason: 'Private and loopback IPv6 addresses are blocked.' };
+  if (net.isIPv6(host.replace(/^\[|\]$/g, ""))) {
+    const clean = host.replace(/^\[|\]$/g, "");
+    if (
+      clean === "::1" ||
+      clean.startsWith("fe80:") ||
+      clean.startsWith("fc") ||
+      clean.startsWith("fd")
+    ) {
+      return {
+        valid: false,
+        reason: "Private and loopback IPv6 addresses are blocked.",
+      };
     }
   }
   return { valid: true, parsed };
@@ -344,27 +428,33 @@ export function validateOutboundUrl(rawUrl: string): { valid: boolean; parsed?: 
 export function maskUrl(rawUrl: string): string {
   try {
     const u = new URL(rawUrl);
-    const segments = u.pathname.split('/').filter(Boolean);
+    const segments = u.pathname.split("/").filter(Boolean);
     const maskedPath = segments.length
-      ? `/${segments[0]}/••••${segments[segments.length - 1]?.slice(-4) ?? ''}`
-      : '';
+      ? `/${segments[0]}/••••${segments[segments.length - 1]?.slice(-4) ?? ""}`
+      : "";
     return `${u.origin}${maskedPath}`;
   } catch {
-    return '••••';
+    return "••••";
   }
 }
 
 // ---------- Safe SIEM / Syslog / CEF Formatter (blocks CRLF log injection) ----------
 export function sanitizeLogField(value: string): string {
-  return value.replace(/[\r\n\t\x00-\x1f\x7f]/g, ' ').replace(/\|/g, '\\|').trim();
+  return value
+    .replace(/[\r\n\t\x00-\x1f\x7f]/g, " ")
+    .replace(/\|/g, "\\|")
+    .trim();
 }
 
 export function formatCefEntry(entry: AuditLogEntry): string {
-  const sev = entry.action.includes('ISOLATED') || entry.action.includes('CRITICAL') || entry.action.includes('BLACKLIST')
-    ? 8
-    : entry.action.includes('WARNING') || entry.action.includes('REMOVED')
-      ? 6
-      : 3;
+  const sev =
+    entry.action.includes("ISOLATED") ||
+    entry.action.includes("CRITICAL") ||
+    entry.action.includes("BLACKLIST")
+      ? 8
+      : entry.action.includes("WARNING") || entry.action.includes("REMOVED")
+        ? 6
+        : 3;
   return [
     `CEF:0|Octesy|OctaGuard|2.0.0|${sanitizeLogField(entry.action)}|${sanitizeLogField(entry.action)}|${sev}|`,
     `seq=${entry.seq}`,
@@ -376,11 +466,14 @@ export function formatCefEntry(entry: AuditLogEntry): string {
     `cs2=${entry.rowHash}`,
     `msg=${sanitizeLogField(entry.detail)}`,
     `rt=${entry.timestamp}`,
-  ].join(' ');
+  ].join(" ");
 }
 
 export function formatRfc5424Syslog(entry: AuditLogEntry): string {
-  const severity = entry.action.includes('ISOLATED') || entry.action.includes('BLACKLIST') ? 3 : 5;
+  const severity =
+    entry.action.includes("ISOLATED") || entry.action.includes("BLACKLIST")
+      ? 3
+      : 5;
   const pri = 16 * 8 + severity; // local0 facility
   return `<${pri}>1 ${entry.timestamp} octaguard-control-plane OctaGuard ${process.pid} ${sanitizeLogField(entry.action)} [octaguard@59999 seq="${entry.seq}" org="${sanitizeLogField(entry.orgId)}" actor="${sanitizeLogField(entry.actorEmail)}" hash="${entry.rowHash.slice(0, 16)}"] ${sanitizeLogField(entry.target)} - ${sanitizeLogField(entry.detail)}`;
 }
@@ -390,14 +483,20 @@ const loginAttempts = new Map<string, number[]>();
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_ATTEMPTS = 12;
 
-export function checkLoginRateLimit(clientKey: string): { allowed: boolean; retryAfterSec: number } {
+export function checkLoginRateLimit(clientKey: string): {
+  allowed: boolean;
+  retryAfterSec: number;
+} {
   const now = Date.now();
   const timestamps = (loginAttempts.get(clientKey) ?? []).filter(
     (ts) => now - ts < RATE_LIMIT_WINDOW_MS,
   );
   if (timestamps.length >= RATE_LIMIT_MAX_ATTEMPTS) {
     const oldest = timestamps[0] ?? now;
-    const retryAfterSec = Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - oldest)) / 1000));
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((RATE_LIMIT_WINDOW_MS - (now - oldest)) / 1000),
+    );
     loginAttempts.set(clientKey, timestamps);
     return { allowed: false, retryAfterSec };
   }
@@ -406,8 +505,16 @@ export function checkLoginRateLimit(clientKey: string): { allowed: boolean; retr
   return { allowed: true, retryAfterSec: 0 };
 }
 
-export function generateEnrollmentToken(): { plaintext: string; hash: string; prefix: string } {
-  const secret = crypto.randomBytes(18).toString('base64url').replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
+export function generateEnrollmentToken(): {
+  plaintext: string;
+  hash: string;
+  prefix: string;
+} {
+  const secret = crypto
+    .randomBytes(18)
+    .toString("base64url")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .slice(0, 24);
   const plaintext = `ogt_${secret}`;
   return {
     plaintext,

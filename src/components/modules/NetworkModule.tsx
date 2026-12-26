@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertOctagon,
   Camera,
   CheckCircle2,
   Laptop,
+  Network,
   Printer,
   Radar,
   Router,
@@ -44,10 +45,72 @@ const getCategoryIcon = (cat: NetworkDevice['category']) => {
 
 export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props) {
   const [scanning, setScanning] = useState(false);
+  const [discovering, setDiscovering] = useState(false);
+  const [cidrInput, setCidrInput] = useState(activeOrg?.subnet ?? '192.168.1.0/24');
+  const [registerEndpoints, setRegisterEndpoints] = useState(true);
+  const [localInterfaces, setLocalInterfaces] = useState<Array<{ name: string; address: string; suggestedCidr: string }>>([]);
+  const [lastDiscovery, setLastDiscovery] = useState<{
+    subnet: string;
+    scannedHosts: number;
+    discoveredCount: number;
+    addedDevices: number;
+    addedEndpoints: number;
+    durationMs: number;
+    categoryCounts: Record<string, number>;
+  } | null>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'rogue' | 'trusted'>('all');
   const [auditingId, setAuditingId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ interfaces: Array<{ name: string; address: string; suggestedCidr: string }> }>('/api/network/interfaces')
+      .then((res) => {
+        if (!active) return;
+        setLocalInterfaces(res.interfaces ?? []);
+        if (!activeOrg?.subnet && res.interfaces?.[0]?.suggestedCidr) {
+          setCidrInput(res.interfaces[0].suggestedCidr);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [activeOrg?.subnet]);
+
+  const handleDiscoverLan = async () => {
+    setDiscovering(true);
+    setLastDiscovery(null);
+    try {
+      const res = await apiFetch<{
+        subnet: string;
+        scannedHosts: number;
+        discoveredCount: number;
+        addedDevices: number;
+        addedEndpoints: number;
+        durationMs: number;
+        categoryCounts: Record<string, number>;
+      }>('/api/network/discover', {
+        method: 'POST',
+        body: JSON.stringify({
+          orgId: activeOrg?.id ?? 'all',
+          cidr: cidrInput.trim(),
+          registerEndpoints,
+        }),
+      });
+      setLastDiscovery(res);
+      onRefresh();
+      onToast(
+        `Discovered ${res.discoveredCount} live host(s) on ${res.subnet} (${res.addedDevices} new, ${res.addedEndpoints} endpoints added)`,
+        res.discoveredCount > 0 ? 'success' : 'warning',
+      );
+    } catch (err) {
+      onToast(err instanceof Error ? err.message : 'LAN auto-discovery failed.', 'danger');
+    } finally {
+      setDiscovering(false);
+    }
+  };
 
   const filtered = devices.filter((d) => {
     if (filter === 'rogue' && !d.rogue) return false;
@@ -135,13 +198,89 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
         <button
           type="button"
           onClick={handleScanNow}
-          disabled={scanning}
+          disabled={scanning || discovering}
           className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#10B981] to-[#34D399] text-[#0B0E11] text-xs font-semibold hover:opacity-95 disabled:opacity-60 cursor-pointer whitespace-nowrap"
         >
           <Radar className="w-4 h-4" />
-          <span>{scanning ? 'Scanning Subnet...' : 'Scan Network Now'}</span>
+          <span>{scanning ? 'Scanning Subnet...' : 'Refresh Known Hosts'}</span>
         </button>
       </div>
+
+      {/* Real Safe RFC1918 LAN Auto-Discovery Bar */}
+      <section className="rounded-xl border border-slate-200 dark:border-[#1F2D36] bg-white/95 dark:bg-[#0D1319]/85 backdrop-blur-md p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Network className="w-4 h-4 text-[#06B6D4]" />
+            <div>
+              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                Real LAN Subnet Auto-Discovery
+              </h2>
+              <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                Probes private company subnets (RFC1918 /24–/30) via ARP + TCP ports and classifies servers, workstations, printers, routers, cameras &amp; rogue hosts automatically.
+              </p>
+            </div>
+          </div>
+          {localInterfaces.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono text-slate-500 dark:text-[#9CA3AF]">
+              <span>Server LAN:</span>
+              {localInterfaces.map((iface) => (
+                <button
+                  key={`${iface.name}-${iface.address}`}
+                  type="button"
+                  onClick={() => setCidrInput(iface.suggestedCidr)}
+                  className="px-2 py-0.5 rounded-md border border-[#06B6D4]/35 bg-[#06B6D4]/10 text-[#0891B2] dark:text-[#22D3EE] hover:bg-[#06B6D4]/20 cursor-pointer"
+                >
+                  {iface.address} → {iface.suggestedCidr}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <input
+            type="text"
+            value={cidrInput}
+            onChange={(e) => setCidrInput(e.target.value)}
+            placeholder="192.168.1.0/24"
+            aria-label="LAN subnet CIDR"
+            className="w-52 rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#05080B] px-3 py-2 font-mono text-xs text-slate-900 dark:text-[#F3F4F6]"
+          />
+          <label className="inline-flex items-center gap-2 text-[11.5px] text-slate-600 dark:text-[#9CA3AF] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={registerEndpoints}
+              onChange={(e) => setRegisterEndpoints(e.target.checked)}
+              className="accent-[#10B981]"
+            />
+            <span>Also add discovered servers &amp; workstations to Endpoints</span>
+          </label>
+          <button
+            type="button"
+            disabled={discovering || !cidrInput.trim()}
+            onClick={() => void handleDiscoverLan()}
+            className="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#06B6D4]/55 bg-[#06B6D4]/15 hover:bg-[#06B6D4]/25 text-[#0891B2] dark:text-[#22D3EE] font-semibold disabled:opacity-50 cursor-pointer whitespace-nowrap"
+          >
+            <Radar className={`w-3.5 h-3.5 ${discovering ? 'animate-spin' : ''}`} />
+            <span>{discovering ? 'Probing Subnet...' : 'Discover & Classify LAN'}</span>
+          </button>
+        </div>
+
+        {lastDiscovery && (
+          <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-slate-700 dark:text-[#F3F4F6]">
+            <span className="text-[#10B981] font-semibold">
+              {lastDiscovery.discoveredCount} live / {lastDiscovery.scannedHosts} scanned ({lastDiscovery.durationMs}ms)
+            </span>
+            <span>+{lastDiscovery.addedDevices} net device(s)</span>
+            <span>+{lastDiscovery.addedEndpoints} endpoint(s)</span>
+            {Object.entries(lastDiscovery.categoryCounts).map(([cat, count]) => (
+              <span key={cat} className="text-slate-500 dark:text-[#9CA3AF]">
+                {cat}: <strong className="text-slate-800 dark:text-[#F3F4F6]">{count}</strong>
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Visual Topology Map */}
       <section className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-5">

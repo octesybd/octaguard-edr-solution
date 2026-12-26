@@ -7,15 +7,15 @@
   --font-mono: var(--og-font-mono);
 
   /* Official Octesy / OctaGuard Brand Palette (No Red) */
-  --color-obsidian: #0B0E11;
-  --color-onyx: #14191F;
-  --color-tactical: #232B35;
-  --color-cyber: #10B981;
-  --color-mint: #34D399;
-  --color-amber-sig: #F59E0B;
-  --color-flare: #F97316;
-  --color-platinum: #F3F4F6;
-  --color-steel: #9CA3AF;
+  --color-obsidian: #0b0e11;
+  --color-onyx: #14191f;
+  --color-tactical: #232b35;
+  --color-cyber: #10b981;
+  --color-mint: #34d399;
+  --color-amber-sig: #f59e0b;
+  --color-flare: #f97316;
+  --color-platinum: #f3f4f6;
+  --color-steel: #9ca3af;
 }
 
 /* Switchable Free & Open-Source Font Vibes (OFL Google Fonts) */
@@ -46,7 +46,11 @@ html[data-font-vibe="soc"] {
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--og-font-display);
   }
 
@@ -61,15 +65,23 @@ html[data-font-vibe="soc"] {
 
   .font-mono {
     font-family: var(--og-font-mono);
-    font-feature-settings: "zero" 1, "ss01" 1;
+    font-feature-settings:
+      "zero" 1,
+      "ss01" 1;
   }
 
-  button, a, select, input, textarea {
+  button,
+  a,
+  select,
+  input,
+  textarea {
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -89,49 +101,85 @@ html[data-font-vibe="soc"] {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #232B35;
+  background: #232b35;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #10B981;
+  background: #10b981;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 /* OctaLoader fluid orbital telemetry animations */
 @keyframes octa-orbit-cw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes octa-orbit-ccw {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes octa-breathe {
-  0%, 100% { transform: scale(0.94); opacity: 0.88; filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.25)); }
-  50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5)); }
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.88;
+    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.25));
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
+  }
 }
 
 @keyframes octa-progress-slide {
-  0% { transform: translateX(-100%); }
-  50% { transform: translateX(65%); }
-  100% { transform: translateX(240%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(65%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
 }
 
 @keyframes octa-pulse-ring {
-  0% { transform: scale(0.75); opacity: 0.55; }
-  100% { transform: scale(1.45); opacity: 0; }
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
 }
 
 @keyframes octa-aurora {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.16; }
-  50% { transform: translate(24px, -18px) scale(1.08); opacity: 0.24; }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate(24px, -18px) scale(1.08);
+    opacity: 0.24;
+  }
 }
 
 .animate-octa-cw {
@@ -176,39 +224,79 @@ html[data-font-vibe="soc"] {
 
 /* Colorful, GPU-composited menu & utility icon micro-animations */
 @keyframes icon-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-1.8px); }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.8px);
+  }
 }
 
 @keyframes icon-soft-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.92; }
-  50% { transform: scale(1.1); opacity: 1; }
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
 }
 
 @keyframes icon-wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-7deg); }
-  75% { transform: rotate(7deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(7deg);
+  }
 }
 
 @keyframes icon-spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes icon-breathe-glow {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  50% { transform: scale(1.07); filter: brightness(1.18); }
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.18);
+  }
 }
 
 @keyframes icon-tilt {
-  0%, 100% { transform: rotate(-4deg) translateY(0px); }
-  50% { transform: rotate(4deg) translateY(-1px); }
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-1px);
+  }
 }
 
 @keyframes eq-dance {
-  0%, 100% { transform: scaleY(0.32); }
-  50% { transform: scaleY(1); }
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 .icon-anim-float {
@@ -244,10 +332,84 @@ html[data-font-vibe="soc"] {
   will-change: transform;
 }
 
-.eq-bar-1 { height: 14px; transform-origin: bottom; animation: eq-dance 0.85s ease-in-out infinite; }
-.eq-bar-2 { height: 14px; transform-origin: bottom; animation: eq-dance 0.65s ease-in-out 0.15s infinite; }
-.eq-bar-3 { height: 14px; transform-origin: bottom; animation: eq-dance 0.95s ease-in-out 0.3s infinite; }
-.eq-bar-4 { height: 14px; transform-origin: bottom; animation: eq-dance 0.72s ease-in-out 0.45s infinite; }
+.eq-bar-1 {
+  height: 14px;
+  transform-origin: bottom;
+  animation: eq-dance 0.85s ease-in-out infinite;
+}
+.eq-bar-2 {
+  height: 14px;
+  transform-origin: bottom;
+  animation: eq-dance 0.65s ease-in-out 0.15s infinite;
+}
+.eq-bar-3 {
+  height: 14px;
+  transform-origin: bottom;
+  animation: eq-dance 0.95s ease-in-out 0.3s infinite;
+}
+.eq-bar-4 {
+  height: 14px;
+  transform-origin: bottom;
+  animation: eq-dance 0.72s ease-in-out 0.45s infinite;
+}
+
+/* Deep Obsidian EDR Telemetry Backdrop (GPU compositor-only) */
+.og-tactical-dots {
+  background-image: radial-gradient(
+    rgba(15, 23, 42, 0.11) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 82% at 50% 45%,
+    #000 32%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 82% at 50% 45%,
+    #000 32%,
+    transparent 100%
+  );
+  opacity: 0.45;
+}
+
+.dark .og-tactical-dots {
+  background-image: radial-gradient(
+    rgba(52, 211, 153, 0.18) 1px,
+    transparent 1px
+  );
+  opacity: 0.36;
+}
+
+@keyframes og-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, 28px, 0) scale(1.09);
+  }
+}
+
+@keyframes og-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-38px, -24px, 0) scale(1.07);
+  }
+}
+
+.og-aurora-drift-a {
+  animation: og-drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.og-aurora-drift-b {
+  animation: og-drift-b 32s ease-in-out infinite;
+  will-change: transform;
+}
 
 /* Print-ready executive compliance report styles */
 @media print {

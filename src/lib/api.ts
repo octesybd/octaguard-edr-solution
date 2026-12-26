@@ -9,6 +9,11 @@ export function getSessionToken(): string | null {
   return sessionToken;
 }
 
+export interface ApiRequestError extends Error {
+  status?: number;
+  needsSetup?: boolean;
+}
+
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (sessionToken) {
@@ -30,11 +35,17 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   }
 
   if (!res.ok) {
+    const errObj = data && typeof data === 'object' ? (data as Record<string, unknown>) : null;
     const errMsg =
-      data && typeof data === 'object' && 'error' in data && typeof (data as { error: unknown }).error === 'string'
-        ? (data as { error: string }).error
+      errObj && typeof errObj['error'] === 'string'
+        ? errObj['error']
         : `Request failed (${res.status})`;
-    throw new Error(errMsg);
+    const error = new Error(errMsg) as ApiRequestError;
+    error.status = res.status;
+    if (errObj && errObj['needsSetup'] === true) {
+      error.needsSetup = true;
+    }
+    throw error;
   }
 
   return data as T;

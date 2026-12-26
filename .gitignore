@@ -2,52 +2,133 @@
 node_modules/
 .yarn/
 .pnp.*
+.npm/
 
-# Build & TypeScript outputs
+# Build, cache & TypeScript outputs
 build/
 dist/
 dist-ssr/
 dev-dist/
+.vite/
+.cache/
+.eslintcache
 *.tsbuildinfo
 *.local
 
-# Testing & Playwright reports
+# Runtime databases & persistent customer data (keeps repo 100% clean / 0-data)
+data/
+backups/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sql
+*.dump
+octaguard-store.json
+octaguard-store.json.tmp
+
+# Uploaded imports, generated exports & temp files
+uploads/
+exports/
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Certificates, private keys & TLS state
+certs/
+caddy_data/
+caddy_config/
+*.pem
+*.key
+*.crt
+*.csr
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Environment variables & secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Firebase / GCP local config & service account keys
+firebase-applet-config.json
+firebase-adminsdk*.json
+*service-account*.json
+.firebase/
+.firebaserc
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Docker local overrides
+docker-compose.override.yml
+.docker/
+
+# Testing & Playwright reports / auth state
 coverage/
 test-results/
 playwright-report/
 blob-report/
+playwright/.auth/
 
-# Logs & temp files
+# Logs & crash dumps
 logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.pid
+*.seed
+*.pid.lock
 
-# Archives / exported bundles
+# Archives & exported bundles
 *.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
 
-# Environment variables & secrets
-.env*
-!.env.example
-
-# Firebase local config & debug logs
-firebase-applet-config.json
-.firebase/
-firebase-debug.log*
-firestore-debug.log*
-
-# AI Studio & editor settings
+# AI Studio internal files & uploaded chat attachments (not needed by GitHub/users)
 .aistudio/
+public/assets/aistudio/
+
+# Editor / IDE settings
 .vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
 
 # OS metadata
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+desktop.ini
 
-# Go agent build artifacts
+# Go agent build artifacts (keep source code, ignore compiled binaries)
+agents/octaguard-agent/bin/
+agents/octaguard-agent/dist/
 agents/octaguard-agent/*.exe
+agents/octaguard-agent/*.dll
+agents/octaguard-agent/*.so
+agents/octaguard-agent/*.dylib
+agents/octaguard-agent/*.test
 agents/octaguard-agent/octaguard-agent
-
+agents/octaguard-agent/octaguard-agent-*
