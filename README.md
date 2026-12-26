@@ -199,31 +199,9 @@ Current unit coverage (`tests/unit/security-rbac.test.ts`) validates:
 
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
-## Documentation
-
-- **[Interactive v3.0.0 Guidebook (`docs/OCTAGUARD_GUIDEBOOK.html`)](./docs/OCTAGUARD_GUIDEBOOK.html)** — Illustrated manual with README-style header, embedded video player, dock simulator, CSV template download, and RBAC matrix (also served live at `/guidebook`).
-- **[Downloadable PDF Guidebook (`public/octaguard-v3-guidebook.pdf`)](./public/octaguard-v3-guidebook.pdf)** — Print-ready A4 edition for sharing with client IT teams and executives.
-- **[Walkthrough Video (`public/octaguard-v3-walkthrough.mp4`)](./public/octaguard-v3-walkthrough.mp4)** — 1280×720 H.264 MP4 onboarding video covering Clean Mode, Smart Import, LAN Discovery, Defense &amp; Docker deployment.
-- **[Markdown Guidebook (`docs/GUIDEBOOK.md`)](./docs/GUIDEBOOK.md)** — Quick-reference operational handbook.
-- **[Screenshot Lightbox Viewer (`docs/GALLERY.html`)](./docs/GALLERY.html)** — Animated carousel viewer with keyboard navigation _(place captures `1.png`–`10.png` in `public/screenshots/` to populate)_.
-
-### Official Octesy Zero-Red Palette
-
-| Role                      | Name              | Hex       |
-| :------------------------ | :---------------- | :-------- |
-| Primary Canvas            | Obsidian Charcoal | `#0B0E11` |
-| Elevated Surface          | Slate Onyx        | `#14191F` |
-| Structural Borders        | Tactical Ash      | `#232B35` |
-| Primary Accent            | Cyber Emerald     | `#10B981` |
-| Secondary Accent          | Matrix Mint       | `#34D399` |
-| Warning / Elevated        | Signal Amber      | `#F59E0B` |
-| Critical Alert (Zero-Red) | Flare Orange      | `#F97316` |
-| Network / Info Accent     | Precision Cyan    | `#06B6D4` |
-
----
-
 <div align="center">
 
 <sub>Engineered by <strong>Octesy</strong> &nbsp;·&nbsp; <strong>OctaGuard End Point Security v3.0.0</strong></sub>
+<img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
 </div>
