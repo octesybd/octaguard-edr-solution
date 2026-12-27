@@ -1,5 +1,5 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, type Auth } from 'firebase/auth';
 import {
   getFirestore,
   doc,
@@ -8,12 +8,51 @@ import {
   addDoc,
   collection,
   serverTimestamp,
+  type Firestore,
 } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+interface FirebaseClientConfig {
+  apiKey?: string;
+  authDomain?: string;
+  projectId?: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+  appId?: string;
+  firestoreDatabaseId?: string;
+}
+
+// Optional local config loaded only when present (never required for Railway/Docker/on-prem builds)
+const localConfigModules = import.meta.glob<{ default?: FirebaseClientConfig }>(
+  '../../firebase-applet-config.json',
+  { eager: true },
+);
+const localFileConfig: FirebaseClientConfig =
+  Object.values(localConfigModules)[0]?.default ?? {};
+
+const envConfig: FirebaseClientConfig = {
+  apiKey: import.meta.env['VITE_FIREBASE_API_KEY'],
+  authDomain: import.meta.env['VITE_FIREBASE_AUTH_DOMAIN'],
+  projectId: import.meta.env['VITE_FIREBASE_PROJECT_ID'],
+  storageBucket: import.meta.env['VITE_FIREBASE_STORAGE_BUCKET'],
+  messagingSenderId: import.meta.env['VITE_FIREBASE_MESSAGING_SENDER_ID'],
+  appId: import.meta.env['VITE_FIREBASE_APP_ID'],
+  firestoreDatabaseId: import.meta.env['VITE_FIREBASE_DATABASE_ID'],
+};
+
+const firebaseConfig: FirebaseClientConfig = localFileConfig.apiKey ? localFileConfig : envConfig;
+export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+const app: FirebaseApp | null = isFirebaseConfigured
+  ? getApps().length
+    ? getApp()
+    : initializeApp(firebaseConfig)
+  : null;
+export const auth: Auth | null = app ? getAuth(app) : null;
+export const db: Firestore | null = app
+  ? firebaseConfig.firestoreDatabaseId
+    ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+    : getFirestore(app)
+  : null;
 export const googleProvider = new GoogleAuthProvider();
 
 export enum OperationType {
@@ -47,13 +86,13 @@ export function handleFirestoreError(
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
+      userId: auth?.currentUser?.uid,
+      email: auth?.currentUser?.email,
+      emailVerified: auth?.currentUser?.emailVerified,
+      isAnonymous: auth?.currentUser?.isAnonymous,
+      tenantId: auth?.currentUser?.tenantId,
       providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
+        auth?.currentUser?.providerData?.map((provider) => ({
           providerId: provider.providerId,
           email: provider.email,
         })) || [],
@@ -66,6 +105,7 @@ export function handleFirestoreError(
 }
 
 export async function testConnection(): Promise<boolean> {
+  if (!db) return false;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;
@@ -77,16 +117,24 @@ export async function testConnection(): Promise<boolean> {
   }
 }
 
-void testConnection();
+if (db) {
+  void testConnection();
+}
 
-export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider);
-export const signOutFirebase = () => signOut(auth);
+export const signInWithGooglePopup = () => {
+  if (!auth) {
+    return Promise.reject(new Error('Google SSO is not configured on this server. Use username and password login.'));
+  }
+  return signInWithPopup(auth, googleProvider);
+};
+export const signOutFirebase = () => (auth ? signOut(auth) : Promise.resolve());
 
 export async function saveUserPreferenceCloud(pref: {
   theme: 'dark' | 'light';
   soundEnabled: boolean;
   selectedOrgId: string;
 }): Promise<void> {
+  if (!auth || !db) return;
   const uid = auth.currentUser?.uid;
   if (!uid || !auth.currentUser?.emailVerified) return;
   const path = `userPreferences/${uid}`;
@@ -110,6 +158,7 @@ export async function saveOrgPolicyCloud(input: {
   accentColor: 'emerald' | 'cyan' | 'sky';
   autoIsolateCritical: boolean;
 }): Promise<void> {
+  if (!auth || !db) return;
   const uid = auth.currentUser?.uid;
   if (!uid || !auth.currentUser?.emailVerified) return;
   const docId = `${uid}_${input.orgId}`.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 120);
@@ -135,6 +184,7 @@ export async function recordAuditSnapshotCloud(input: {
   entryCount: number;
   securityScore: number;
 }): Promise<void> {
+  if (!auth || !db) return;
   const uid = auth.currentUser?.uid;
   if (!uid || !auth.currentUser?.emailVerified) return;
   if (!/^[a-f0-9]{64}$/.test(input.chainHeadHash)) return;
