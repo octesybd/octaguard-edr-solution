@@ -6,16 +6,45 @@
   --font-sans: var(--og-font-sans);
   --font-mono: var(--og-font-mono);
 
-  /* Official Octesy / OctaGuard Brand Palette (No Red) */
-  --color-obsidian: #0b0e11;
-  --color-onyx: #14191f;
-  --color-tactical: #232b35;
-  --color-cyber: #10b981;
-  --color-mint: #34d399;
+  /* Dark Cyber-SOC + Purple Accent Palette */
+  --color-obsidian: #09080f;
+  --color-onyx: #12101c;
+  --color-tactical: #262238;
+  --color-cyber: #8b5cf6;
+  --color-mint: #a78bfa;
+  --color-indigo-sig: #6366f1;
   --color-amber-sig: #f59e0b;
-  --color-flare: #f97316;
-  --color-platinum: #f3f4f6;
-  --color-steel: #9ca3af;
+  --color-flare: #ef4444;
+  --color-incident-bg: #450a0a;
+  --color-incident-text: #fca5a5;
+  --color-healthy-bg: #022c22;
+  --color-healthy: #10b981;
+  --color-warning-bg: #451a03;
+  --color-platinum: #f3f2f8;
+  --color-steel: #948fa8;
+}
+
+/* Core Design Tokens (Dark Cyber-SOC + Isolated Semantic Statuses) */
+:root {
+  --bg-canvas: #09080f;
+  --bg-surface: #12101c;
+  --border-subtle: #262238;
+  --accent-primary: #8b5cf6;
+  --accent-bright: #a78bfa;
+  --accent-indigo: #6366f1;
+  --text-primary: #f3f2f8;
+  --text-muted: #948fa8;
+
+  /* Isolated Semantic Status Tokens */
+  --status-critical-bg: #450a0a;
+  --status-critical-border: #ef4444;
+  --status-critical-text: #fca5a5;
+
+  --status-healthy-bg: #022c22;
+  --status-healthy-dot: #10b981;
+
+  --status-warning-bg: #451a03;
+  --status-warning-dot: #f59e0b;
 }
 
 /* Switchable Free & Open-Source Font Vibes (OFL Google Fonts) */
@@ -101,16 +130,16 @@ html[data-font-vibe="soc"] {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #232b35;
+  background: #262238;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #8b5cf6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d4cfe6;
   border-radius: 9999px;
 }
 
@@ -137,13 +166,13 @@ html[data-font-vibe="soc"] {
   0%,
   100% {
     transform: scale(0.94);
-    opacity: 0.88;
-    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.25));
+    opacity: 0.9;
+    filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.3));
   }
   50% {
     transform: scale(1.05);
     opacity: 1;
-    filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
+    filter: drop-shadow(0 0 26px rgba(167, 139, 250, 0.56));
   }
 }
 
@@ -353,10 +382,10 @@ html[data-font-vibe="soc"] {
   animation: eq-dance 0.72s ease-in-out 0.45s infinite;
 }
 
-/* Deep Obsidian EDR Telemetry Backdrop (GPU compositor-only) */
+/* Deep Purple-Obsidian Cyber-SOC Telemetry Backdrop (GPU compositor-only) */
 .og-tactical-dots {
   background-image: radial-gradient(
-    rgba(15, 23, 42, 0.11) 1px,
+    rgba(99, 102, 241, 0.14) 1px,
     transparent 1px
   );
   background-size: 28px 28px;
@@ -375,10 +404,10 @@ html[data-font-vibe="soc"] {
 
 .dark .og-tactical-dots {
   background-image: radial-gradient(
-    rgba(52, 211, 153, 0.18) 1px,
+    rgba(167, 139, 250, 0.18) 1px,
     transparent 1px
   );
-  opacity: 0.36;
+  opacity: 0.38;
 }
 
 @keyframes og-drift-a {

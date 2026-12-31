@@ -253,23 +253,23 @@ const SPARK_CRITICAL = [
 ];
 
 const severityTier = (val: number) => {
-  if (val >= 70) return { label: 'Critical', color: '#F97316' };
+  if (val >= 70) return { label: 'Critical', color: '#EF4444' };
   if (val >= 40) return { label: 'Elevated', color: '#F59E0B' };
   return { label: 'Nominal', color: '#34D399' };
 };
 
 const tooltipStyle = {
-  backgroundColor: '#14191F',
-  border: '1px solid #232B35',
+  backgroundColor: '#12101C',
+  border: '1px solid #262238',
   borderRadius: 10,
   fontSize: 11.5,
-  color: '#F3F4F6',
+  color: '#F3F2F8',
   boxShadow: '0 14px 30px rgba(0, 0, 0, 0.45)',
   fontFamily: 'var(--og-font-mono)',
 };
 
 const panelClass =
-  'rounded-2xl border border-slate-200/90 dark:border-[#1F2D36] bg-white/92 dark:bg-[#0D1319]/82 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-[0_12px_34px_rgba(0,0,0,0.36)] hover:dark:border-[#10B981]/30 p-5 transition-colors';
+  'rounded-2xl border border-slate-200/90 dark:border-[#262238] bg-white/92 dark:bg-[#12101C]/86 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-[0_12px_34px_rgba(0,0,0,0.42)] hover:dark:border-[#8B5CF6]/45 p-5 transition-colors';
 
 const formatShortAgo = (iso: string) => {
   const diffMin = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));
@@ -312,7 +312,7 @@ function RadialGauge({
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
-      className="group flex flex-col items-center gap-2 rounded-xl py-1.5 px-1 transition-colors hover:bg-slate-50 dark:hover:bg-[#0B0E11]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+      className="group flex flex-col items-center gap-2 rounded-xl py-1.5 px-1 transition-colors hover:bg-slate-50 dark:hover:bg-[#09080F]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
       aria-label={`${label}: ${value} of ${safeMax} (${pct}%)${detail ? ` — ${detail}` : ''}`}
     >
       <div
@@ -354,7 +354,7 @@ function RadialGauge({
           >
             {hovered ? `${pct}%` : value}
           </span>
-          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9CA3AF] mt-1 tabular-nums transition-opacity duration-200">
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#948FA8] mt-1 tabular-nums transition-opacity duration-200">
             {hovered ? `${value}/${safeMax}` : `/ ${safeMax}`}
           </span>
         </div>
@@ -362,7 +362,7 @@ function RadialGauge({
       <div className="flex flex-col items-center min-h-[28px]">
         <span
           className={`text-[11px] font-medium text-center transition-colors ${
-            hovered ? 'text-slate-900 dark:text-[#F3F4F6]' : 'text-slate-600 dark:text-[#9CA3AF]'
+            hovered ? 'text-slate-900 dark:text-[#F3F2F8]' : 'text-slate-600 dark:text-[#948FA8]'
           }`}
         >
           {label}
@@ -789,7 +789,7 @@ export function OverviewModule({
       value: encryptedPct,
       auto: Math.max(45, encryptedPct - 5),
       detail: `${encryptedCount}/${endpoints.length} hosts`,
-      color: '#34D399',
+      color: '#6366F1',
       target: 'endpoints',
     },
     {
@@ -805,7 +805,7 @@ export function OverviewModule({
       value: usbZeroTrustPct,
       auto: Math.max(42, usbZeroTrustPct - 4),
       detail: `${clearedUsbCount}/${usbEvents.length} clear`,
-      color: '#10B981',
+      color: '#A78BFA',
       target: 'usb',
     },
   ];
@@ -816,10 +816,10 @@ export function OverviewModule({
   const widgetContentMap: Record<WidgetId, React.ReactNode> = {
     posture_gauges: (
           <section className={`${panelClass} h-full`}>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-[#F3F4F6] text-balance">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-[#F3F2F8] text-balance">
               Security &amp; Endpoint Posture
             </h1>
-            <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1.5">
+            <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1.5">
               Monitoring {endpoints.length} endpoints · {networkDevices.length} LAN nodes
             </p>
 
@@ -848,10 +848,10 @@ export function OverviewModule({
     defense_coverage: (
           <section className={`${panelClass} h-full`}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                 Defense Coverage
               </h2>
-              <span className="font-mono text-[10.5px] text-[#34D399] tabular-nums">
+              <span className="font-mono text-[10.5px] text-[#7C3AED] dark:text-[#A78BFA] tabular-nums">
                 {avgScore}% avg
               </span>
             </div>
@@ -868,18 +868,18 @@ export function OverviewModule({
                     onBlur={() => setHoveredDefense(null)}
                     onClick={() => onNavigate(bar.target)}
                     className={`w-full text-left rounded-lg px-2 py-1.5 -mx-2 space-y-1.5 transition-all duration-150 cursor-pointer ${
-                      isHover ? 'bg-slate-50 dark:bg-[#0B0E11]/70' : ''
+                      isHover ? 'bg-slate-50 dark:bg-[#09080F]/70' : ''
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <span
                         className={`font-medium truncate transition-colors ${
-                          isHover ? 'text-slate-900 dark:text-[#F3F4F6]' : 'text-slate-700 dark:text-[#F3F4F6]/90'
+                          isHover ? 'text-slate-900 dark:text-[#F3F2F8]' : 'text-slate-700 dark:text-[#F3F2F8]/90'
                         }`}
                       >
                         {bar.label}
                       </span>
-                      <span className="font-mono text-slate-500 dark:text-[#9CA3AF] tabular-nums shrink-0">
+                      <span className="font-mono text-slate-500 dark:text-[#948FA8] tabular-nums shrink-0">
                         <span
                           className="font-semibold transition-colors"
                           style={{ color: isHover ? bar.color : undefined }}
@@ -889,7 +889,7 @@ export function OverviewModule({
                         · {isHover ? bar.detail : `${bar.auto}% auto`}
                       </span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#0B0E11] overflow-hidden">
+                    <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#09080F] overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-200 origin-left ${
                           isHover ? 'brightness-110 scale-y-125' : ''
@@ -905,7 +905,7 @@ export function OverviewModule({
                 );
               })}
             </div>
-            <div className="flex items-center gap-4 mt-4 pt-3 border-t border-slate-100 dark:border-[#232B35] text-[10.5px] text-slate-500 dark:text-[#9CA3AF]">
+            <div className="flex items-center gap-4 mt-4 pt-3 border-t border-slate-100 dark:border-[#262238] text-[10.5px] text-slate-500 dark:text-[#948FA8]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-sm bg-[#10B981]" />
                 Automated
@@ -924,7 +924,7 @@ export function OverviewModule({
                 value={matrixOsFilter}
                 onChange={(e) => setMatrixOsFilter(e.target.value as 'all' | 'windows' | 'darwin' | 'linux')}
                 aria-label="Filter posture matrix by OS"
-                className="rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:text-[#F3F4F6] cursor-pointer"
+                className="rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:text-[#F3F2F8] cursor-pointer"
               >
                 <option value="all">All OS</option>
                 <option value="windows">Windows</option>
@@ -935,13 +935,13 @@ export function OverviewModule({
                 type="button"
                 onClick={() => onRefresh?.()}
                 title="Refresh posture matrix"
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-[#9CA3AF] hover:border-[#10B981] hover:text-[#10B981] cursor-pointer"
+                className="p-1.5 rounded-lg border border-slate-200 dark:border-[#262238] text-slate-500 dark:text-[#948FA8] hover:border-[#8B5CF6] hover:text-[#8B5CF6] cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <h2 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F4F6] mb-3">
+            <h2 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F2F8] mb-3">
               Posture Matrix by Layer
             </h2>
 
@@ -951,7 +951,7 @@ export function OverviewModule({
                   <button
                     type="button"
                     onClick={() => onNavigate(row.target)}
-                    className="text-[11px] text-slate-600 dark:text-[#9CA3AF] hover:text-[#34D399] truncate w-20 text-left cursor-pointer shrink-0"
+                    className="text-[11px] text-slate-600 dark:text-[#948FA8] hover:text-[#A78BFA] truncate w-20 text-left cursor-pointer shrink-0"
                   >
                     {row.name}
                   </button>
@@ -962,14 +962,14 @@ export function OverviewModule({
                         return (
                           <span
                             key={idx}
-                            className="w-2 h-2 rounded-full bg-slate-200/70 dark:bg-[#232B35]"
+                            className="w-2 h-2 rounded-full bg-slate-200/70 dark:bg-[#262238]"
                             aria-hidden="true"
                           />
                         );
                       }
                       const colorCls =
                         dot.tone === 'critical'
-                          ? 'bg-[#F97316]'
+                          ? 'bg-[#EF4444]'
                           : dot.tone === 'drift'
                             ? 'bg-[#F59E0B]'
                             : 'bg-[#10B981]';
@@ -981,7 +981,7 @@ export function OverviewModule({
                           onMouseEnter={() => setHoveredDotInfo(dot.label)}
                           onMouseLeave={() => setHoveredDotInfo(null)}
                           onClick={() => onNavigate(row.target)}
-                          className={`w-2.5 h-2.5 rounded-full ${colorCls} hover:scale-125 hover:ring-2 hover:ring-[#34D399]/75 dark:hover:ring-[#F3F4F6]/60 hover:ring-offset-1 hover:ring-offset-white dark:hover:ring-offset-[#11161C] transition-all duration-150 cursor-pointer`}
+                          className={`w-2.5 h-2.5 rounded-full ${colorCls} hover:scale-125 hover:ring-2 hover:ring-[#34D399]/75 dark:hover:ring-[#F3F2F8]/60 hover:ring-offset-1 hover:ring-offset-white dark:hover:ring-offset-[#12101C] transition-all duration-150 cursor-pointer`}
                           aria-label={dot.label}
                         />
                       );
@@ -991,11 +991,11 @@ export function OverviewModule({
               ))}
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#232B35] flex items-center justify-between text-[10.5px] min-h-[20px]">
+            <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#262238] flex items-center justify-between text-[10.5px] min-h-[20px]">
               {hoveredDotInfo ? (
-                <span className="font-mono text-[#34D399] truncate">{hoveredDotInfo}</span>
+                <span className="font-mono text-[#7C3AED] dark:text-[#A78BFA] truncate">{hoveredDotInfo}</span>
               ) : (
-                <div className="flex items-center gap-3 text-slate-500 dark:text-[#9CA3AF]">
+                <div className="flex items-center gap-3 text-slate-500 dark:text-[#948FA8]">
                   <span className="inline-flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />Synced
                   </span>
@@ -1003,7 +1003,7 @@ export function OverviewModule({
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />Drift
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />Critical
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />Critical
                   </span>
                 </div>
               )}
@@ -1015,13 +1015,13 @@ export function OverviewModule({
             <button
               type="button"
               onClick={() => onNavigate('web')}
-              className={`${panelClass} text-left cursor-pointer hover:border-[#10B981]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]`}
+              className={`${panelClass} text-left cursor-pointer hover:border-[#8B5CF6]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]`}
             >
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#948FA8]">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
                 <span>Threats Neutralized</span>
               </div>
-              <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] mt-2 tabular-nums">
+              <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F2F8] mt-2 tabular-nums">
                 {(webBlockedHits + resolvedVulnCount + 42).toLocaleString()}
               </div>
               <div className="text-[11px] text-[#10B981] dark:text-[#34D399] mt-1 font-medium">
@@ -1032,16 +1032,16 @@ export function OverviewModule({
             <button
               type="button"
               onClick={() => onNavigate('analytics')}
-              className={`${panelClass} text-left cursor-pointer hover:border-[#34D399]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]`}
+              className={`${panelClass} text-left cursor-pointer hover:border-[#A78BFA]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]`}
             >
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
-                <Clock className="w-4 h-4 text-[#34D399] shrink-0" />
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#948FA8]">
+                <Clock className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA] shrink-0" />
                 <span>Avg. Containment</span>
               </div>
-              <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] mt-2 tabular-nums">
-                1.8m <span className="text-xs font-sans font-normal text-slate-500 dark:text-[#9CA3AF]">MTTR</span>
+              <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F2F8] mt-2 tabular-nums">
+                1.8m <span className="text-xs font-sans font-normal text-slate-500 dark:text-[#948FA8]">MTTR</span>
               </div>
-              <div className="text-[11px] text-[#34D399] mt-1 font-medium">
+              <div className="text-[11px] text-[#7C3AED] dark:text-[#A78BFA] mt-1 font-medium">
                 Heartbeat every {heartbeatMetrics.batchIntervalSec}s
               </div>
             </button>
@@ -1051,11 +1051,11 @@ export function OverviewModule({
               onClick={() => onNavigate('audit')}
               className={`${panelClass} text-left cursor-pointer hover:border-[#F59E0B]/55 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]`}
             >
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#948FA8]">
                 <CheckCircle2 className="w-4 h-4 text-[#F59E0B] shrink-0" />
                 <span>Compliance Score</span>
               </div>
-              <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] mt-2 tabular-nums">
+              <div className="font-mono text-2xl font-bold text-slate-900 dark:text-[#F3F2F8] mt-2 tabular-nums">
                 {avgScore}.4%
               </div>
               <div className="text-[11px] text-[#10B981] dark:text-[#34D399] mt-1 font-medium">
@@ -1068,10 +1068,10 @@ export function OverviewModule({
           <section className={`${panelClass} h-full flex flex-col gap-3`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                   Environment Security Topology
                 </h2>
-                <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                <p className="text-[11px] text-slate-500 dark:text-[#948FA8]">
                   Live defense posture across control plane zones · click any node to inspect
                 </p>
               </div>
@@ -1089,7 +1089,7 @@ export function OverviewModule({
                     type="button"
                     disabled={simulatorBusy !== null}
                     onClick={() => onSimulate(btn.id)}
-                    className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] text-[10.5px] font-medium text-slate-700 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                    className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] text-[10.5px] font-medium text-slate-700 dark:text-[#F3F2F8] hover:border-[#8B5CF6] hover:text-[#8B5CF6] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
                     {simulatorBusy === btn.id ? '...' : btn.label}
                   </button>
@@ -1099,7 +1099,7 @@ export function OverviewModule({
 
             <TopographicMeshMap nodes={terrainNodes} onSelectNode={onNavigate} />
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#948FA8]">
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#10B981]" />
@@ -1110,7 +1110,7 @@ export function OverviewModule({
                   Drift
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#F97316]" />
+                  <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
                   Critical
                 </span>
               </div>
@@ -1121,12 +1121,12 @@ export function OverviewModule({
           </section>
     ),
     ingestion_bar: (
-            <section className={`${panelClass} h-full hover:border-[#10B981]/45 transition-all duration-150`}>
+            <section className={`${panelClass} h-full hover:border-[#8B5CF6]/45 transition-all duration-150`}>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F2F8]">
                   Telemetry Ingestion Activity
                 </h3>
-                <span className="font-mono text-[10.5px] text-[#34D399] tabular-nums whitespace-nowrap">
+                <span className="font-mono text-[10.5px] text-[#A78BFA] tabular-nums whitespace-nowrap">
                   {hoveredBarIdx !== null && INGESTION_BARS[hoveredBarIdx]
                     ? `${INGESTION_BARS[hoveredBarIdx]!.slot} · ${(INGESTION_BARS[hoveredBarIdx]!.val * 140).toLocaleString()} ev`
                     : '24h'}
@@ -1146,9 +1146,9 @@ export function OverviewModule({
                     <XAxis dataKey="slot" hide />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      labelStyle={{ color: '#9CA3AF', fontSize: 10.5, marginBottom: 2 }}
-                      itemStyle={{ color: '#34D399' }}
-                      cursor={{ fill: 'rgba(16, 185, 129, 0.12)', radius: 4 }}
+                      labelStyle={{ color: '#948FA8', fontSize: 10.5, marginBottom: 2 }}
+                      itemStyle={{ color: '#A78BFA' }}
+                      cursor={{ fill: 'rgba(139, 92, 246, 0.14)', radius: 4 }}
                       formatter={(val: unknown) => {
                         const n = Number(val ?? 0);
                         return [
@@ -1170,15 +1170,15 @@ export function OverviewModule({
                         return (
                           <Cell
                             key={b.slot}
-                            fill={isActive || i % 4 === 3 ? '#34D399' : '#10B981'}
+                            fill={isActive || i % 4 === 3 ? '#A78BFA' : i % 3 === 0 ? '#6366F1' : '#8B5CF6'}
                             fillOpacity={
-                              isActive ? 1 : hasHover ? 0.28 : 0.45 + (b.val / 100) * 0.55
+                              isActive ? 1 : hasHover ? 0.28 : 0.48 + (b.val / 100) * 0.52
                             }
-                            stroke={isActive ? '#34D399' : 'none'}
+                            stroke={isActive ? '#C4B5FD' : 'none'}
                             strokeWidth={isActive ? 1 : 0}
                             style={{
                               transition: 'fill-opacity 150ms ease, fill 150ms ease',
-                              filter: isActive ? 'drop-shadow(0 0 6px rgba(52,211,153,0.55))' : 'none',
+                              filter: isActive ? 'drop-shadow(0 0 8px rgba(167,139,250,0.6))' : 'none',
                             }}
                           />
                         );
@@ -1187,7 +1187,7 @@ export function OverviewModule({
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex justify-between font-mono text-[10px] text-slate-400 dark:text-[#9CA3AF] mt-1 tabular-nums">
+              <div className="flex justify-between font-mono text-[10px] text-slate-400 dark:text-[#948FA8] mt-1 tabular-nums">
                 <span>00:00</span>
                 <span className="text-[9.5px] opacity-75">
                   {hoveredBarIdx !== null ? 'Hover active' : 'Hover bars to inspect'}
@@ -1199,7 +1199,7 @@ export function OverviewModule({
     severity_wave: (
             <section className={`${panelClass} h-full hover:border-[#F59E0B]/45 transition-all duration-150`}>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-[#F3F2F8]">
                   Threat Severity Index
                 </h3>
                 <span
@@ -1227,15 +1227,15 @@ export function OverviewModule({
                   >
                     <defs>
                       <linearGradient id="og-wave-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#10B981" stopOpacity={hoveredSeverity ? 0.58 : 0.45} />
-                        <stop offset="100%" stopColor="#10B981" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#8B5CF6" stopOpacity={hoveredSeverity ? 0.62 : 0.48} />
+                        <stop offset="100%" stopColor="#6366F1" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
                     <XAxis dataKey="t" hide />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      labelStyle={{ color: '#9CA3AF', fontSize: 10.5, marginBottom: 2 }}
-                      cursor={{ stroke: '#34D399', strokeWidth: 1, strokeDasharray: '4 4' }}
+                      labelStyle={{ color: '#948FA8', fontSize: 10.5, marginBottom: 2 }}
+                      cursor={{ stroke: '#A78BFA', strokeWidth: 1, strokeDasharray: '4 4' }}
                       formatter={(val: unknown) => {
                         const n = Number(val ?? 0);
                         const tier = severityTier(n);
@@ -1250,23 +1250,23 @@ export function OverviewModule({
                     <Area
                       type="linear"
                       dataKey="s"
-                      stroke="#34D399"
-                      strokeWidth={hoveredSeverity ? 2.1 : 1.6}
+                      stroke="#A78BFA"
+                      strokeWidth={hoveredSeverity ? 2.2 : 1.8}
                       fill="url(#og-wave-grad)"
                       isAnimationActive
                       animationDuration={500}
                       animationEasing="ease-out"
                       activeDot={{
                         r: 5,
-                        fill: hoveredSeverity ? severityTier(hoveredSeverity.s).color : '#34D399',
-                        stroke: '#0B0E11',
+                        fill: hoveredSeverity ? severityTier(hoveredSeverity.s).color : '#A78BFA',
+                        stroke: '#09080F',
                         strokeWidth: 2,
                       }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex justify-between font-mono text-[10px] text-slate-400 dark:text-[#9CA3AF] mt-1 tabular-nums">
+              <div className="flex justify-between font-mono text-[10px] text-slate-400 dark:text-[#948FA8] mt-1 tabular-nums">
                 <span>0</span>
                 <span className="text-[9.5px] opacity-75">
                   {hoveredSeverity ? severityTier(hoveredSeverity.s).label : 'Hover wave to scrub'}
@@ -1278,7 +1278,7 @@ export function OverviewModule({
     remediation_queue: (
           <section className={`${panelClass} h-full`}>
             {/* Functional Segmented Tab Control */}
-            <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B0E11] mb-4">
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#09080F] mb-4">
               {(
                 [
                   { id: 'queue', label: 'Queue' },
@@ -1292,8 +1292,8 @@ export function OverviewModule({
                   onClick={() => setRightTab(tab.id)}
                   className={`py-1.5 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     rightTab === tab.id
-                      ? 'bg-white dark:bg-[#14191F] text-slate-900 dark:text-[#F3F4F6] shadow-sm'
-                      : 'text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6]'
+                      ? 'bg-white dark:bg-[#12101C] text-slate-900 dark:text-[#F3F2F8] shadow-sm'
+                      : 'text-slate-500 dark:text-[#948FA8] hover:text-slate-900 dark:hover:text-[#F3F2F8]'
                   }`}
                 >
                   {tab.label}
@@ -1305,11 +1305,11 @@ export function OverviewModule({
               <>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div>
-                    <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] inline-flex items-center gap-1.5">
-                      <Wrench className="w-3.5 h-3.5 text-[#10B981]" />
+                    <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8] inline-flex items-center gap-1.5">
+                      <Wrench className="w-3.5 h-3.5 text-[#A78BFA]" />
                       <span>Automated Fixes</span>
                     </h2>
-                    <p className="text-[10.5px] text-slate-500 dark:text-[#9CA3AF]">
+                    <p className="text-[10.5px] text-slate-500 dark:text-[#948FA8]">
                       One-click CVE &amp; triage queue
                     </p>
                   </div>
@@ -1317,7 +1317,7 @@ export function OverviewModule({
                     type="button"
                     disabled={fixingAll || !canRemediate || openVulns.length === 0}
                     onClick={() => void handleRemediateAll()}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#10B981] hover:text-[#0B0E11] text-[10.5px] font-semibold text-[#10B981] dark:text-[#34D399] transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#8B5CF6]/45 bg-[#8B5CF6]/12 hover:bg-[#8B5CF6] hover:text-white text-[10.5px] font-semibold text-[#7C3AED] dark:text-[#A78BFA] transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap"
                   >
                     {fixingAll ? 'Fixing...' : 'Fix All'}
                   </button>
@@ -1331,16 +1331,16 @@ export function OverviewModule({
                         key={item.id}
                         className={`rounded-xl border px-3 py-2.5 transition-colors ${
                           isCrit
-                            ? 'border-[#F97316]/35 bg-[#F97316]/[0.06]'
+                            ? 'border-[#EF4444]/35 bg-[#EF4444]/[0.06]'
                             : 'border-[#F59E0B]/30 bg-[#F59E0B]/[0.05]'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="text-[11.5px] font-semibold text-slate-900 dark:text-[#F3F4F6] truncate">
+                            <div className="text-[11.5px] font-semibold text-slate-900 dark:text-[#F3F2F8] truncate">
                               {item.title}
                             </div>
-                            <div className="text-[10.5px] text-slate-500 dark:text-[#9CA3AF] truncate mt-0.5">
+                            <div className="text-[10.5px] text-slate-500 dark:text-[#948FA8] truncate mt-0.5">
                               {item.subtitle}
                             </div>
                           </div>
@@ -1351,7 +1351,7 @@ export function OverviewModule({
                               onClick={() => void handleRemediateOne(item.vulnId!, item.title)}
                               className={`text-[10.5px] font-semibold px-2 py-0.5 rounded cursor-pointer shrink-0 ${
                                 isCrit
-                                  ? 'text-[#F97316] hover:bg-[#F97316]/15'
+                                  ? 'text-[#FCA5A5] hover:bg-[#450A0A]/90'
                                   : 'text-[#F59E0B] hover:bg-[#F59E0B]/15'
                               }`}
                             >
@@ -1361,7 +1361,7 @@ export function OverviewModule({
                             <button
                               type="button"
                               onClick={() => onNavigate(item.targetView)}
-                              className="text-[10.5px] font-semibold text-[#F97316] hover:underline cursor-pointer shrink-0"
+                              className="text-[10.5px] font-semibold text-[#FCA5A5] hover:underline cursor-pointer shrink-0"
                             >
                               Open
                             </button>
@@ -1379,8 +1379,8 @@ export function OverviewModule({
                   )}
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#232B35] flex items-center justify-between text-[10.5px] font-mono">
-                  <span className="text-slate-500 dark:text-[#9CA3AF] tabular-nums">
+                <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#262238] flex items-center justify-between text-[10.5px] font-mono">
+                  <span className="text-slate-500 dark:text-[#948FA8] tabular-nums">
                     {openVulns.length + pendingUsb.length + rogueDevices.length} issues detected
                   </span>
                   <span className="text-[#10B981] dark:text-[#34D399] tabular-nums">
@@ -1392,16 +1392,16 @@ export function OverviewModule({
 
             {rightTab === 'policies' && (
               <div className="space-y-3 text-xs">
-                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                   Active Control Policies
                 </h2>
                 {organizations.slice(0, 3).map((org) => (
                   <div
                     key={org.id}
-                    className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] p-3 space-y-1"
+                    className="rounded-xl border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] p-3 space-y-1"
                   >
-                    <div className="font-semibold text-slate-900 dark:text-[#F3F4F6]">{org.name}</div>
-                    <div className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                    <div className="font-semibold text-slate-900 dark:text-[#F3F2F8]">{org.name}</div>
+                    <div className="text-[11px] text-slate-500 dark:text-[#948FA8]">
                       USB: {org.policy.usbDefaultPolicy === 'block_all' ? 'Zero-Trust Hold' : 'Audit Only'}
                     </div>
                     <div className="text-[11px] text-[#34D399]">
@@ -1412,7 +1412,7 @@ export function OverviewModule({
                 <button
                   type="button"
                   onClick={() => onNavigate('audit')}
-                  className="w-full py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] font-semibold cursor-pointer"
+                  className="w-full py-2 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold cursor-pointer"
                 >
                   Configure Policies &amp; RBAC
                 </button>
@@ -1421,7 +1421,7 @@ export function OverviewModule({
 
             {rightTab === 'reports' && (
               <div className="space-y-2.5 text-xs">
-                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                   Export &amp; Compliance
                 </h2>
                 {[
@@ -1434,10 +1434,10 @@ export function OverviewModule({
                     key={link.label}
                     type="button"
                     onClick={() => onNavigate(link.view)}
-                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] text-slate-800 dark:text-[#F3F4F6] hover:border-[#10B981] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] text-slate-800 dark:text-[#F3F2F8] hover:border-[#8B5CF6] transition-colors cursor-pointer"
                   >
                     <span className="truncate">{link.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#8B5CF6] dark:text-[#A78BFA] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -1447,13 +1447,13 @@ export function OverviewModule({
     recent_activity: (
           <section className={`${panelClass} h-full flex flex-col`}>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                 Recent Activity
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigate('audit')}
-                className="text-[10.5px] text-[#34D399] hover:underline cursor-pointer"
+                className="text-[10.5px] text-[#7C3AED] dark:text-[#A78BFA] hover:underline cursor-pointer"
               >
                 Ledger
               </button>
@@ -1462,19 +1462,19 @@ export function OverviewModule({
               {telemetryEvents.slice(0, 7).map((ev) => {
                 const isCrit = ev.severity === 'critical';
                 const isHigh = ev.severity === 'high';
-                const dotColor = isCrit ? 'bg-[#F97316]' : isHigh ? 'bg-[#F59E0B]' : 'bg-[#10B981]';
-                const textColor = isCrit ? 'text-[#F97316]' : isHigh ? 'text-[#F59E0B]' : 'text-[#34D399]';
+                const dotColor = isCrit ? 'bg-[#EF4444]' : isHigh ? 'bg-[#F59E0B]' : 'bg-[#10B981]';
+                const textColor = isCrit ? 'text-[#DC2626] dark:text-[#FCA5A5]' : isHigh ? 'text-[#D97706] dark:text-[#F59E0B]' : 'text-[#059669] dark:text-[#10B981]';
                 return (
                   <div key={ev.id} className="flex items-start gap-2.5 text-[11px]">
                     <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${dotColor}`} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 font-mono text-[10px]">
-                        <span className="text-slate-400 dark:text-[#9CA3AF] tabular-nums">
+                        <span className="text-slate-400 dark:text-[#948FA8] tabular-nums">
                           {formatShortAgo(ev.timestamp)}
                         </span>
                         <span className={textColor}>{ev.tag.toLowerCase()}</span>
                       </div>
-                      <div className="text-slate-700 dark:text-[#F3F4F6]/90 leading-snug line-clamp-2 mt-0.5">
+                      <div className="text-slate-700 dark:text-[#F3F2F8]/90 leading-snug line-clamp-2 mt-0.5">
                         {ev.message}
                       </div>
                     </div>
@@ -1488,35 +1488,35 @@ export function OverviewModule({
       <section className={`${panelClass} h-full`}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#10B981]" />
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+            <Sparkles className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />
+            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
               Operations Overview
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+          <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-[#948FA8]">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#10B981]" />Healthy
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#F97316]" />Critical
+              <span className="w-2 h-2 rounded-full bg-[#EF4444]" />Critical
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />Warning
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#34D399]" />Synced
+              <span className="w-2 h-2 rounded-full bg-[#8B5CF6]" />Synced
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 dark:divide-[#232B35]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 dark:divide-[#262238]">
           {[
             {
               label: 'Events Processed',
               value: `${Math.round(totalEventsCount / 1000)}k`,
               suffix: '/ 24h',
               unitLabel: 'k ev',
-              color: '#10B981',
+              color: '#8B5CF6',
               data: SPARK_EVENTS,
               footLeft: 'Stream active',
               footRight: `${avgScore}% health`,
@@ -1528,7 +1528,7 @@ export function OverviewModule({
               value: `${onlineEps.length}`,
               suffix: `/ ${endpoints.length} online`,
               unitLabel: '% sync',
-              color: '#34D399',
+              color: '#10B981',
               data: SPARK_HOSTS,
               footLeft: `${encryptedPct}% encrypted`,
               footRight: `${firewallPct}% firewall`,
@@ -1552,7 +1552,7 @@ export function OverviewModule({
               value: `${totalPendingActions}`,
               suffix: '/ urgent',
               unitLabel: 'load',
-              color: '#F97316',
+              color: '#EF4444',
               data: SPARK_CRITICAL,
               footLeft: `${pendingUsb.length} USB held`,
               footRight: `${rogueDevices.length} rogue LAN`,
@@ -1579,14 +1579,14 @@ export function OverviewModule({
                   setHoveredSparkIdx(null);
                   setHoveredSparkPoint((prev) => (prev?.cardIdx === idx ? null : prev));
                 }}
-                className={`group flex flex-col rounded-xl px-3 py-2.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
+                className={`group flex flex-col rounded-xl px-3 py-2.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] ${
                   idx > 0 ? 'pt-4 sm:pt-2.5 lg:px-5' : 'lg:pr-5'
                 } ${
-                  isHovered ? 'bg-slate-50/90 dark:bg-[#14191F]/80' : ''
+                  isHovered ? 'bg-slate-50/90 dark:bg-[#12101C]/80' : ''
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] group-hover:text-slate-900 dark:group-hover:text-[#F3F4F6] transition-colors">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-[#948FA8] group-hover:text-slate-900 dark:group-hover:text-[#F3F2F8] transition-colors">
                     {kpi.label}
                   </span>
                   <span
@@ -1610,7 +1610,7 @@ export function OverviewModule({
                   >
                     {kpi.value}
                   </span>
-                  <span className="font-mono text-xs text-slate-500 dark:text-[#9CA3AF] tabular-nums">
+                  <span className="font-mono text-xs text-slate-500 dark:text-[#948FA8] tabular-nums">
                     {kpi.suffix}
                   </span>
                 </div>
@@ -1637,7 +1637,7 @@ export function OverviewModule({
                       <XAxis dataKey="t" hide />
                       <Tooltip
                         contentStyle={tooltipStyle}
-                        labelStyle={{ color: '#9CA3AF', fontSize: 10, marginBottom: 1 }}
+                        labelStyle={{ color: '#948FA8', fontSize: 10, marginBottom: 1 }}
                         itemStyle={{ color: kpi.color }}
                         cursor={{ stroke: kpi.color, strokeWidth: 1, strokeDasharray: '3 3' }}
                         formatter={(val: unknown) => [kpi.formatVal(Number(val ?? 0)), kpi.label]}
@@ -1654,14 +1654,14 @@ export function OverviewModule({
                         activeDot={{
                           r: 4.5,
                           fill: kpi.color,
-                          stroke: '#0B0E11',
+                          stroke: '#09080F',
                           strokeWidth: 2,
                         }}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-[#9CA3AF] mt-1 tabular-nums">
+                <div className="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-[#948FA8] mt-1 tabular-nums">
                   <span>{kpi.footLeft}</span>
                   <span style={{ color: kpi.color }}>{kpi.footRight}</span>
                 </div>
@@ -1676,25 +1676,25 @@ export function OverviewModule({
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             {deepDiveTab === 'mitre' ? (
-              <KeyRound className="w-4 h-4 text-[#10B981]" />
+              <KeyRound className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />
             ) : (
-              <Activity className="w-4 h-4 text-[#10B981]" />
+              <Activity className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />
             )}
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
               {deepDiveTab === 'mitre'
                 ? 'MITRE ATT&CK Technique Heat Matrix'
                 : 'Connected Network IPs & Telemetry'}
             </h2>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B0E11]">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#09080F]">
             <button
               type="button"
               onClick={() => setDeepDiveTab('mitre')}
               className={`px-3 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${
                 deepDiveTab === 'mitre'
-                  ? 'bg-white dark:bg-[#14191F] text-slate-900 dark:text-[#F3F4F6] shadow-sm'
-                  : 'text-slate-500 dark:text-[#9CA3AF]'
+                  ? 'bg-white dark:bg-[#12101C] text-slate-900 dark:text-[#F3F2F8] shadow-sm'
+                  : 'text-slate-500 dark:text-[#948FA8]'
               }`}
             >
               MITRE Matrix
@@ -1704,8 +1704,8 @@ export function OverviewModule({
               onClick={() => setDeepDiveTab('ips')}
               className={`px-3 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${
                 deepDiveTab === 'ips'
-                  ? 'bg-white dark:bg-[#14191F] text-slate-900 dark:text-[#F3F4F6] shadow-sm'
-                  : 'text-slate-500 dark:text-[#9CA3AF]'
+                  ? 'bg-white dark:bg-[#12101C] text-slate-900 dark:text-[#F3F2F8] shadow-sm'
+                  : 'text-slate-500 dark:text-[#948FA8]'
               }`}
             >
               Connected IPs
@@ -1719,11 +1719,11 @@ export function OverviewModule({
               <table className="w-full text-[11px] font-mono border-separate border-spacing-1">
                 <thead>
                   <tr>
-                    <th className="text-left text-slate-500 dark:text-[#9CA3AF] font-medium px-2 py-1">Endpoint</th>
+                    <th className="text-left text-slate-500 dark:text-[#948FA8] font-medium px-2 py-1">Endpoint</th>
                     {MITRE_TECHNIQUES.map((t) => (
                       <th
                         key={t.id}
-                        className="text-center text-slate-500 dark:text-[#9CA3AF] font-medium px-1.5 py-1 whitespace-nowrap"
+                        className="text-center text-slate-500 dark:text-[#948FA8] font-medium px-1.5 py-1 whitespace-nowrap"
                         title={t.label}
                       >
                         {t.id}
@@ -1734,20 +1734,20 @@ export function OverviewModule({
                 <tbody>
                   {mitreMatrix.map(({ ep, counts }) => (
                     <tr key={ep.id}>
-                      <td className="px-2 py-1.5 text-slate-800 dark:text-[#F3F4F6] font-semibold whitespace-nowrap">
+                      <td className="px-2 py-1.5 text-slate-800 dark:text-[#F3F2F8] font-semibold whitespace-nowrap">
                         {ep.hostname}
                       </td>
                       {counts.map((val, cIdx) => {
                         const bg =
                           val === 0
-                            ? 'bg-slate-100 dark:bg-[#0B0E11] text-slate-400 dark:text-[#9CA3AF]/40'
+                            ? 'bg-slate-100 dark:bg-[#09080F] text-slate-400 dark:text-[#948FA8]/40'
                             : val >= 100
-                              ? 'bg-[#F97316] text-[#0B0E11] font-bold'
+                              ? 'bg-[#EF4444] text-white font-bold'
                               : val >= 28
-                                ? 'bg-[#F59E0B] text-[#0B0E11] font-semibold'
+                                ? 'bg-[#F59E0B] text-[#09080F] font-semibold'
                                 : val >= 7
-                                  ? 'bg-[#10B981] text-[#0B0E11] font-semibold'
-                                  : 'bg-[#10B981]/25 text-[#34D399]';
+                                  ? 'bg-[#8B5CF6] text-white font-semibold'
+                                  : 'bg-[#10B981]/20 text-[#059669] dark:bg-[#022C22] dark:text-[#10B981]';
                         return (
                           <td
                             key={cIdx}
@@ -1772,11 +1772,11 @@ export function OverviewModule({
                 </tbody>
               </table>
             </div>
-            <div className="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-[#232B35] flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-[#9CA3AF] min-h-[20px]">
+            <div className="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-[#262238] flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-[#948FA8] min-h-[20px]">
               {hoveredMitre ? (
-                <span className="text-[#34D399]">
+                <span className="text-[#7C3AED] dark:text-[#A78BFA]">
                   {hoveredMitre.host} → {hoveredMitre.techId} ({hoveredMitre.techLabel}):{' '}
-                  <strong className="text-slate-900 dark:text-[#F3F4F6] tabular-nums">{hoveredMitre.count} hits</strong>
+                  <strong className="text-slate-900 dark:text-[#F3F2F8] tabular-nums">{hoveredMitre.count} hits</strong>
                 </span>
               ) : (
                 <span>Hover any cell to inspect technique telemetry</span>
@@ -1784,7 +1784,7 @@ export function OverviewModule({
               <button
                 type="button"
                 onClick={() => onNavigate('mitre')}
-                className="text-[#10B981] hover:underline cursor-pointer"
+                className="text-[#7C3AED] dark:text-[#A78BFA] hover:underline cursor-pointer"
               >
                 Open Hunting →
               </button>
@@ -1793,7 +1793,7 @@ export function OverviewModule({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-[#9CA3AF]">
+              <thead className="border-b border-slate-200 dark:border-[#262238] text-slate-500 dark:text-[#948FA8]">
                 <tr>
                   <th className="py-2 pr-3 font-medium">Endpoint</th>
                   <th className="py-2 pr-3 font-medium">IP Address</th>
@@ -1802,27 +1802,27 @@ export function OverviewModule({
                   <th className="py-2 font-medium text-right">State</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-[#232B35]/60">
+              <tbody className="divide-y divide-slate-100 dark:divide-[#262238]/60">
                 {endpoints.slice(0, 8).map((ep) => (
-                  <tr key={ep.id} className="hover:bg-slate-50 dark:hover:bg-[#0B0E11]/60">
-                    <td className="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                  <tr key={ep.id} className="hover:bg-slate-50 dark:hover:bg-[#09080F]/60">
+                    <td className="py-2.5 pr-3 font-mono font-semibold text-slate-900 dark:text-[#F3F2F8]">
                       {ep.hostname}
                     </td>
-                    <td className="py-2.5 pr-3 font-mono text-slate-600 dark:text-[#9CA3AF] tabular-nums">
+                    <td className="py-2.5 pr-3 font-mono text-slate-600 dark:text-[#948FA8] tabular-nums">
                       {ep.ip}
                     </td>
-                    <td className="py-2.5 pr-3 font-mono text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                    <td className="py-2.5 pr-3 font-mono text-[11px] text-slate-500 dark:text-[#948FA8]">
                       {ep.mac}
                     </td>
-                    <td className="py-2.5 pr-3 text-slate-600 dark:text-[#9CA3AF]">{ep.osVersion}</td>
+                    <td className="py-2.5 pr-3 text-slate-600 dark:text-[#948FA8]">{ep.osVersion}</td>
                     <td className="py-2.5 text-right capitalize font-medium">
                       <span
                         className={
                           ep.status === 'online'
                             ? 'text-[#10B981]'
                             : ep.status === 'isolated'
-                              ? 'text-[#F97316]'
-                              : 'text-slate-500 dark:text-[#9CA3AF]'
+                              ? 'text-[#D97706] dark:text-[#F59E0B]'
+                              : 'text-slate-500 dark:text-[#948FA8]'
                         }
                       >
                         {ep.status}
@@ -1845,15 +1845,15 @@ export function OverviewModule({
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-[#F97316]/50 bg-[#F97316]/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="rounded-xl border border-[#EF4444]/50 bg-[#FEF2F2] dark:bg-[#450A0A]/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <AlertTriangle className="w-4.5 h-4.5 text-[#F97316] shrink-0" />
+            <AlertTriangle className="w-4.5 h-4.5 text-[#DC2626] dark:text-[#FCA5A5] shrink-0" />
             <div className="text-xs sm:text-[13px] truncate">
-              <strong className="text-slate-900 dark:text-[#F3F4F6]">
+              <strong className="text-[#7F1D1D] dark:text-[#FCA5A5]">
                 {pendingUsb.length} USB device{pendingUsb.length > 1 ? 's' : ''} held in Zero-Trust quarantine
               </strong>
-              <span className="text-slate-600 dark:text-[#9CA3AF] font-mono ml-2 hidden md:inline">
+              <span className="text-[#991B1B]/80 dark:text-[#FCA5A5]/75 font-mono ml-2 hidden md:inline">
                 {pendingUsb[0]?.deviceName} · {pendingUsb[0]?.endpointHostname}
               </span>
             </div>
@@ -1861,7 +1861,7 @@ export function OverviewModule({
           <button
             type="button"
             onClick={() => onNavigate('usb')}
-            className="px-4 py-1.5 rounded-lg bg-[#F97316] hover:bg-[#FB923C] text-[#0B0E11] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-4 py-1.5 rounded-lg bg-[#EF4444] hover:bg-[#DC2626] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Review Quarantine
           </button>
@@ -1870,9 +1870,9 @@ export function OverviewModule({
 
       {/* Draggable Dashboard Customization Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-[#948FA8]">
           {customizing ? (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[#10B981] dark:text-[#34D399]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[#7C3AED] dark:text-[#A78BFA]">
               <GripVertical className="w-3.5 h-3.5" />
               Drag any widget to reorder · resize width or hide panels · saved per user ({userName || 'account'})
             </span>
@@ -1880,7 +1880,7 @@ export function OverviewModule({
             <span className="inline-flex items-center gap-2 font-mono text-[10.5px]">
               <span>Showing {visibleWidgets.length}/{layout.length} panels</span>
               <span aria-hidden="true">·</span>
-              <span className={savedFlash ? 'text-[#10B981] dark:text-[#34D399] font-semibold' : ''}>
+              <span className={savedFlash ? 'text-[#7C3AED] dark:text-[#A78BFA] font-semibold' : ''}>
                 {savedFlash ? 'Saved' : `Profile: ${userName || 'Default'}`}
               </span>
             </span>
@@ -1894,7 +1894,7 @@ export function OverviewModule({
                   key={key}
                   type="button"
                   onClick={() => applyPreset(key)}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] text-[11px] font-medium text-slate-700 dark:text-[#F3F4F6] hover:border-[#06B6D4] hover:text-[#0891B2] dark:hover:text-[#22D3EE] cursor-pointer transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] text-[11px] font-medium text-slate-700 dark:text-[#F3F2F8] hover:border-[#6366F1] hover:text-[#4F46E5] dark:hover:text-[#818CF8] cursor-pointer transition-colors"
                 >
                   {LAYOUT_PRESETS[key].label}
                 </button>
@@ -1902,7 +1902,7 @@ export function OverviewModule({
               <button
                 type="button"
                 onClick={resetLayout}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] text-[11px] font-medium text-slate-700 dark:text-[#F3F4F6] hover:border-[#F59E0B] hover:text-[#F59E0B] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] text-[11px] font-medium text-slate-700 dark:text-[#F3F2F8] hover:border-[#F59E0B] hover:text-[#F59E0B] cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset
@@ -1914,8 +1914,8 @@ export function OverviewModule({
             onClick={() => setCustomizing((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors ${
               customizing
-                ? 'border-[#10B981] bg-[#10B981] text-[#0B0E11]'
-                : 'border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] text-slate-700 dark:text-[#F3F4F6] hover:border-[#10B981] hover:text-[#10B981]'
+                ? 'border-[#8B5CF6] bg-[#8B5CF6] text-white'
+                : 'border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] text-slate-700 dark:text-[#F3F2F8] hover:border-[#8B5CF6] hover:text-[#A78BFA]'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -1926,14 +1926,14 @@ export function OverviewModule({
 
       {/* Restore chips for hidden widgets */}
       {hiddenWidgets.length > 0 && (
-        <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#232B35] bg-slate-50/70 dark:bg-[#11161C]/60 px-3.5 py-2 flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="font-mono text-slate-500 dark:text-[#9CA3AF]">Hidden panels:</span>
+        <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#262238] bg-slate-50/70 dark:bg-[#12101C]/60 px-3.5 py-2 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className="font-mono text-slate-500 dark:text-[#948FA8]">Hidden panels:</span>
           {hiddenWidgets.map((hw) => (
             <button
               key={hw.id}
               type="button"
               onClick={() => toggleWidgetVisibility(hw.id, true)}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[#10B981]/40 bg-[#10B981]/10 text-[#059669] dark:text-[#34D399] font-medium cursor-pointer hover:bg-[#10B981]/20"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[#8B5CF6]/45 bg-[#8B5CF6]/12 text-[#7C3AED] dark:text-[#A78BFA] font-medium cursor-pointer hover:bg-[#8B5CF6]/22"
             >
               <Eye className="w-3 h-3" />
               Show {hw.title}
@@ -1981,12 +1981,12 @@ export function OverviewModule({
               className={`${SPAN_CLASS[widget.span]} relative flex flex-col transition-all duration-150 ${
                 customizing ? 'rounded-2xl cursor-grab active:cursor-grabbing' : ''
               } ${isDragging ? 'opacity-45 scale-[0.98]' : ''} ${
-                isOver ? 'ring-2 ring-dashed ring-[#10B981] ring-offset-2 ring-offset-[#F4F6F8] dark:ring-offset-[#0B0E11] rounded-2xl' : ''
+                isOver ? 'ring-2 ring-dashed ring-[#8B5CF6] ring-offset-2 ring-offset-[#F5F4FA] dark:ring-offset-[#09080F] rounded-2xl' : ''
               }`}
             >
               {customizing && (
-                <div className="mb-1.5 px-2.5 py-1.5 rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
-                  <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#059669] dark:text-[#34D399] truncate">
+                <div className="mb-1.5 px-2.5 py-1.5 rounded-lg border border-[#8B5CF6]/40 bg-[#8B5CF6]/12 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#7C3AED] dark:text-[#A78BFA] truncate">
                     <GripVertical className="w-3.5 h-3.5 shrink-0" />
                     {widget.title}
                   </span>
@@ -1996,7 +1996,7 @@ export function OverviewModule({
                       disabled={vIdx === 0}
                       onClick={() => nudgeWidget(widget.id, -1)}
                       title="Move earlier"
-                      className="p-1 rounded border border-slate-300/70 dark:border-[#232B35] bg-white/80 dark:bg-[#0B0E11] text-slate-700 dark:text-[#F3F4F6] hover:border-[#10B981] cursor-pointer disabled:opacity-35"
+                      className="p-1 rounded border border-slate-300/70 dark:border-[#262238] bg-white/80 dark:bg-[#09080F] text-slate-700 dark:text-[#F3F2F8] hover:border-[#8B5CF6] cursor-pointer disabled:opacity-35"
                     >
                       <ArrowUp className="w-3 h-3" />
                     </button>
@@ -2005,7 +2005,7 @@ export function OverviewModule({
                       disabled={vIdx === visibleWidgets.length - 1}
                       onClick={() => nudgeWidget(widget.id, 1)}
                       title="Move later"
-                      className="p-1 rounded border border-slate-300/70 dark:border-[#232B35] bg-white/80 dark:bg-[#0B0E11] text-slate-700 dark:text-[#F3F4F6] hover:border-[#10B981] cursor-pointer disabled:opacity-35"
+                      className="p-1 rounded border border-slate-300/70 dark:border-[#262238] bg-white/80 dark:bg-[#09080F] text-slate-700 dark:text-[#F3F2F8] hover:border-[#8B5CF6] cursor-pointer disabled:opacity-35"
                     >
                       <ArrowDown className="w-3 h-3" />
                     </button>
@@ -2013,7 +2013,7 @@ export function OverviewModule({
                       type="button"
                       onClick={() => cycleWidgetSpan(widget.id)}
                       title="Cycle panel width"
-                      className="px-2 py-0.5 rounded border border-slate-300/70 dark:border-[#232B35] bg-white/80 dark:bg-[#0B0E11] font-mono text-[10px] font-semibold text-[#10B981] hover:border-[#10B981] cursor-pointer"
+                      className="px-2 py-0.5 rounded border border-slate-300/70 dark:border-[#262238] bg-white/80 dark:bg-[#09080F] font-mono text-[10px] font-semibold text-[#A78BFA] hover:border-[#8B5CF6] cursor-pointer"
                     >
                       Width: {SPAN_LABELS[widget.span]}
                     </button>
@@ -2021,7 +2021,7 @@ export function OverviewModule({
                       type="button"
                       onClick={() => toggleWidgetVisibility(widget.id, false)}
                       title="Hide panel"
-                      className="p-1 rounded border border-[#F59E0B]/40 bg-white/80 dark:bg-[#0B0E11] text-[#D97706] dark:text-[#F59E0B] hover:bg-[#F59E0B]/15 cursor-pointer"
+                      className="p-1 rounded border border-[#F59E0B]/40 bg-white/80 dark:bg-[#09080F] text-[#D97706] dark:text-[#F59E0B] hover:bg-[#F59E0B]/15 cursor-pointer"
                     >
                       <EyeOff className="w-3 h-3" />
                     </button>

@@ -199,7 +199,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
           type="button"
           onClick={handleScanNow}
           disabled={scanning || discovering}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#10B981] to-[#34D399] text-[#0B0E11] text-xs font-semibold hover:opacity-95 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#6366F1] text-white text-xs font-semibold hover:opacity-95 disabled:opacity-60 cursor-pointer whitespace-nowrap shadow-[0_0_16px_rgba(139,92,246,0.3)]"
         >
           <Radar className="w-4 h-4" />
           <span>{scanning ? 'Scanning Subnet...' : 'Refresh Known Hosts'}</span>
@@ -207,28 +207,28 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
       </div>
 
       {/* Real Safe RFC1918 LAN Auto-Discovery Bar */}
-      <section className="rounded-xl border border-slate-200 dark:border-[#1F2D36] bg-white/95 dark:bg-[#0D1319]/85 backdrop-blur-md p-4 space-y-3">
+      <section className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white/95 dark:bg-[#12101C]/85 backdrop-blur-md p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Network className="w-4 h-4 text-[#06B6D4]" />
+            <Network className="w-4 h-4 text-[#6366F1]" />
             <div>
-              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                 Real LAN Subnet Auto-Discovery
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+              <p className="text-[11px] text-slate-500 dark:text-[#948FA8]">
                 Probes private company subnets (RFC1918 /24–/30) via ARP + TCP ports and classifies servers, workstations, printers, routers, cameras &amp; rogue hosts automatically.
               </p>
             </div>
           </div>
           {localInterfaces.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono text-slate-500 dark:text-[#9CA3AF]">
+            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono text-slate-500 dark:text-[#948FA8]">
               <span>Server LAN:</span>
               {localInterfaces.map((iface) => (
                 <button
                   key={`${iface.name}-${iface.address}`}
                   type="button"
                   onClick={() => setCidrInput(iface.suggestedCidr)}
-                  className="px-2 py-0.5 rounded-md border border-[#06B6D4]/35 bg-[#06B6D4]/10 text-[#0891B2] dark:text-[#22D3EE] hover:bg-[#06B6D4]/20 cursor-pointer"
+                  className="px-2 py-0.5 rounded-md border border-[#6366F1]/35 bg-[#6366F1]/10 text-[#4F46E5] dark:text-[#818CF8] hover:bg-[#6366F1]/20 cursor-pointer"
                 >
                   {iface.address} → {iface.suggestedCidr}
                 </button>
@@ -244,14 +244,14 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
             onChange={(e) => setCidrInput(e.target.value)}
             placeholder="192.168.1.0/24"
             aria-label="LAN subnet CIDR"
-            className="w-52 rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#05080B] px-3 py-2 font-mono text-xs text-slate-900 dark:text-[#F3F4F6]"
+            className="w-52 rounded-lg border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-3 py-2 font-mono text-xs text-slate-900 dark:text-[#F3F2F8]"
           />
-          <label className="inline-flex items-center gap-2 text-[11.5px] text-slate-600 dark:text-[#9CA3AF] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-[11.5px] text-slate-600 dark:text-[#948FA8] cursor-pointer">
             <input
               type="checkbox"
               checked={registerEndpoints}
               onChange={(e) => setRegisterEndpoints(e.target.checked)}
-              className="accent-[#10B981]"
+              className="accent-[#8B5CF6]"
             />
             <span>Also add discovered servers &amp; workstations to Endpoints</span>
           </label>
@@ -259,7 +259,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
             type="button"
             disabled={discovering || !cidrInput.trim()}
             onClick={() => void handleDiscoverLan()}
-            className="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#06B6D4]/55 bg-[#06B6D4]/15 hover:bg-[#06B6D4]/25 text-[#0891B2] dark:text-[#22D3EE] font-semibold disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            className="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#6366F1]/55 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#4F46E5] dark:text-[#818CF8] font-semibold disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
             <Radar className={`w-3.5 h-3.5 ${discovering ? 'animate-spin' : ''}`} />
             <span>{discovering ? 'Probing Subnet...' : 'Discover & Classify LAN'}</span>
@@ -267,15 +267,15 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
         </div>
 
         {lastDiscovery && (
-          <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-slate-700 dark:text-[#F3F4F6]">
-            <span className="text-[#10B981] font-semibold">
+          <div className="rounded-lg border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-slate-700 dark:text-[#F3F2F8]">
+            <span className="text-[#7C3AED] dark:text-[#A78BFA] font-semibold">
               {lastDiscovery.discoveredCount} live / {lastDiscovery.scannedHosts} scanned ({lastDiscovery.durationMs}ms)
             </span>
             <span>+{lastDiscovery.addedDevices} net device(s)</span>
             <span>+{lastDiscovery.addedEndpoints} endpoint(s)</span>
             {Object.entries(lastDiscovery.categoryCounts).map(([cat, count]) => (
-              <span key={cat} className="text-slate-500 dark:text-[#9CA3AF]">
-                {cat}: <strong className="text-slate-800 dark:text-[#F3F4F6]">{count}</strong>
+              <span key={cat} className="text-slate-500 dark:text-[#948FA8]">
+                {cat}: <strong className="text-slate-800 dark:text-[#F3F2F8]">{count}</strong>
               </span>
             ))}
           </div>
@@ -283,7 +283,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
       </section>
 
       {/* Visual Topology Map */}
-      <section className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-5">
+      <section className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-5">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
             Live LAN Topology Graph
@@ -301,8 +301,8 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
           <div className="w-full overflow-x-auto">
             <svg viewBox="0 0 640 256" className="w-full max-w-4xl mx-auto h-60">
               {/* Subnet concentric rings */}
-              <ellipse cx={centerX} cy={centerY} rx={radiusX} ry={radiusY} fill="none" stroke="currentColor" className="text-slate-200 dark:text-[#232B35]" strokeDasharray="4 5" />
-              <ellipse cx={centerX} cy={centerY} rx={radiusX * 0.55} ry={radiusY * 0.55} fill="none" stroke="currentColor" className="text-slate-200 dark:text-[#232B35]" />
+              <ellipse cx={centerX} cy={centerY} rx={radiusX} ry={radiusY} fill="none" stroke="currentColor" className="text-slate-200 dark:text-[#262238]" strokeDasharray="4 5" />
+              <ellipse cx={centerX} cy={centerY} rx={radiusX * 0.55} ry={radiusY * 0.55} fill="none" stroke="currentColor" className="text-slate-200 dark:text-[#262238]" />
 
               {/* Connection spokes */}
               {devices.slice(0, 8).map((dev, idx, arr) => {
@@ -316,8 +316,8 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                       y1={centerY}
                       x2={nx}
                       y2={ny}
-                      stroke={dev.rogue ? '#F97316' : '#10B981'}
-                      strokeOpacity={dev.rogue ? 0.75 : 0.35}
+                      stroke={dev.rogue ? '#EF4444' : '#8B5CF6'}
+                      strokeOpacity={dev.rogue ? 0.85 : 0.42}
                       strokeWidth={dev.rogue ? 1.8 : 1.2}
                       strokeDasharray={dev.rogue ? '5 4' : undefined}
                     />
@@ -325,8 +325,8 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                       cx={nx}
                       cy={ny}
                       r={14}
-                      fill={dev.rogue ? '#2A1508' : '#14191F'}
-                      stroke={dev.rogue ? '#F97316' : dev.trusted ? '#34D399' : '#F59E0B'}
+                      fill={dev.rogue ? '#450A0A' : dev.trusted ? '#022C22' : '#451A03'}
+                      stroke={dev.rogue ? '#EF4444' : dev.trusted ? '#10B981' : '#F59E0B'}
                       strokeWidth={1.8}
                     />
                     <text
@@ -354,11 +354,11 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
               {/* Central gateway probe hub */}
               <polygon
                 points={`${centerX - 16},${centerY - 26} ${centerX + 16},${centerY - 26} ${centerX + 26},${centerY - 12} ${centerX + 26},${centerY + 12} ${centerX + 16},${centerY + 26} ${centerX - 16},${centerY + 26} ${centerX - 26},${centerY + 12} ${centerX - 26},${centerY - 12}`}
-                fill="#14191F"
-                stroke="#34D399"
+                fill="#12101C"
+                stroke="#8B5CF6"
                 strokeWidth="2"
               />
-              <text x={centerX} y={centerY - 2} textAnchor="middle" fontSize="9.5" className="font-mono fill-[#34D399] font-semibold">
+              <text x={centerX} y={centerY - 2} textAnchor="middle" fontSize="9.5" className="font-mono fill-[#A78BFA] font-semibold">
                 OCTA
               </text>
               <text x={centerX} y={centerY + 10} textAnchor="middle" fontSize="8.5" className="font-mono fill-slate-300">
@@ -370,9 +370,9 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
       </section>
 
       {/* Filter Toolbar + Inventory Table */}
-      <section className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#232B35] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B0E11] w-fit">
+      <section className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#262238] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#09080F] w-fit">
             {(
               [
                 { id: 'all', label: 'All Hosts' },
@@ -386,7 +386,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                   filter === tab.id
-                    ? 'bg-white dark:bg-[#14191F] text-slate-900 dark:text-white shadow-sm'
+                    ? 'bg-white dark:bg-[#12101C] text-slate-900 dark:text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -402,14 +402,14 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search IP, MAC, vendor..."
-              className="w-full rounded-lg border border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] pl-8 pr-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30"
+              className="w-full rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] pl-8 pr-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-slate-400">
+            <thead className="border-b border-slate-200 dark:border-[#262238] text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="px-5 py-3 font-medium">Device</th>
                 <th className="px-5 py-3 font-medium">IP / MAC</th>
@@ -419,7 +419,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                 <th className="px-5 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#232B35]">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#262238]">
               {filtered.map((dev) => {
                 const Icon = getCategoryIcon(dev.category);
                 return (
@@ -429,7 +429,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                         <div className="flex items-center gap-2.5">
                           <Icon
                             className={`w-4 h-4 shrink-0 ${
-                              dev.rogue ? 'text-[#F97316]' : 'text-slate-500 dark:text-slate-400'
+                              dev.rogue ? 'text-[#FCA5A5]' : 'text-slate-500 dark:text-slate-400'
                             }`}
                           />
                           <div>
@@ -457,7 +457,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                         <span
                           className={
                             dev.riskLevel === 'critical'
-                              ? 'text-[#F97316] dark:text-[#F97316]'
+                              ? 'text-[#DC2626] dark:text-[#FCA5A5]'
                               : dev.riskLevel === 'high'
                                 ? 'text-[#F59E0B] dark:text-[#F59E0B]'
                                 : dev.riskLevel === 'medium'
@@ -475,7 +475,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                               type="button"
                               disabled={busyId === dev.id}
                               onClick={() => handleDeviceAction(dev, 'trust')}
-                              className="px-2.5 py-1.5 rounded-md border border-[#10B981]/40 text-[#10B981] dark:text-[#34D399] hover:bg-[#10B981]/10 text-[11px] font-medium cursor-pointer whitespace-nowrap"
+                              className="px-2.5 py-1.5 rounded-md border border-[#10B981]/40 text-[#10B981] dark:text-[#34D399] hover:bg-[#8B5CF6]/10 text-[11px] font-medium cursor-pointer whitespace-nowrap"
                             >
                               Mark Trusted
                             </button>
@@ -485,7 +485,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                               type="button"
                               disabled={busyId === dev.id}
                               onClick={() => handleDeviceAction(dev, 'flag_rogue')}
-                              className="px-2.5 py-1.5 rounded-md border border-[#F97316]/30 text-[#F97316] dark:text-[#F97316] hover:bg-[#F97316]/10 text-[11px] font-medium cursor-pointer whitespace-nowrap"
+                              className="px-2.5 py-1.5 rounded-md border border-[#EF4444]/30 text-[#DC2626] dark:text-[#FCA5A5] hover:bg-[#FEE2E2] dark:hover:bg-[#450A0A]/90 text-[11px] font-medium cursor-pointer whitespace-nowrap"
                             >
                               Flag Rogue
                             </button>
@@ -494,7 +494,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                             type="button"
                             disabled={auditingId === dev.id}
                             onClick={() => handleDeepAudit(dev)}
-                            className="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-[#232B35] text-slate-700 dark:text-slate-200 hover:border-[#10B981]/50 text-[11px] font-medium cursor-pointer whitespace-nowrap"
+                            className="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-[#262238] text-slate-700 dark:text-slate-200 hover:border-[#8B5CF6]/50 text-[11px] font-medium cursor-pointer whitespace-nowrap"
                           >
                             {auditingId === dev.id ? 'Auditing...' : 'Deep Audit'}
                           </button>
@@ -502,7 +502,7 @@ export function NetworkModule({ devices, activeOrg, onRefresh, onToast }: Props)
                       </td>
                     </tr>
                     {dev.lastAuditSummary && (
-                      <tr className="bg-slate-50/70 dark:bg-[#0B0E11]/60">
+                      <tr className="bg-slate-50/70 dark:bg-[#09080F]/60">
                         <td colSpan={6} className="px-5 py-2.5 text-[11px] text-slate-600 dark:text-slate-300 font-mono">
                           <CheckCircle2 className="w-3.5 h-3.5 inline mr-1.5 text-[#10B981]" />
                           {dev.lastAuditSummary}

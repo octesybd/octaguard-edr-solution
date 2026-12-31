@@ -45,26 +45,26 @@ export function OctaGuardIcon({
     >
       <defs>
         <linearGradient id={litGrad} x1="20" y1="0" x2="80" y2="55" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6EE7B7" />
-          <stop offset="45%" stopColor="#34D399" />
-          <stop offset="100%" stopColor="#10B981" />
+          <stop offset="0%" stopColor="#C4B5FD" />
+          <stop offset="45%" stopColor="#A78BFA" />
+          <stop offset="100%" stopColor="#8B5CF6" />
         </linearGradient>
         <linearGradient id={midGrad} x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#10B981" />
-          <stop offset="100%" stopColor="#047857" />
+          <stop offset="0%" stopColor="#8B5CF6" />
+          <stop offset="100%" stopColor="#4F46E5" />
         </linearGradient>
         <linearGradient id={deepGrad} x1="50" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#065F46" />
-          <stop offset="100%" stopColor="#0B0E11" />
+          <stop offset="0%" stopColor="#312E81" />
+          <stop offset="100%" stopColor="#09080F" />
         </linearGradient>
         <linearGradient id={keyGrad} x1="30" y1="5" x2="75" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F3F4F6" />
-          <stop offset="100%" stopColor="#34D399" />
+          <stop offset="0%" stopColor="#F3F2F8" />
+          <stop offset="100%" stopColor="#A78BFA" />
         </linearGradient>
         <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#34D399" stopOpacity="0.45" />
-          <stop offset="55%" stopColor="#10B981" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+          <stop offset="0%" stopColor="#A78BFA" stopOpacity="0.48" />
+          <stop offset="55%" stopColor="#8B5CF6" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -106,16 +106,16 @@ export function OctaGuardIcon({
         cx="50"
         cy="50"
         r="19.5"
-        stroke="#34D399"
+        stroke="#A78BFA"
         strokeWidth="1.2"
-        strokeOpacity="0.45"
+        strokeOpacity="0.48"
       />
 
       {/* Inner clean suspended octagonal prism core (negative space heart) */}
       <path
         d="M50 36.5L59.5 40.5L63.5 50L59.5 59.5L50 63.5L40.5 59.5L36.5 50L40.5 40.5L50 36.5Z"
-        fill="#0B0E11"
-        stroke="#10B981"
+        fill="#09080F"
+        stroke="#8B5CF6"
         strokeWidth="1.6"
       />
 
@@ -157,13 +157,13 @@ export function OctaGuardLogo({
       <OctaGuardIcon size={size} />
       <div className="flex flex-col leading-none">
         <div className="flex items-baseline gap-0.5 font-display text-[19px] font-extrabold tracking-[-0.035em] whitespace-nowrap">
-          <span className="text-slate-900 dark:text-[#F3F4F6]">Octa</span>
-          <span className="bg-gradient-to-r from-[#10B981] to-[#34D399] bg-clip-text text-transparent">
+          <span className="text-slate-900 dark:text-[#F3F2F8]">Octa</span>
+          <span className="bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#6366F1] bg-clip-text text-transparent">
             Guard
           </span>
-          <span className="ml-1 w-1.5 h-1.5 rounded-full bg-[#34D399] mb-[3px] inline-block" aria-hidden="true" />
+          <span className="ml-1 w-1.5 h-1.5 rounded-full bg-[#A78BFA] mb-[3px] inline-block" aria-hidden="true" />
         </div>
-        <span className="mt-1 font-mono text-[9px] font-semibold tracking-[0.26em] text-slate-500 dark:text-[#9CA3AF] whitespace-nowrap uppercase">
+        <span className="mt-1 font-mono text-[9px] font-semibold tracking-[0.26em] text-slate-500 dark:text-[#948FA8] whitespace-nowrap uppercase">
           {subtitle}
         </span>
       </div>
@@ -221,25 +221,25 @@ export function OctaLoader({
     >
       <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
         {/* Expanding sonar pulse */}
-        <div className="absolute inset-4 rounded-full border border-[#10B981]/35 animate-octa-pulse-ring pointer-events-none" />
+        <div className="absolute inset-4 rounded-full border border-[#8B5CF6]/40 animate-octa-pulse-ring pointer-events-none" />
 
         {/* Soft ambient radial halo */}
         <div
-          className="absolute inset-0 rounded-full blur-3xl opacity-30 pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #10B981 0%, transparent 68%)' }}
+          className="absolute inset-0 rounded-full blur-3xl opacity-35 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #8B5CF6 0%, transparent 68%)' }}
         />
 
         {/* Ultra-fine outer telemetry orbital arcs */}
         <svg width={size} height={size} viewBox="0 0 160 160" fill="none" className="absolute inset-0">
           <defs>
             <linearGradient id={arcGrad} x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#6EE7B7" />
-              <stop offset="55%" stopColor="#10B981" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0.04" />
+              <stop offset="0%" stopColor="#C4B5FD" />
+              <stop offset="55%" stopColor="#8B5CF6" />
+              <stop offset="100%" stopColor="#6366F1" stopOpacity="0.06" />
             </linearGradient>
           </defs>
 
-          <circle cx="80" cy="80" r="74" stroke="#232B35" strokeWidth="1" strokeDasharray="1.5 8" />
+          <circle cx="80" cy="80" r="74" stroke="#262238" strokeWidth="1" strokeDasharray="1.5 8" />
           <g className="animate-octa-ccw">
             <circle
               cx="80"
@@ -252,8 +252,8 @@ export function OctaLoader({
             />
           </g>
           <g className="animate-octa-cw-fast">
-            <circle cx="80" cy="6" r="2.8" fill="#34D399" />
-            <circle cx="80" cy="6" r="6" fill="#34D399" fillOpacity="0.22" />
+            <circle cx="80" cy="6" r="2.8" fill="#A78BFA" />
+            <circle cx="80" cy="6" r="6" fill="#8B5CF6" fillOpacity="0.28" />
           </g>
         </svg>
 
@@ -264,16 +264,16 @@ export function OctaLoader({
       </div>
 
       <div className="flex flex-col items-center gap-2 text-center max-w-xs">
-        <div className="font-display text-base font-extrabold tracking-[-0.025em] text-slate-900 dark:text-[#F3F4F6]">
+        <div className="font-display text-base font-extrabold tracking-[-0.025em] text-slate-900 dark:text-[#F3F2F8]">
           {label}
         </div>
-        <div className="font-mono text-[11px] text-slate-500 dark:text-[#9CA3AF] h-4 transition-opacity">
+        <div className="font-mono text-[11px] text-slate-500 dark:text-[#948FA8] h-4 transition-opacity">
           {activeSublabel}
         </div>
-        <div className="mt-1.5 h-[3px] w-52 rounded-full bg-slate-200 dark:bg-[#232B35] overflow-hidden">
-          <div className="h-full w-20 rounded-full bg-gradient-to-r from-[#10B981] via-[#34D399] to-[#10B981] animate-octa-bar" />
+        <div className="mt-1.5 h-[3px] w-52 rounded-full bg-slate-200 dark:bg-[#262238] overflow-hidden">
+          <div className="h-full w-20 rounded-full bg-gradient-to-r from-[#6366F1] via-[#A78BFA] to-[#8B5CF6] animate-octa-bar" />
         </div>
-        <div className="mt-2 font-mono text-[10px] tracking-[0.26em] text-[#10B981]/85 uppercase">
+        <div className="mt-2 font-mono text-[10px] tracking-[0.26em] text-[#A78BFA]/90 uppercase">
           Powered by Octesy
         </div>
       </div>
@@ -282,14 +282,14 @@ export function OctaLoader({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#F4F6F8] dark:bg-[#0B0E11] overflow-hidden">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#F5F4FA] dark:bg-[#09080F] overflow-hidden">
         <div
           className="absolute -top-28 -left-24 w-[500px] h-[500px] rounded-full blur-3xl animate-octa-aurora pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #10B981 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, #8B5CF6 0%, transparent 70%)' }}
         />
         <div
-          className="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-15 pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #34D399 0%, transparent 70%)' }}
+          className="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-18 pointer-events-none"
+          style={{ background: 'radial-gradient(circle, #6366F1 0%, transparent 70%)' }}
         />
         {content}
       </div>

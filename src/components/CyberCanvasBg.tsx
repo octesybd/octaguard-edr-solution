@@ -106,18 +106,18 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
       const isDark = theme === 'dark';
       ctx.clearRect(0, 0, width, height);
 
-      // Soft ambient layered depth glows (no grid lines)
+      // Soft ambient layered depth glows (Deep Purple-Obsidian Cyber-SOC)
       const hubX = width * 0.32;
       const hubY = height * 0.5;
-      const grad1 = ctx.createRadialGradient(hubX, hubY, 20, hubX, hubY, Math.max(width, height) * 0.58);
-      grad1.addColorStop(0, isDark ? 'rgba(16, 185, 129, 0.14)' : 'rgba(16, 185, 129, 0.10)');
-      grad1.addColorStop(0.5, isDark ? 'rgba(52, 211, 153, 0.04)' : 'rgba(52, 211, 153, 0.03)');
+      const grad1 = ctx.createRadialGradient(hubX, hubY, 20, hubX, hubY, Math.max(width, height) * 0.60);
+      grad1.addColorStop(0, isDark ? 'rgba(139, 92, 246, 0.18)' : 'rgba(139, 92, 246, 0.11)');
+      grad1.addColorStop(0.5, isDark ? 'rgba(99, 102, 241, 0.06)' : 'rgba(99, 102, 241, 0.04)');
       grad1.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = grad1;
       ctx.fillRect(0, 0, width, height);
 
-      const grad2 = ctx.createRadialGradient(width * 0.82, height * 0.22, 10, width * 0.82, height * 0.22, width * 0.42);
-      grad2.addColorStop(0, isDark ? 'rgba(245, 158, 11, 0.06)' : 'rgba(245, 158, 11, 0.05)');
+      const grad2 = ctx.createRadialGradient(width * 0.82, height * 0.22, 10, width * 0.82, height * 0.22, width * 0.44);
+      grad2.addColorStop(0, isDark ? 'rgba(99, 102, 241, 0.11)' : 'rgba(99, 102, 241, 0.06)');
       grad2.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = grad2;
       ctx.fillRect(0, 0, width, height);
@@ -125,9 +125,9 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
       // Rotating concentric octagonal Zero-Trust radar backdrop
       const baseR = Math.min(width, height) * 0.42;
       sweepAngle += prefersReduced ? 0 : 0.0022;
-      drawHex(hubX, hubY, baseR * 0.52, sweepAngle * 0.9, isDark ? 'rgba(52, 211, 153, 0.11)' : 'rgba(16, 185, 129, 0.14)');
-      drawHex(hubX, hubY, baseR * 0.78, -sweepAngle * 0.55, isDark ? 'rgba(16, 185, 129, 0.08)' : 'rgba(16, 185, 129, 0.1)');
-      drawHex(hubX, hubY, baseR * 1.06, sweepAngle * 0.35, isDark ? 'rgba(35, 43, 53, 0.45)' : 'rgba(100, 116, 139, 0.14)');
+      drawHex(hubX, hubY, baseR * 0.52, sweepAngle * 0.9, isDark ? 'rgba(167, 139, 250, 0.16)' : 'rgba(139, 92, 246, 0.15)');
+      drawHex(hubX, hubY, baseR * 0.78, -sweepAngle * 0.55, isDark ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.11)');
+      drawHex(hubX, hubY, baseR * 1.06, sweepAngle * 0.35, isDark ? 'rgba(38, 34, 56, 0.65)' : 'rgba(100, 116, 139, 0.14)');
 
       // Delicate rotating sonar beam wedge
       if (!prefersReduced) {
@@ -135,8 +135,8 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
         ctx.translate(hubX, hubY);
         ctx.rotate(sweepAngle * 2.2);
         const beamGrad = ctx.createRadialGradient(0, 0, 8, 0, 0, baseR * 1.06);
-        beamGrad.addColorStop(0, isDark ? 'rgba(52, 211, 153, 0.13)' : 'rgba(16, 185, 129, 0.08)');
-        beamGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        beamGrad.addColorStop(0, isDark ? 'rgba(167, 139, 250, 0.17)' : 'rgba(139, 92, 246, 0.09)');
+        beamGrad.addColorStop(1, 'rgba(139, 92, 246, 0)');
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.arc(0, 0, baseR * 1.06, -0.35, 0.0);
@@ -183,8 +183,8 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.strokeStyle = a.isHub || b.isHub
-              ? `rgba(52, 211, 153, ${alpha * 1.15})`
-              : `rgba(16, 185, 129, ${alpha})`;
+              ? `rgba(167, 139, 250, ${alpha * 1.2})`
+              : `rgba(139, 92, 246, ${alpha})`;
             ctx.lineWidth = a.isHub && b.isHub ? 1.2 : 0.75;
             ctx.stroke();
             edges.push([i, j, dist]);
@@ -197,12 +197,12 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
         for (const n of nodes) {
           const dist = Math.hypot(n.x - ptr.x, n.y - ptr.y);
           if (dist < 165) {
-            const alpha = (1 - dist / 165) * 0.35;
+            const alpha = (1 - dist / 165) * 0.4;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(ptr.x, ptr.y);
-            ctx.strokeStyle = `rgba(52, 211, 153, ${alpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(167, 139, 250, ${alpha})`;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
@@ -211,7 +211,7 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
       // Spawn glowing encrypted data packets traveling along constellation links
       if (!prefersReduced && edges.length > 0 && frame % 12 === 0 && packets.length < 18) {
         const picked = edges[Math.floor(Math.random() * edges.length)]!;
-        const palette = ['#34D399', '#10B981', '#10B981', '#F59E0B', '#F97316'];
+        const palette = ['#A78BFA', '#8B5CF6', '#6366F1', '#10B981', '#F59E0B', '#EF4444'];
         packets.push({
           from: Math.random() > 0.5 ? picked[0] : picked[1],
           to: Math.random() > 0.5 ? picked[1] : picked[0],
@@ -249,8 +249,8 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
           y: hub.y,
           radius: 4,
           maxRadius: 90 + Math.random() * 65,
-          opacity: isDark ? 0.45 : 0.3,
-          color: Math.random() > 0.8 ? '#F59E0B' : '#10B981',
+          opacity: isDark ? 0.48 : 0.32,
+          color: Math.random() > 0.82 ? '#EF4444' : Math.random() > 0.5 ? '#6366F1' : '#8B5CF6',
         });
       }
 
@@ -274,17 +274,17 @@ export function CyberCanvasBg({ theme, className = '' }: CyberCanvasBgProps) {
         if (n.isHub) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r + 4.5 + pulse, 0, Math.PI * 2);
-          ctx.strokeStyle = isDark ? 'rgba(52, 211, 153, 0.28)' : 'rgba(16, 185, 129, 0.25)';
+          ctx.strokeStyle = isDark ? 'rgba(167, 139, 250, 0.34)' : 'rgba(139, 92, 246, 0.25)';
           ctx.lineWidth = 1;
           ctx.stroke();
         }
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.isHub
-          ? '#34D399'
+          ? '#A78BFA'
           : isDark
-            ? 'rgba(16, 185, 129, 0.65)'
-            : 'rgba(16, 185, 129, 0.52)';
+            ? 'rgba(139, 92, 246, 0.72)'
+            : 'rgba(139, 92, 246, 0.52)';
         ctx.fill();
       }
 

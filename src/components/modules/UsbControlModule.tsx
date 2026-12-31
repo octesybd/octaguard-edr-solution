@@ -77,9 +77,9 @@ export function UsbControlModule({
         <button
           type="button"
           onClick={onSimulateUsb}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#10B981]/50 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#8B5CF6]/50 cursor-pointer whitespace-nowrap"
         >
-          <Usb className="w-4 h-4 text-[#10B981]" />
+          <Usb className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />
           <span>Simulate USB Insert</span>
         </button>
       </div>
@@ -91,7 +91,7 @@ export function UsbControlModule({
         </h2>
 
         {pending.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-8 text-center">
+          <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#262238] bg-white dark:bg-[#12101C] p-8 text-center">
             <ShieldCheck className="w-8 h-8 text-[#10B981] mx-auto mb-2" />
             <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
               All USB ports are secured and clear
@@ -107,7 +107,7 @@ export function UsbControlModule({
                 key={ev.id}
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="rounded-xl border border-[#F59E0B] dark:border-[#F59E0B]/40 bg-white dark:bg-[#14191F] p-5 space-y-4"
+                className="rounded-xl border border-[#F59E0B] dark:border-[#F59E0B]/40 bg-white dark:bg-[#12101C] p-5 space-y-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
@@ -128,7 +128,7 @@ export function UsbControlModule({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 rounded-lg bg-slate-50 dark:bg-[#0B0E11] border border-slate-200 dark:border-[#232B35] p-3 text-xs font-mono">
+                <div className="grid grid-cols-3 gap-3 rounded-lg bg-slate-50 dark:bg-[#09080F] border border-slate-200 dark:border-[#262238] p-3 text-xs font-mono">
                   <div>
                     <div className="text-[10px] text-slate-500 dark:text-slate-400">VID : PID</div>
                     <div className="font-semibold text-slate-900 dark:text-slate-100 mt-0.5 tabular-nums">
@@ -148,7 +148,7 @@ export function UsbControlModule({
                     type="button"
                     disabled={busyId === ev.id}
                     onClick={() => handleDecision(ev, 'approved_rw')}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#10B981] text-[#0B0E11] text-xs font-semibold hover:bg-[#34D399] transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#8B5CF6] text-white text-xs font-semibold hover:bg-[#A78BFA] transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Approve Access</span>
@@ -157,7 +157,7 @@ export function UsbControlModule({
                     type="button"
                     disabled={busyId === ev.id}
                     onClick={() => handleDecision(ev, 'approved_ro')}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#10B981]/15 text-[#10B981] dark:text-[#10B981] border border-[#10B981]/30 text-xs font-semibold hover:bg-[#10B981]/25 transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#10B981]/15 text-[#059669] dark:bg-[#022C22] dark:text-[#10B981] border border-[#10B981]/40 text-xs font-semibold hover:bg-[#10B981]/25 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Approve Read-Only</span>
@@ -166,7 +166,7 @@ export function UsbControlModule({
                     type="button"
                     disabled={busyId === ev.id}
                     onClick={() => handleDecision(ev, 'declined_ejected')}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F97316]/15 text-[#F97316] dark:text-[#F97316] border border-[#F97316]/30 text-xs font-semibold hover:bg-[#F97316]/25 transition-colors cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FEF2F2] dark:bg-[#450A0A]/80 text-[#DC2626] dark:text-[#FCA5A5] border border-[#EF4444]/30 text-xs font-semibold hover:bg-[#FEE2E2] dark:hover:bg-[#450A0A]/90 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>Decline &amp; Eject</span>
@@ -175,7 +175,7 @@ export function UsbControlModule({
                     type="button"
                     disabled={busyId === ev.id}
                     onClick={() => handleDecision(ev, 'always_trust')}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-[#232B35] text-slate-700 dark:text-slate-300 text-xs font-medium hover:border-[#10B981]/40 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-[#262238] text-slate-700 dark:text-slate-300 text-xs font-medium hover:border-[#8B5CF6]/40 cursor-pointer disabled:opacity-50"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
                     <span>Always Trust Serial ID</span>
@@ -184,7 +184,7 @@ export function UsbControlModule({
                     type="button"
                     disabled={busyId === ev.id}
                     onClick={() => handleDecision(ev, 'blacklist')}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-[#232B35] text-[#F97316] dark:text-[#F97316] text-xs font-medium hover:border-[#F97316]/40 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-[#262238] text-[#DC2626] dark:text-[#FCA5A5] text-xs font-medium hover:border-[#EF4444]/40 cursor-pointer disabled:opacity-50"
                   >
                     <Ban className="w-3.5 h-3.5" />
                     <span>Permanently Blacklist</span>
@@ -198,13 +198,13 @@ export function UsbControlModule({
 
       {/* Serial Rules & History Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <section className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-[#232B35]">
+        <section className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-[#262238]">
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
               Persistent Serial ID Rules
             </h2>
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-[#232B35]">
+          <div className="divide-y divide-slate-100 dark:divide-[#262238]">
             {serialRules.map((r) => (
               <div key={r.id} className="px-5 py-3.5 flex items-center justify-between gap-3 text-xs">
                 <div className="min-w-0">
@@ -213,7 +213,7 @@ export function UsbControlModule({
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                     {r.deviceName} ·{' '}
-                    <span className={r.action === 'allow' ? 'text-[#10B981] dark:text-[#34D399]' : 'text-[#F97316] dark:text-[#F97316]'}>
+                    <span className={r.action === 'allow' ? 'text-[#10B981] dark:text-[#34D399]' : 'text-[#DC2626] dark:text-[#FCA5A5]'}>
                       {r.action === 'allow' ? 'Always Trust' : 'Blacklisted'}
                     </span>
                   </div>
@@ -221,7 +221,7 @@ export function UsbControlModule({
                 <button
                   type="button"
                   onClick={() => handleDeleteRule(r)}
-                  className="p-1.5 rounded text-slate-400 hover:text-[#F97316] hover:bg-[#F97316]/10 cursor-pointer"
+                  className="p-1.5 rounded text-slate-400 hover:text-[#FCA5A5] hover:bg-[#450A0A]/90 cursor-pointer"
                   aria-label="Remove serial rule"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -236,15 +236,15 @@ export function UsbControlModule({
           </div>
         </section>
 
-        <section className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-[#232B35]">
+        <section className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-[#262238]">
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
               Recent USB Decisions
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-slate-400">
+              <thead className="border-b border-slate-200 dark:border-[#262238] text-slate-500 dark:text-slate-400">
                 <tr>
                   <th className="px-5 py-3 font-medium">Device</th>
                   <th className="px-5 py-3 font-medium">Endpoint</th>
@@ -252,7 +252,7 @@ export function UsbControlModule({
                   <th className="px-5 py-3 font-medium text-right">Nonce</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-[#232B35]">
+              <tbody className="divide-y divide-slate-100 dark:divide-[#262238]">
                 {history.map((ev) => (
                   <tr key={ev.id}>
                     <td className="px-5 py-3">
@@ -265,7 +265,7 @@ export function UsbControlModule({
                         className={
                           ev.status.startsWith('approved')
                             ? 'text-[#10B981] dark:text-[#34D399]'
-                            : 'text-[#F97316] dark:text-[#F97316]'
+                            : 'text-[#DC2626] dark:text-[#FCA5A5]'
                         }
                       >
                         {ev.status.replace('_', ' ')}

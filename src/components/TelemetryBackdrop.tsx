@@ -148,14 +148,14 @@ export function TelemetryBackdrop({
         cy,
         baseR * 0.42,
         sweepAngle * 0.85,
-        isDark ? 'rgba(16, 185, 129, 0.075)' : 'rgba(16, 185, 129, 0.09)',
+        isDark ? 'rgba(139, 92, 246, 0.11)' : 'rgba(139, 92, 246, 0.10)',
       );
       drawOctagon(
         cx,
         cy,
         baseR * 0.68,
         -sweepAngle * 0.5,
-        isDark ? 'rgba(6, 182, 212, 0.065)' : 'rgba(6, 182, 212, 0.08)',
+        isDark ? 'rgba(99, 102, 241, 0.09)' : 'rgba(99, 102, 241, 0.08)',
         [6, 10],
       );
       drawOctagon(
@@ -163,7 +163,7 @@ export function TelemetryBackdrop({
         cy,
         baseR * 0.96,
         sweepAngle * 0.28,
-        isDark ? 'rgba(52, 211, 153, 0.045)' : 'rgba(15, 118, 110, 0.06)',
+        isDark ? 'rgba(167, 139, 250, 0.065)' : 'rgba(109, 40, 217, 0.06)',
       );
 
       // Whisper-quiet rotating sonar sweep beam
@@ -176,13 +176,13 @@ export function TelemetryBackdrop({
           0,
           hasCritical
             ? isDark
-              ? 'rgba(245, 158, 11, 0.085)'
-              : 'rgba(245, 158, 11, 0.06)'
+              ? 'rgba(239, 68, 68, 0.10)'
+              : 'rgba(239, 68, 68, 0.07)'
             : isDark
-              ? 'rgba(16, 185, 129, 0.09)'
-              : 'rgba(16, 185, 129, 0.06)',
+              ? 'rgba(139, 92, 246, 0.12)'
+              : 'rgba(139, 92, 246, 0.07)',
         );
-        beam.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        beam.addColorStop(1, hasCritical ? 'rgba(239, 68, 68, 0)' : 'rgba(139, 92, 246, 0)');
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.arc(0, 0, baseR * 0.96, -0.32, 0);
@@ -221,8 +221,8 @@ export function TelemetryBackdrop({
             ctx.lineTo(b.x, b.y);
             ctx.strokeStyle =
               a.isHub || b.isHub
-                ? `rgba(6, 182, 212, ${fade * 1.15})`
-                : `rgba(16, 185, 129, ${fade})`;
+                ? `rgba(167, 139, 250, ${fade * 1.15})`
+                : `rgba(99, 102, 241, ${fade})`;
             ctx.stroke();
             links.push([i, j]);
           }
@@ -233,8 +233,8 @@ export function TelemetryBackdrop({
       if (!prefersReduced && links.length > 0 && tick % 14 === 0 && packets.length < 12) {
         const [i, j] = links[Math.floor(Math.random() * links.length)]!;
         const palette = hasCritical
-          ? ['#34D399', '#06B6D4', '#F59E0B', '#F97316']
-          : ['#34D399', '#10B981', '#06B6D4', '#F59E0B'];
+          ? ['#A78BFA', '#6366F1', '#EF4444', '#F59E0B']
+          : ['#A78BFA', '#8B5CF6', '#6366F1', '#10B981'];
         packets.push({
           from: Math.random() > 0.5 ? i : j,
           to: Math.random() > 0.5 ? j : i,
@@ -270,8 +270,8 @@ export function TelemetryBackdrop({
           y: hub.y,
           r: 4,
           maxR: 95 + Math.random() * 75,
-          color: hasCritical && Math.random() > 0.45 ? '#F59E0B' : '#10B981',
-          alpha: isDark ? 0.24 : 0.16,
+          color: hasCritical && Math.random() > 0.45 ? '#EF4444' : '#8B5CF6',
+          alpha: isDark ? 0.28 : 0.16,
         });
       }
 
@@ -295,7 +295,7 @@ export function TelemetryBackdrop({
         if (n.isHub) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r + 4 + pulse, 0, Math.PI * 2);
-          ctx.strokeStyle = isDark ? 'rgba(52, 211, 153, 0.18)' : 'rgba(16, 185, 129, 0.15)';
+          ctx.strokeStyle = isDark ? 'rgba(167, 139, 250, 0.24)' : 'rgba(139, 92, 246, 0.16)';
           ctx.lineWidth = 0.85;
           ctx.stroke();
         }
@@ -303,11 +303,11 @@ export function TelemetryBackdrop({
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.isHub
           ? isDark
-            ? 'rgba(52, 211, 153, 0.65)'
-            : 'rgba(16, 185, 129, 0.48)'
+            ? 'rgba(167, 139, 250, 0.72)'
+            : 'rgba(139, 92, 246, 0.48)'
           : isDark
-            ? 'rgba(16, 185, 129, 0.42)'
-            : 'rgba(16, 185, 129, 0.28)';
+            ? 'rgba(139, 92, 246, 0.48)'
+            : 'rgba(99, 102, 241, 0.30)';
         ctx.fill();
       }
     };
@@ -328,15 +328,15 @@ export function TelemetryBackdrop({
       className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden no-print"
       aria-hidden="true"
     >
-      {/* 1. Deep Obsidian / Cool Pearl atmospheric base lighting (replaces flat black) */}
-      <div className="absolute inset-0 bg-[#EEF3F6] dark:bg-[#05080B] transition-colors duration-300" />
+      {/* 1. Deep Purple-Tinted Obsidian atmospheric base lighting */}
+      <div className="absolute inset-0 bg-[#F5F4FA] dark:bg-[#09080F] transition-colors duration-300" />
       <div
-        className="absolute inset-0 opacity-100 dark:opacity-100"
+        className="absolute inset-0 opacity-100"
         style={{
           backgroundImage:
             theme === 'dark'
-              ? 'radial-gradient(ellipse 65% 55% at 14% 8%, rgba(16, 185, 129, 0.13), transparent 68%), radial-gradient(ellipse 55% 50% at 88% 14%, rgba(6, 182, 212, 0.10), transparent 66%), radial-gradient(ellipse 50% 45% at 78% 92%, rgba(245, 158, 11, 0.055), transparent 68%), radial-gradient(ellipse 60% 45% at 18% 88%, rgba(16, 185, 129, 0.08), transparent 66%)'
-              : 'radial-gradient(ellipse 65% 55% at 14% 8%, rgba(16, 185, 129, 0.10), transparent 68%), radial-gradient(ellipse 55% 50% at 88% 14%, rgba(6, 182, 212, 0.08), transparent 66%), radial-gradient(ellipse 50% 45% at 78% 92%, rgba(245, 158, 11, 0.05), transparent 68%)',
+              ? 'radial-gradient(ellipse 65% 55% at 14% 8%, rgba(139, 92, 246, 0.16), transparent 68%), radial-gradient(ellipse 55% 50% at 88% 14%, rgba(99, 102, 241, 0.13), transparent 66%), radial-gradient(ellipse 50% 45% at 78% 92%, rgba(139, 92, 246, 0.08), transparent 68%), radial-gradient(ellipse 60% 45% at 18% 88%, rgba(99, 102, 241, 0.09), transparent 66%)'
+              : 'radial-gradient(ellipse 65% 55% at 14% 8%, rgba(139, 92, 246, 0.10), transparent 68%), radial-gradient(ellipse 55% 50% at 88% 14%, rgba(99, 102, 241, 0.08), transparent 66%), radial-gradient(ellipse 50% 45% at 78% 92%, rgba(167, 139, 250, 0.07), transparent 68%)',
         }}
       />
 
@@ -346,8 +346,8 @@ export function TelemetryBackdrop({
       {/* 3. Slow compositor-only drifting ambient aurora fields */}
       {enabled && (
         <>
-          <div className="absolute -top-28 -left-24 w-[46vw] h-[46vw] max-w-[680px] max-h-[680px] rounded-full bg-[#10B981]/12 dark:bg-[#10B981]/10 blur-[110px] og-aurora-drift-a" />
-          <div className="absolute -bottom-32 -right-24 w-[44vw] h-[44vw] max-w-[640px] max-h-[640px] rounded-full bg-[#06B6D4]/10 dark:bg-[#06B6D4]/9 blur-[120px] og-aurora-drift-b" />
+          <div className="absolute -top-28 -left-24 w-[46vw] h-[46vw] max-w-[680px] max-h-[680px] rounded-full bg-[#8B5CF6]/14 dark:bg-[#8B5CF6]/12 blur-[110px] og-aurora-drift-a" />
+          <div className="absolute -bottom-32 -right-24 w-[44vw] h-[44vw] max-w-[640px] max-h-[640px] rounded-full bg-[#6366F1]/12 dark:bg-[#6366F1]/11 blur-[120px] og-aurora-drift-b" />
         </>
       )}
 
@@ -355,7 +355,7 @@ export function TelemetryBackdrop({
       {enabled && <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />}
 
       {/* 5. Soft edge vignette to keep focal weight centered on dashboard cards */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(5,8,11,0.52)_100%)] opacity-0 dark:opacity-100" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(9,8,15,0.58)_100%)] opacity-0 dark:opacity-100" />
     </div>
   );
 }

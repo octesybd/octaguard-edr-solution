@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 200" width="1280" height="200" role="img" aria-label="OctaGuard Powered by Octesy — Dark Cyber-SOC Control Plane Footer">
+  <defs>
+    <linearGradient id="ftBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09080F"/>
+      <stop offset="50%" stop-color="#12101C"/>
+      <stop offset="100%" stop-color="#09080F"/>
+    </linearGradient>
+
+    <radialGradient id="ftGlowCenter" cx="50%" cy="100%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#09080F" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ftTopBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#262238" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#6366F1" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#6366F1" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#262238" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="ftWord" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+
+    <pattern id="ftGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#262238" stroke-width="0.6" stroke-opacity="0.5"/>
+    </pattern>
+
+    <clipPath id="ftClip">
+      <rect x="0" y="0" width="1280" height="200" rx="16"/>
+    </clipPath>
+
+    <style>
+      .ft-spin { transform-box: fill-box; transform-origin: center; animation: ftRot 24s linear infinite; }
+      .ft-pulse { animation: ftPulse 2.8s ease-in-out infinite; }
+      .f-sans { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      @keyframes ftRot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes ftPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#ftClip)">
+    <!-- Canvas & Grid -->
+    <rect width="1280" height="200" fill="url(#ftBg)"/>
+    <rect width="1280" height="200" fill="url(#ftGrid)"/>
+    <rect width="1280" height="200" fill="url(#ftGlowCenter)"/>
+
+    <!-- Top Glow Rail -->
+    <line x1="0" y1="1.2" x2="1280" y2="1.2" stroke="url(#ftTopBeam)" stroke-width="2"/>
+
+    <!-- Subtle Left & Right Circuit Wings -->
+    <g fill="none" stroke="#262238" stroke-width="1.2">
+      <path d="M 0 60 L 120 60 L 152 92 L 220 92"/>
+      <path d="M 0 140 L 90 140 L 118 112 L 190 112"/>
+      <path d="M 1280 60 L 1160 60 L 1128 92 L 1060 92"/>
+      <path d="M 1280 140 L 1190 140 L 1162 112 L 1090 112"/>
+    </g>
+    <g>
+      <circle cx="220" cy="92" r="3" fill="#8B5CF6" class="ft-pulse"/>
+      <circle cx="190" cy="112" r="2.5" fill="#6366F1"/>
+      <circle cx="1060" cy="92" r="3" fill="#8B5CF6" class="ft-pulse"/>
+      <circle cx="1090" cy="112" r="2.5" fill="#6366F1"/>
+    </g>
+
+    <!-- HUD Corner Brackets -->
+    <g stroke="#8B5CF6" stroke-width="1.5" stroke-opacity="0.55" fill="none">
+      <path d="M 16 32 L 16 16 L 32 16"/>
+      <path d="M 1248 16 L 1264 16 L 1264 32"/>
+      <path d="M 16 168 L 16 184 L 32 184"/>
+      <path d="M 1248 184 L 1264 184 L 1264 168"/>
+    </g>
+
+    <!-- Center Emblem & Brand -->
+    <g transform="translate(640, 62)">
+      <!-- Subtle mini rotating octagon ring -->
+      <g class="ft-spin">
+        <polygon points="-22,0 -15,-15 0,-22 15,-15 22,0 15,15 0,22 -15,15" fill="none" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="6 4"/>
+      </g>
+      <polygon points="-11,0 -8,-8 0,-11 8,-8 11,0 8,8 0,11 -8,8" fill="#09080F" stroke="#A78BFA" stroke-width="1.5"/>
+      <polygon points="0,-5 4,0 0,5 -4,0" fill="#F3F2F8" class="ft-pulse"/>
+    </g>
+
+    <text x="640" y="109" text-anchor="middle" fill="#F3F2F8" font-size="26" font-weight="800" letter-spacing="-0.6" class="f-sans">
+      Octa<tspan fill="url(#ftWord)">Guard</tspan>
+    </text>
+    <text x="640" y="129" text-anchor="middle" fill="#A78BFA" font-size="10.5" font-weight="600" letter-spacing="3.2" class="f-mono">
+      ENGINEERED BY OCTESY SECURITY  ·  COMMAND CONSOLE v3.0.0
+    </text>
+
+    <!-- Security Telemetry Ribbon -->
+    <line x1="250" y1="149" x2="1030" y2="149" stroke="#262238" stroke-width="1"/>
+    <g transform="translate(640, 172)" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="600">
+      <text x="-310" y="0" fill="#948FA8">ZERO-TRUST EDR</text>
+      <text x="-220" y="0" fill="#262238">·</text>
+      <text x="-132" y="0" fill="#A78BFA">HMAC-SHA256</text>
+      <text x="-44" y="0" fill="#262238">·</text>
+      <text x="46" y="0" fill="#818CF8">SHA-256 LEDGER</text>
+      <text x="142" y="0" fill="#262238">·</text>
+      <text x="230" y="0" fill="#948FA8">POSTGRES / SQLITE</text>
+      <text x="318" y="0" fill="#262238">·</text>
+      <circle cx="342" cy="-3.5" r="3" fill="#10B981"/>
+      <circle cx="356" cy="-3.5" r="3" fill="#F59E0B"/>
+      <circle cx="370" cy="-3.5" r="3" fill="#EF4444"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1278.5" height="198.5" rx="16" fill="none" stroke="#262238" stroke-width="1.5"/>
+</svg>

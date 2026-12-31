@@ -83,11 +83,11 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Endpoint selector rail */}
-        <aside className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] overflow-hidden">
-          <div className="px-4 py-3.5 border-b border-slate-200 dark:border-[#232B35] text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <aside className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] overflow-hidden">
+          <div className="px-4 py-3.5 border-b border-slate-200 dark:border-[#262238] text-xs font-semibold text-slate-700 dark:text-slate-300">
             Select Target Endpoint
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-[#232B35] max-h-[520px] overflow-y-auto">
+          <div className="divide-y divide-slate-100 dark:divide-[#262238] max-h-[520px] overflow-y-auto">
             {endpoints.map((ep) => {
               const active = endpoint?.id === ep.id;
               return (
@@ -96,11 +96,11 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   type="button"
                   onClick={() => setSelectedId(ep.id)}
                   className={`w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                    active ? 'bg-[#10B981]/10' : 'hover:bg-slate-50 dark:hover:bg-slate-800/35'
+                    active ? 'bg-[#8B5CF6]/12' : 'hover:bg-slate-50 dark:hover:bg-slate-800/35'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Laptop className={`w-4 h-4 shrink-0 ${active ? 'text-[#10B981]' : 'text-slate-400'}`} />
+                    <Laptop className={`w-4 h-4 shrink-0 ${active ? 'text-[#8B5CF6] dark:text-[#A78BFA]' : 'text-slate-400'}`} />
                     <div className="min-w-0">
                       <div className="font-mono text-xs font-semibold text-slate-900 dark:text-white truncate">
                         {ep.hostname}
@@ -113,9 +113,9 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   <span
                     className={`text-[11px] font-medium capitalize shrink-0 ${
                       ep.status === 'isolated'
-                        ? 'text-[#F97316]'
+                        ? 'text-[#D97706] dark:text-[#F59E0B]'
                         : ep.status === 'online'
-                          ? 'text-[#10B981] dark:text-[#34D399]'
+                          ? 'text-[#10B981]'
                           : 'text-slate-400'
                     }`}
                   >
@@ -131,8 +131,8 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
         <section className="lg:col-span-8 space-y-5">
           {endpoint ? (
             <>
-              <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-5 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#232B35]">
+              <div className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-5 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#262238]">
                   <div>
                     <h2 className="font-mono text-lg font-bold text-slate-900 dark:text-white">
                       {endpoint.hostname}
@@ -145,7 +145,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                     </p>
                   </div>
                   {endpoint.status === 'isolated' && (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F97316] dark:text-[#F97316]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DC2626] dark:text-[#FCA5A5]">
                       <WifiOff className="w-4 h-4" />
                       <span>Network Isolated</span>
                     </span>
@@ -169,7 +169,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                       value={warningMsg}
                       onChange={(e) => setWarningMsg(e.target.value)}
                       maxLength={180}
-                      className="w-full rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
+                      className="w-full rounded-lg border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
                     />
                   </div>
                   <div>
@@ -182,7 +182,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                       max={300}
                       value={countdownSec}
                       onChange={(e) => setCountdownSec(Number(e.target.value) || 30)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-3 py-2 font-mono text-xs text-slate-900 dark:text-slate-100 tabular-nums"
+                      className="w-full rounded-lg border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-3 py-2 font-mono text-xs text-slate-900 dark:text-slate-100 tabular-nums"
                     />
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   <button
                     type="button"
                     onClick={() => setConfirmAction({ kind: 'lock' })}
-                    className="p-4 rounded-xl border border-slate-200 dark:border-[#232B35] hover:border-[#10B981]/50 text-left transition-colors cursor-pointer"
+                    className="p-4 rounded-xl border border-slate-200 dark:border-[#262238] hover:border-[#8B5CF6]/50 text-left transition-colors cursor-pointer"
                   >
                     <Lock className="w-4 h-4 text-[#10B981] mb-2" />
                     <div className="text-xs font-semibold text-slate-900 dark:text-white">Instant Lock Screen</div>
@@ -202,7 +202,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   <button
                     type="button"
                     onClick={() => setConfirmAction({ kind: 'restart', force: false })}
-                    className="p-4 rounded-xl border border-slate-200 dark:border-[#232B35] hover:border-[#F59E0B]/50 text-left transition-colors cursor-pointer"
+                    className="p-4 rounded-xl border border-slate-200 dark:border-[#262238] hover:border-[#F59E0B]/50 text-left transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4 text-[#F59E0B] mb-2" />
                     <div className="text-xs font-semibold text-slate-900 dark:text-white">Remote Restart</div>
@@ -212,9 +212,9 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   <button
                     type="button"
                     onClick={() => setConfirmAction({ kind: 'shutdown', force: false })}
-                    className="p-4 rounded-xl border border-[#F97316]/30 hover:border-[#F97316]/60 text-left transition-colors cursor-pointer"
+                    className="p-4 rounded-xl border border-[#EF4444]/30 hover:border-[#EF4444]/60 text-left transition-colors cursor-pointer"
                   >
-                    <Power className="w-4 h-4 text-[#F97316] mb-2" />
+                    <Power className="w-4 h-4 text-[#FCA5A5] mb-2" />
                     <div className="text-xs font-semibold text-slate-900 dark:text-white">Remote Shutdown</div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Graceful or forced power-off</div>
                   </button>
@@ -223,7 +223,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                     <button
                       type="button"
                       onClick={() => setConfirmAction({ kind: 'unisolate' })}
-                      className="p-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#10B981]/15 text-left transition-colors cursor-pointer sm:col-span-2 xl:col-span-3"
+                      className="p-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 hover:bg-[#8B5CF6]/15 text-left transition-colors cursor-pointer sm:col-span-2 xl:col-span-3"
                     >
                       <ShieldCheck className="w-4 h-4 text-[#10B981] mb-1.5" />
                       <div className="text-xs font-semibold text-[#10B981] dark:text-[#34D399]">Release from Quarantine</div>
@@ -235,10 +235,10 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                     <button
                       type="button"
                       onClick={() => setConfirmAction({ kind: 'isolate' })}
-                      className="p-4 rounded-xl border border-[#F97316]/40 bg-[#F97316]/5 hover:bg-[#F97316]/10 text-left transition-colors cursor-pointer sm:col-span-2 xl:col-span-3"
+                      className="p-4 rounded-xl border border-[#EF4444]/40 bg-[#450A0A]/75 hover:bg-[#450A0A]/90 text-left transition-colors cursor-pointer sm:col-span-2 xl:col-span-3"
                     >
-                      <ShieldAlert className="w-4 h-4 text-[#F97316] mb-1.5" />
-                      <div className="text-xs font-semibold text-[#F97316] dark:text-[#F97316]">Network Isolate / Quarantine</div>
+                      <ShieldAlert className="w-4 h-4 text-[#FCA5A5] mb-1.5" />
+                      <div className="text-xs font-semibold text-[#DC2626] dark:text-[#FCA5A5]">Network Isolate / Quarantine</div>
                       <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                         Drops all LAN/Internet traffic except the OctaGuard WebSocket control channel to halt ransomware spread.
                       </div>
@@ -248,7 +248,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
 
                 {/* Live HMAC receipt */}
                 {lastSigned && (
-                  <div className="rounded-lg border border-[#10B981]/30 bg-[#0B0E11] p-3.5 text-[11px] font-mono text-slate-300 space-y-1">
+                  <div className="rounded-lg border border-[#10B981]/30 bg-[#09080F] p-3.5 text-[11px] font-mono text-slate-300 space-y-1">
                     <div className="text-[#34D399] font-semibold inline-flex items-center gap-1.5">
                       <Terminal className="w-3.5 h-3.5" />
                       <span>Last Dispatched Signed Command ({lastSigned.algorithm})</span>
@@ -260,20 +260,20 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
               </div>
 
               {/* Remote Process Termination */}
-              <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-slate-200 dark:border-[#232B35]">
+              <div className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-slate-200 dark:border-[#262238]">
                   <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
                     Live Processes on {endpoint.hostname}
                   </h3>
                 </div>
-                <div className="divide-y divide-slate-100 dark:divide-[#232B35]">
+                <div className="divide-y divide-slate-100 dark:divide-[#262238]">
                   {endpoint.processes.map((proc) => (
                     <div key={proc.pid} className="px-5 py-3 flex items-center justify-between gap-3 text-xs">
                       <div>
                         <div className="font-mono font-semibold text-slate-900 dark:text-white">
                           {proc.name}{' '}
                           {proc.suspicious && (
-                            <span className="font-sans text-[11px] font-medium text-[#F97316] ml-1">Suspicious</span>
+                            <span className="font-sans text-[11px] font-medium text-[#FCA5A5] ml-1">Suspicious</span>
                           )}
                         </div>
                         <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -283,7 +283,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                       <button
                         type="button"
                         onClick={() => setConfirmAction({ kind: 'kill_process', pid: proc.pid, procName: proc.name })}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#F97316]/30 text-[#F97316] dark:text-[#F97316] hover:bg-[#F97316]/10 text-[11px] font-medium cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#EF4444]/30 text-[#DC2626] dark:text-[#FCA5A5] hover:bg-[#FEE2E2] dark:hover:bg-[#450A0A]/90 text-[11px] font-medium cursor-pointer"
                       >
                         <Trash2 className="w-3 h-3" />
                         <span>Terminate PID</span>
@@ -299,7 +299,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
               </div>
             </>
           ) : (
-            <div className="rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-8 text-center text-sm text-slate-500">
+            <div className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-8 text-center text-sm text-slate-500">
               No endpoints available in this organization.
             </div>
           )}
@@ -309,7 +309,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
       {/* Confirmation Safeguard Modal */}
       {confirmAction && endpoint && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-6 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-6 space-y-4 shadow-2xl">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
               <div>
@@ -334,7 +334,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   type="checkbox"
                   checked={confirmAction.force}
                   onChange={(e) => setConfirmAction({ ...confirmAction, force: e.target.checked })}
-                  className="accent-[#F97316]"
+                  className="accent-[#EF4444]"
                 />
                 <span>Force close unsaved applications</span>
               </label>
@@ -344,7 +344,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
               <button
                 type="button"
                 onClick={() => setConfirmAction(null)}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#232B35] text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#262238] text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Cancel
               </button>
@@ -352,7 +352,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                 type="button"
                 disabled={executing}
                 onClick={executeAction}
-                className="px-4 py-2 rounded-lg bg-[#F97316] text-white text-xs font-semibold hover:bg-[#F97316] disabled:opacity-60 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#EF4444] text-white text-xs font-semibold hover:bg-[#EF4444] disabled:opacity-60 cursor-pointer"
               >
                 {executing ? 'Signing & Sending...' : 'Sign & Execute'}
               </button>

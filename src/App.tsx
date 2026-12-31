@@ -206,15 +206,15 @@ function UsersSettingsModule({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F3F4F6]">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F3F2F8]">
             Users, Access Control &amp; Settings
           </h1>
-          <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
             Provision operators with custom IDs, strict passwords, menu permissions, active/inactive status &amp; full activity monitoring
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#14191F] border border-slate-200 dark:border-[#232B35] w-fit max-w-full">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#12101C] border border-slate-200 dark:border-[#262238] w-fit max-w-full">
           {tabs.map((t) => {
             const Icon = t.icon;
             const active = tab === t.id;
@@ -225,11 +225,11 @@ function UsersSettingsModule({
                 onClick={() => setTab(t.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                   active
-                    ? 'bg-white dark:bg-[#0B0E11] text-slate-900 dark:text-[#F3F4F6] shadow-sm'
-                    : 'text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6]'
+                    ? 'bg-white dark:bg-[#09080F] text-slate-900 dark:text-[#F3F2F8] shadow-sm'
+                    : 'text-slate-600 dark:text-[#948FA8] hover:text-slate-900 dark:hover:text-[#F3F2F8]'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 text-[#10B981]" />
+                <Icon className="w-3.5 h-3.5 text-[#A78BFA]" />
                 <span>{t.label}</span>
               </button>
             );
@@ -265,21 +265,21 @@ function UsersSettingsModule({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <form
             onSubmit={handleSavePolicy}
-            className="xl:col-span-7 rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-6 space-y-5"
+            className="xl:col-span-7 rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-6 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F4F6]">
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F2F8]">
                   Organization Policy &amp; Branding
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-0.5">
-                  Editing defaults for <span className="font-semibold text-[#10B981]">{policyOrg?.name ?? 'Workspace'}</span>
+                <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-0.5">
+                  Editing defaults for <span className="font-semibold text-[#8B5CF6] dark:text-[#A78BFA]">{policyOrg?.name ?? 'Workspace'}</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('audit')}
-                className="inline-flex items-center gap-1 text-[11px] font-mono text-[#10B981] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8B5CF6] dark:text-[#A78BFA] hover:underline cursor-pointer"
               >
                 Reports &amp; Automation <ArrowRight className="w-3 h-3" />
               </button>
@@ -287,7 +287,7 @@ function UsersSettingsModule({
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-medium text-slate-700 dark:text-[#F3F4F6] mb-1.5">
+                <label className="block font-medium text-slate-700 dark:text-[#F3F2F8] mb-1.5">
                   White-Label Console Name
                 </label>
                 <input
@@ -295,19 +295,19 @@ function UsersSettingsModule({
                   disabled={!canEditPolicy}
                   value={whiteLabel}
                   onChange={(e) => setWhiteLabel(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F3F4F6] disabled:opacity-60"
+                  className="w-full rounded-lg border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F3F2F8] disabled:opacity-60"
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 dark:text-[#F3F4F6] mb-1.5">
+                <label className="block font-medium text-slate-700 dark:text-[#F3F2F8] mb-1.5">
                   Default USB Quarantine Policy
                 </label>
                 <select
                   disabled={!canEditPolicy}
                   value={usbDefault}
                   onChange={(e) => setUsbDefault(e.target.value as 'block_all' | 'audit_only')}
-                  className="w-full rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F3F4F6] disabled:opacity-60"
+                  className="w-full rounded-lg border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F3F2F8] disabled:opacity-60"
                 >
                   <option value="block_all">Block All by Default (Zero-Trust)</option>
                   <option value="audit_only">Audit Only (Alert Without Holding)</option>
@@ -315,7 +315,7 @@ function UsersSettingsModule({
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 dark:text-[#F3F4F6] mb-1.5">
+                <label className="block font-medium text-slate-700 dark:text-[#F3F2F8] mb-1.5">
                   Accent Palette
                 </label>
                 <div className="flex gap-2">
@@ -327,8 +327,8 @@ function UsersSettingsModule({
                       onClick={() => setAccent(c)}
                       className={`px-3.5 py-2 rounded-lg border capitalize cursor-pointer disabled:opacity-60 ${
                         accent === c
-                          ? 'border-[#10B981] bg-[#10B981]/15 text-[#10B981] dark:text-[#34D399] font-semibold'
-                          : 'border-slate-200 dark:border-[#232B35] text-slate-600 dark:text-[#9CA3AF]'
+                          ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#A78BFA] font-semibold'
+                          : 'border-slate-200 dark:border-[#262238] text-slate-600 dark:text-[#948FA8]'
                       }`}
                     >
                       {c}
@@ -337,13 +337,13 @@ function UsersSettingsModule({
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-slate-700 dark:text-[#F3F4F6] cursor-pointer pt-1">
+              <label className="inline-flex items-center gap-2 text-slate-700 dark:text-[#F3F2F8] cursor-pointer pt-1">
                 <input
                   type="checkbox"
                   disabled={!canEditPolicy}
                   checked={autoIsolate}
                   onChange={(e) => setAutoIsolate(e.target.checked)}
-                  className="accent-[#10B981]"
+                  className="accent-[#8B5CF6]"
                 />
                 <span>Automatically isolate endpoints on critical ransomware alert</span>
               </label>
@@ -353,7 +353,7 @@ function UsersSettingsModule({
               <button
                 type="submit"
                 disabled={savingPolicy}
-                className="px-5 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] text-xs font-semibold disabled:opacity-60 cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
               >
                 {savingPolicy ? 'Saving...' : 'Save Workspace Settings'}
               </button>
@@ -364,12 +364,12 @@ function UsersSettingsModule({
             )}
 
             {canManageUsers && (
-              <div className="pt-3 border-t border-slate-200 dark:border-[#232B35] text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+              <div className="pt-3 border-t border-slate-200 dark:border-[#262238] text-[11px] text-slate-500 dark:text-[#948FA8]">
                 All settings updates, report downloads, operator logins, password resets, and RBAC changes are logged automatically in the{' '}
                 <button
                   type="button"
                   onClick={() => setTab('activity')}
-                  className="text-[#10B981] hover:underline font-medium cursor-pointer"
+                  className="text-[#8B5CF6] dark:text-[#A78BFA] hover:underline font-medium cursor-pointer"
                 >
                   Activity Monitor
                 </button>
@@ -378,14 +378,14 @@ function UsersSettingsModule({
             )}
           </form>
 
-          <section className="xl:col-span-5 rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] p-6 space-y-4">
+          <section className="xl:col-span-5 rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <Type className="w-4 h-4 text-[#10B981]" />
-              <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F4F6]">
+              <Type className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />
+              <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F2F8]">
                 Interface Typography Vibe
               </h2>
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">
+            <p className="text-xs text-slate-500 dark:text-[#948FA8]">
               Choose your preferred open-source font pair with crisp tabular numbers and readable audit logs.
             </p>
             <div className="space-y-2.5">
@@ -398,18 +398,18 @@ function UsersSettingsModule({
                     onClick={() => onChangeFontVibe(v.id)}
                     className={`w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                       active
-                        ? 'border-[#10B981] bg-[#10B981]/10'
-                        : 'border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11] hover:border-[#34D399]/60'
+                        ? 'border-[#8B5CF6] bg-[#8B5CF6]/12 shadow-[0_0_20px_rgba(139,92,246,0.12)]'
+                        : 'border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] hover:border-[#A78BFA]/60'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+                      <span className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
                         {v.title}
                       </span>
-                      {active && <CheckCircle2 className="w-4 h-4 text-[#10B981]" />}
+                      {active && <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />}
                     </div>
-                    <div className="font-mono text-[11px] text-[#34D399] mt-0.5">{v.stack}</div>
-                    <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF] mt-1">{v.desc}</p>
+                    <div className="font-mono text-[11px] text-[#8B5CF6] dark:text-[#A78BFA] mt-0.5">{v.stack}</div>
+                    <p className="text-[11px] text-slate-500 dark:text-[#948FA8] mt-1">{v.desc}</p>
                   </button>
                 );
               })}
@@ -442,11 +442,11 @@ const ThreatDefenseView = lazy(() =>
 function ModuleSkeleton() {
   return (
     <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading module">
-      <div className="h-24 rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/60 dark:bg-[#11161C]/70" />
+      <div className="h-24 rounded-2xl border border-slate-200 dark:border-[#262238] bg-white/60 dark:bg-[#12101C]/70" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="h-40 rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/60 dark:bg-[#11161C]/70" />
-        <div className="h-40 rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/60 dark:bg-[#11161C]/70" />
-        <div className="h-40 rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/60 dark:bg-[#11161C]/70" />
+        <div className="h-40 rounded-2xl border border-slate-200 dark:border-[#262238] bg-white/60 dark:bg-[#12101C]/70" />
+        <div className="h-40 rounded-2xl border border-slate-200 dark:border-[#262238] bg-white/60 dark:bg-[#12101C]/70" />
+        <div className="h-40 rounded-2xl border border-slate-200 dark:border-[#262238] bg-white/60 dark:bg-[#12101C]/70" />
       </div>
     </div>
   );
@@ -1007,13 +1007,13 @@ export default function App() {
 
   return (
     /* PURE FULL-VIEWPORT CANVAS — NO SIDEBAR, NO TOP BAR */
-    <div className="min-h-screen w-full text-slate-900 dark:text-[#F3F4F6] relative isolate">
+    <div className="min-h-screen w-full text-slate-900 dark:text-[#F3F2F8] relative isolate">
       {/* Subtle deep-obsidian EDR telemetry backdrop with live radar sweep */}
       <TelemetryBackdrop theme={theme} enabled={bgFxEnabled} criticalCount={criticalSocCount} />
       {/* Subtle floating corner context pills (NOT a full bar) */}
       <div className="fixed top-4 left-4 right-4 z-30 flex items-center justify-between gap-3 pointer-events-none no-print">
         <div className="pointer-events-auto inline-flex items-center gap-2 max-w-[78vw]">
-          <div className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full border border-slate-200/80 dark:border-[#232B35] bg-white/80 dark:bg-[#14191F]/80 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/35 min-w-0">
+          <div className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full border border-slate-200/80 dark:border-[#262238] bg-white/80 dark:bg-[#12101C]/80 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/35 min-w-0">
             <button
               type="button"
               onClick={() => setLauncherOpen(true)}
@@ -1021,12 +1021,12 @@ export default function App() {
               title="Open Module Matrix (Ctrl/⌘+G)"
             >
               <OctaGuardIcon size={24} />
-              <span className="font-display text-xs font-extrabold tracking-tight text-slate-900 dark:text-[#F3F4F6]">
-                Octa<span className="text-[#10B981]">Guard</span>
+              <span className="font-display text-xs font-extrabold tracking-tight text-slate-900 dark:text-[#F3F2F8]">
+                Octa<span className="text-[#8B5CF6] dark:text-[#A78BFA]">Guard</span>
               </span>
             </button>
-            <span className="w-px h-3.5 bg-slate-200 dark:bg-[#232B35] shrink-0" />
-            <span className="font-mono text-[11px] font-medium text-[#34D399] truncate">
+            <span className="w-px h-3.5 bg-slate-200 dark:bg-[#262238] shrink-0" />
+            <span className="font-mono text-[11px] font-medium text-[#7C3AED] dark:text-[#A78BFA] truncate">
               {activeMeta.label}
             </span>
             <select
@@ -1034,7 +1034,7 @@ export default function App() {
               onChange={(e) => setActiveOrgId(e.target.value)}
               disabled={user.role !== 'super_admin'}
               aria-label="Organization Switcher"
-              className="hidden sm:block ml-1 rounded-full border border-slate-200 dark:border-[#232B35] bg-slate-50/90 dark:bg-[#0B0E11]/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-800 dark:text-[#F3F4F6] max-w-[160px] truncate disabled:opacity-75 cursor-pointer"
+              className="hidden sm:block ml-1 rounded-full border border-slate-200 dark:border-[#262238] bg-slate-50/90 dark:bg-[#09080F]/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-800 dark:text-[#F3F2F8] max-w-[160px] truncate disabled:opacity-75 cursor-pointer"
             >
               {user.role === 'super_admin' && <option value="all">All Orgs</option>}
               {organizations.map((org) => (
@@ -1060,17 +1060,17 @@ export default function App() {
             aria-label={`${criticalSocCount} active critical SOC incidents`}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/35 font-mono text-[10.5px] font-bold tabular-nums transition-transform hover:scale-105 cursor-pointer shrink-0 ${
               criticalSocCount > 0
-                ? 'border-[#F97316]/55 bg-[#F97316]/14 text-[#EA580C] dark:text-[#F97316]'
-                : 'border-[#10B981]/40 bg-[#10B981]/12 text-[#059669] dark:text-[#34D399]'
+                ? 'border-[#EF4444]/55 bg-[#EF4444]/14 text-[#DC2626] dark:text-[#FCA5A5]'
+                : 'border-[#10B981]/50 bg-[#022C22]/85 text-[#10B981]'
             }`}
           >
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
               {criticalSocCount > 0 && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-80" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EF4444] opacity-80" />
               )}
               <span
                 className={`relative inline-flex rounded-full h-2 w-2 ${
-                  criticalSocCount > 0 ? 'bg-[#F97316]' : 'bg-[#10B981]'
+                  criticalSocCount > 0 ? 'bg-[#EF4444]' : 'bg-[#10B981]'
                 }`}
               />
             </span>
@@ -1081,21 +1081,21 @@ export default function App() {
           </button>
         </div>
 
-        <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200/80 dark:border-[#232B35] bg-white/80 dark:bg-[#14191F]/80 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/35 shrink-0">
+        <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200/80 dark:border-[#262238] bg-white/80 dark:bg-[#12101C]/80 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/35 shrink-0">
           <span
             className={`w-1.5 h-1.5 rounded-full ${wsConnected ? 'bg-[#10B981] animate-pulse' : 'bg-[#F59E0B]'}`}
             aria-hidden="true"
           />
-          <span className="font-mono text-[10.5px] font-semibold text-slate-600 dark:text-[#9CA3AF]">
+          <span className="font-mono text-[10.5px] font-semibold text-slate-600 dark:text-[#948FA8]">
             {wsConnected ? 'LIVE' : 'SYNC'}
           </span>
-          <span className="hidden md:inline w-px h-3 bg-slate-200 dark:bg-[#232B35]" />
-          <span className="hidden md:inline text-[11px] font-medium text-slate-800 dark:text-[#F3F4F6] truncate max-w-[140px]">
+          <span className="hidden md:inline w-px h-3 bg-slate-200 dark:bg-[#262238]" />
+          <span className="hidden md:inline text-[11px] font-medium text-slate-800 dark:text-[#F3F2F8] truncate max-w-[140px]">
             {user.name}
           </span>
           {(canAccessView('users') || hasPermission(user.role, 'manage_users')) && (
             <>
-              <span className="w-px h-3 bg-slate-200 dark:bg-[#232B35]" />
+              <span className="w-px h-3 bg-slate-200 dark:bg-[#262238]" />
               <button
                 type="button"
                 onClick={() => {
@@ -1107,23 +1107,23 @@ export default function App() {
                 aria-label="Open Users and Settings"
                 className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold transition-colors cursor-pointer ${
                   activeView === 'users'
-                    ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
-                    : 'text-slate-700 dark:text-[#F3F4F6] hover:bg-[#10B981]/15 hover:text-[#10B981] dark:hover:text-[#34D399]'
+                    ? 'bg-[#8B5CF6]/20 text-[#7C3AED] dark:text-[#A78BFA]'
+                    : 'text-slate-700 dark:text-[#F3F2F8] hover:bg-[#8B5CF6]/15 hover:text-[#8B5CF6] dark:hover:text-[#A78BFA]'
                 }`}
               >
-                <Users className="w-3 h-3 text-[#10B981]" />
+                <Users className="w-3 h-3 text-[#8B5CF6] dark:text-[#A78BFA]" />
                 <span className="hidden lg:inline">Users &amp; Settings</span>
               </button>
             </>
           )}
           <PWAInstallButton compact />
-          <span className="w-px h-3 bg-slate-200 dark:bg-[#232B35]" />
+          <span className="w-px h-3 bg-slate-200 dark:bg-[#262238]" />
           <button
             type="button"
             onClick={() => setAboutOpen(true)}
             title={`About OctaGuard v${APP_VERSION}`}
             aria-label={`About OctaGuard v${APP_VERSION}`}
-            className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#10B981] dark:text-[#34D399] hover:opacity-80 cursor-pointer tabular-nums"
+            className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#7C3AED] dark:text-[#A78BFA] hover:opacity-80 cursor-pointer tabular-nums"
           >
             <Info className="w-3 h-3" />
             <span className="hidden sm:inline">v{APP_VERSION}</span>
@@ -1143,10 +1143,10 @@ export default function App() {
           >
             {!canAccessView(activeView) ? (
               <div className="rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-8 text-center space-y-2">
-                <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F4F6]">
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F2F8]">
                   Module Access Restricted
                 </h2>
-                <p className="text-xs text-slate-600 dark:text-[#9CA3AF]">
+                <p className="text-xs text-slate-600 dark:text-[#948FA8]">
                   Your administrator has not enabled this menu for your account. Contact an Admin to update your RBAC menu permissions.
                 </p>
               </div>
@@ -1291,11 +1291,11 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
 
-        <footer className="mt-10 pt-4 border-t border-slate-200/70 dark:border-[#232B35]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#9CA3AF] no-print">
+        <footer className="mt-10 pt-4 border-t border-slate-200/70 dark:border-[#262238]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#948FA8] no-print">
           <button
             type="button"
             onClick={() => setAboutOpen(true)}
-            className="hover:text-[#34D399] transition-colors cursor-pointer"
+            className="hover:text-[#A78BFA] transition-colors cursor-pointer"
           >
             © {new Date().getFullYear()} Octesy · OctaGuard End Point Security · <span className="font-mono">v{APP_VERSION}</span>
           </button>
@@ -1349,26 +1349,26 @@ export default function App() {
             initial={{ opacity: 0, y: 12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            className="mb-3 ml-auto w-96 max-w-[92vw] rounded-2xl border border-slate-200 dark:border-[#232B35] bg-white/95 dark:bg-[#14191F]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
+            className="mb-3 ml-auto w-96 max-w-[92vw] rounded-2xl border border-slate-200 dark:border-[#262238] bg-white/95 dark:bg-[#12101C]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
           >
-            <div className="px-4 py-3 border-b border-slate-200 dark:border-[#232B35] flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-[#262238] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                <span className="text-xs font-semibold text-slate-900 dark:text-[#F3F4F6]">Live Notification Center</span>
+                <span className="text-xs font-semibold text-slate-900 dark:text-[#F3F2F8]">Live Notification Center</span>
               </div>
-              <button type="button" onClick={() => setNotifOpen(false)} className="text-[#9CA3AF] hover:text-[#F3F4F6] cursor-pointer">
+              <button type="button" onClick={() => setNotifOpen(false)} className="text-[#948FA8] hover:text-[#F3F2F8] cursor-pointer">
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 border-b border-slate-200 dark:border-[#232B35] text-xs">
+            <div className="grid grid-cols-2 border-b border-slate-200 dark:border-[#262238] text-xs">
               <button
                 type="button"
                 onClick={() => setNotifTab('alerts')}
                 className={`py-2 font-medium cursor-pointer transition-colors ${
                   notifTab === 'alerts'
-                    ? 'text-[#10B981] border-b-2 border-[#10B981] bg-[#10B981]/5'
-                    : 'text-slate-500 dark:text-[#9CA3AF]'
+                    ? 'text-[#A78BFA] border-b-2 border-[#8B5CF6] bg-[#8B5CF6]/10'
+                    : 'text-slate-500 dark:text-[#948FA8]'
                 }`}
               >
                 SOC Alerts ({visibleTelemetry.length})
@@ -1379,41 +1379,41 @@ export default function App() {
                 className={`py-2 font-medium cursor-pointer transition-colors ${
                   notifTab === 'messages'
                     ? 'text-[#F59E0B] border-b-2 border-[#F59E0B] bg-[#F59E0B]/5'
-                    : 'text-slate-500 dark:text-[#9CA3AF]'
+                    : 'text-slate-500 dark:text-[#948FA8]'
                 }`}
               >
                 Admin Warnings ({visibleMessages.length})
               </button>
             </div>
 
-            <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-[#232B35]/70">
+            <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-[#262238]/70">
               {notifTab === 'alerts' ? (
                 visibleTelemetry.slice(0, 10).map((ev) => (
                   <div key={ev.id} className="px-4 py-3 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`font-mono text-[10.5px] font-semibold ${ev.severity === 'critical' ? 'text-[#F97316]' : ev.severity === 'high' ? 'text-[#F59E0B]' : 'text-[#10B981]'}`}>
+                      <span className={`font-mono text-[10.5px] font-semibold ${ev.severity === 'critical' ? 'text-[#FCA5A5]' : ev.severity === 'high' ? 'text-[#F59E0B]' : 'text-[#10B981]'}`}>
                         [{ev.tag}]
                       </span>
                       <span className="font-mono text-[10px] text-slate-400 tabular-nums">
                         {new Date(ev.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
-                    <div className="text-slate-700 dark:text-[#F3F4F6] mt-0.5 leading-snug">{ev.message}</div>
+                    <div className="text-slate-700 dark:text-[#F3F2F8] mt-0.5 leading-snug">{ev.message}</div>
                   </div>
                 ))
               ) : (
                 visibleMessages.map((m) => (
                   <div key={m.id} className="px-4 py-3 text-xs space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`font-mono text-[10.5px] font-bold uppercase ${m.severity === 'critical' ? 'text-[#F97316]' : m.severity === 'warning' ? 'text-[#F59E0B]' : 'text-[#10B981]'}`}>
+                      <span className={`font-mono text-[10.5px] font-bold uppercase ${m.severity === 'critical' ? 'text-[#FCA5A5]' : m.severity === 'warning' ? 'text-[#F59E0B]' : 'text-[#10B981]'}`}>
                         {m.severity} · {m.targetHostname ?? 'All Org Users'}
                       </span>
                       <span className="font-mono text-[10px] text-slate-400 tabular-nums">
                         {new Date(m.sentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
-                    <div className="font-semibold text-slate-900 dark:text-[#F3F4F6]">{m.title}</div>
-                    <div className="text-slate-600 dark:text-[#9CA3AF] leading-snug">{m.message}</div>
+                    <div className="font-semibold text-slate-900 dark:text-[#F3F2F8]">{m.title}</div>
+                    <div className="text-slate-600 dark:text-[#948FA8] leading-snug">{m.message}</div>
                     <div className="font-mono text-[10px] text-slate-400">From: {m.sentBy}</div>
                   </div>
                 ))
@@ -1421,7 +1421,7 @@ export default function App() {
             </div>
 
             {canManage && (
-              <div className="p-3 border-t border-slate-200 dark:border-[#232B35] bg-slate-50 dark:bg-[#0B0E11]/70">
+              <div className="p-3 border-t border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F]/70">
                 <button
                   type="button"
                   onClick={() => {
@@ -1429,7 +1429,7 @@ export default function App() {
                     setWarningTargetEpId(null);
                     setWarningOpen(true);
                   }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#F97316] hover:bg-[#FB923C] text-[#0B0E11] text-xs font-semibold cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#EF4444] hover:bg-[#DC2626] text-white text-xs font-semibold cursor-pointer"
                 >
                   <BellRing className="w-3.5 h-3.5" />
                   <span>Send Warning Message to User</span>
@@ -1541,10 +1541,10 @@ export default function App() {
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               className={`rounded-xl border px-4 py-3 text-xs shadow-2xl flex items-start justify-between gap-2 backdrop-blur-xl ${
                 t.tone === 'danger'
-                  ? 'border-[#F97316]/60 bg-white/95 dark:bg-[#14191F]/95 text-[#F97316]'
+                  ? 'border-[#EF4444]/60 bg-white/95 dark:bg-[#12101C]/95 text-[#FCA5A5]'
                   : t.tone === 'warning'
-                    ? 'border-[#F59E0B]/60 bg-white/95 dark:bg-[#14191F]/95 text-[#F59E0B]'
-                    : 'border-[#10B981]/50 bg-white/95 dark:bg-[#14191F]/95 text-slate-900 dark:text-[#F3F4F6]'
+                    ? 'border-[#F59E0B]/60 bg-white/95 dark:bg-[#12101C]/95 text-[#F59E0B]'
+                    : 'border-[#8B5CF6]/55 bg-white/95 dark:bg-[#12101C]/95 text-slate-900 dark:text-[#F3F2F8]'
               }`}
             >
               <div className="leading-relaxed min-w-0">
@@ -1554,7 +1554,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
-                className="text-[#9CA3AF] hover:text-[#F3F4F6] cursor-pointer shrink-0"
+                className="text-[#948FA8] hover:text-[#F3F2F8] cursor-pointer shrink-0"
                 aria-label="Dismiss alert"
               >
                 <X className="w-3.5 h-3.5" />

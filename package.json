@@ -1,7 +1,7 @@
 {
   "name": "octaguard-edr-solution",
   "private": true,
-  "version": "3.0.0",
+  "version": "5.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",

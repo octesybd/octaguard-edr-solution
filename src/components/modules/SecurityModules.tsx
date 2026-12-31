@@ -27,8 +27,8 @@ import {
 } from 'lucide-react';
 import type { Endpoint, TelemetryEvent } from '../../types';
 
-const card = 'rounded-xl border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F]';
-const tooltipStyle = { backgroundColor: '#14191F', borderColor: '#232B35', borderRadius: 8, fontSize: 12, color: '#F3F4F6' };
+const card = 'rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C]';
+const tooltipStyle = { backgroundColor: '#12101C', borderColor: '#262238', borderRadius: 8, fontSize: 12, color: '#F3F2F8' };
 
 /* ---------------- 1. Configuration Assessment (CIS Benchmark) ---------------- */
 export function ConfigAssessmentView({ onToast }: { onToast: (msg: string, tone?: 'success' | 'warning' | 'danger') => void }) {
@@ -52,39 +52,39 @@ export function ConfigAssessmentView({ onToast }: { onToast: (msg: string, tone?
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F4F6]">
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F2F8]">
           Configuration Assessment (CIS Hardening)
         </h1>
-        <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
           Continuous benchmark compliance across Windows, macOS &amp; Linux policies
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className={`${card} p-5`}>
-          <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Benchmark Score</div>
+          <div className="text-xs text-slate-500 dark:text-[#948FA8]">Benchmark Score</div>
           <div className="font-mono text-3xl font-bold text-[#10B981] mt-1 tabular-nums">{pct}%</div>
         </div>
         <div className={`${card} p-5`}>
-          <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Checks Passed</div>
-          <div className="font-mono text-3xl font-bold text-slate-900 dark:text-[#F3F4F6] mt-1 tabular-nums">{passed}/{checks.length}</div>
+          <div className="text-xs text-slate-500 dark:text-[#948FA8]">Checks Passed</div>
+          <div className="font-mono text-3xl font-bold text-slate-900 dark:text-[#F3F2F8] mt-1 tabular-nums">{passed}/{checks.length}</div>
         </div>
         <div className={`${card} p-5`}>
-          <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Action Required</div>
-          <div className="font-mono text-3xl font-bold text-[#F97316] mt-1 tabular-nums">{checks.length - passed}</div>
+          <div className="text-xs text-slate-500 dark:text-[#948FA8]">Action Required</div>
+          <div className="font-mono text-3xl font-bold text-[#FCA5A5] mt-1 tabular-nums">{checks.length - passed}</div>
         </div>
       </div>
 
-      <section className={`${card} divide-y divide-slate-100 dark:divide-[#232B35]`}>
+      <section className={`${card} divide-y divide-slate-100 dark:divide-[#262238]`}>
         {checks.map((c) => (
           <div key={c.id} className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div>
               <div className="flex items-center gap-2 font-mono">
-                <span className="font-semibold text-slate-900 dark:text-[#F3F4F6]">{c.id}</span>
+                <span className="font-semibold text-slate-900 dark:text-[#F3F2F8]">{c.id}</span>
                 <span className="text-slate-400">·</span>
-                <span className="text-slate-500 dark:text-[#9CA3AF]">{c.os}</span>
+                <span className="text-slate-500 dark:text-[#948FA8]">{c.os}</span>
               </div>
-              <div className="text-sm text-slate-800 dark:text-[#F3F4F6] mt-0.5">{c.title}</div>
+              <div className="text-sm text-slate-800 dark:text-[#F3F2F8] mt-0.5">{c.title}</div>
             </div>
             {c.status === 'pass' ? (
               <span className="inline-flex items-center gap-1.5 font-medium text-[#10B981]">
@@ -94,7 +94,7 @@ export function ConfigAssessmentView({ onToast }: { onToast: (msg: string, tone?
               <button
                 type="button"
                 onClick={() => harden(c.id)}
-                className="px-3 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] font-semibold cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold cursor-pointer whitespace-nowrap"
               >
                 Auto-Harden
               </button>
@@ -122,21 +122,21 @@ export function MitreHuntingView({ endpoints, telemetryEvents }: { endpoints: En
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F4F6]">
+          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F2F8]">
             Threat Hunting &amp; MITRE ATT&amp;CK
           </h1>
-          <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
             Cross-fleet adversary technique mapping across {endpoints.length} endpoints · {telemetryEvents.length} indexed events
           </p>
         </div>
         <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-2.5" />
+          <Search className="w-3.5 h-3.5 text-[#948FA8] absolute left-3 top-2.5" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Hunt technique ID or tactic..."
-            className="w-full rounded-lg border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] pl-8 pr-3 py-2 text-xs text-slate-900 dark:text-[#F3F4F6]"
+            className="w-full rounded-lg border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] pl-8 pr-3 py-2 text-xs text-slate-900 dark:text-[#F3F2F8]"
           />
         </div>
       </div>
@@ -145,15 +145,15 @@ export function MitreHuntingView({ endpoints, telemetryEvents }: { endpoints: En
         {tactics.map((t) => (
           <div key={t.id} className={`${card} p-5 space-y-2`}>
             <div className="flex items-center justify-between text-xs">
-              <span className="font-mono font-semibold text-[#10B981]">{t.id}</span>
-              <span className={t.level === 'Critical' ? 'text-[#F97316] font-semibold' : t.level === 'High' ? 'text-[#FB923C] font-medium' : 'text-[#F59E0B] font-medium'}>
+              <span className="font-mono font-semibold text-[#8B5CF6] dark:text-[#A78BFA]">{t.id}</span>
+              <span className={t.level === 'Critical' ? 'text-[#DC2626] dark:text-[#FCA5A5] font-semibold' : t.level === 'High' ? 'text-[#D97706] dark:text-[#F59E0B] font-medium' : 'text-[#8B5CF6] dark:text-[#A78BFA] font-medium'}>
                 {t.level}
               </span>
             </div>
-            <div className="font-display text-sm font-bold text-slate-900 dark:text-[#F3F4F6]">{t.name}</div>
-            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#9CA3AF] pt-2 border-t border-slate-100 dark:border-[#232B35]">
+            <div className="font-display text-sm font-bold text-slate-900 dark:text-[#F3F2F8]">{t.name}</div>
+            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#948FA8] pt-2 border-t border-slate-100 dark:border-[#262238]">
               <span>{t.tactic}</span>
-              <span className="font-mono font-semibold text-slate-900 dark:text-[#F3F4F6] tabular-nums">{t.hits} hits</span>
+              <span className="font-mono font-semibold text-slate-900 dark:text-[#F3F2F8] tabular-nums">{t.hits} hits</span>
             </div>
           </div>
         ))}
@@ -179,11 +179,11 @@ export function FimMonitorView({ onToast }: { onToast: (msg: string, tone?: 'suc
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] inline-flex items-center gap-2">
-          <FileDiff className="w-5 h-5 text-[#10B981]" />
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F2F8] inline-flex items-center gap-2">
+          <FileDiff className="w-5 h-5 text-[#8B5CF6] dark:text-[#A78BFA]" />
           <span>File Integrity Monitoring (FIM)</span>
         </h1>
-        <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
           Real-time SHA-256 hash diffing across critical OS binaries, hosts files, and startup daemons
         </p>
       </div>
@@ -191,7 +191,7 @@ export function FimMonitorView({ onToast }: { onToast: (msg: string, tone?: 'suc
       <section className={`${card} overflow-hidden`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-[#9CA3AF]">
+            <thead className="border-b border-slate-200 dark:border-[#262238] text-slate-500 dark:text-[#948FA8]">
               <tr>
                 <th className="px-5 py-3 font-medium">Endpoint</th>
                 <th className="px-5 py-3 font-medium">Watched Path</th>
@@ -201,14 +201,14 @@ export function FimMonitorView({ onToast }: { onToast: (msg: string, tone?: 'suc
                 <th className="px-5 py-3 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#232B35]/70">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#262238]/70">
               {events.map((e) => (
                 <tr key={e.id}>
-                  <td className="px-5 py-3 font-mono font-semibold text-slate-900 dark:text-[#F3F4F6]">{e.host}</td>
-                  <td className="px-5 py-3 font-mono text-slate-700 dark:text-[#F3F4F6]">{e.path}</td>
-                  <td className="px-5 py-3 text-slate-500 dark:text-[#9CA3AF]">{e.change}</td>
-                  <td className="px-5 py-3 font-mono text-slate-500 dark:text-[#9CA3AF]">{e.checksum}</td>
-                  <td className={`px-5 py-3 font-semibold ${e.risk === 'Critical' ? 'text-[#F97316]' : e.risk === 'High' ? 'text-[#F59E0B]' : 'text-[#10B981]'}`}>
+                  <td className="px-5 py-3 font-mono font-semibold text-slate-900 dark:text-[#F3F2F8]">{e.host}</td>
+                  <td className="px-5 py-3 font-mono text-slate-700 dark:text-[#F3F2F8]">{e.path}</td>
+                  <td className="px-5 py-3 text-slate-500 dark:text-[#948FA8]">{e.change}</td>
+                  <td className="px-5 py-3 font-mono text-slate-500 dark:text-[#948FA8]">{e.checksum}</td>
+                  <td className={`px-5 py-3 font-semibold ${e.risk === 'Critical' ? 'text-[#FCA5A5]' : e.risk === 'High' ? 'text-[#F59E0B]' : 'text-[#10B981]'}`}>
                     {e.risk}
                   </td>
                   <td className="px-5 py-3 text-right">
@@ -218,7 +218,7 @@ export function FimMonitorView({ onToast }: { onToast: (msg: string, tone?: 'suc
                       <button
                         type="button"
                         onClick={() => approve(e.id)}
-                        className="px-2.5 py-1 rounded border border-[#10B981]/50 text-[#10B981] hover:bg-[#10B981]/10 cursor-pointer"
+                        className="px-2.5 py-1 rounded border border-[#8B5CF6]/50 text-[#7C3AED] dark:text-[#A78BFA] hover:bg-[#8B5CF6]/12 cursor-pointer"
                       >
                         Approve Hash
                       </button>
@@ -264,27 +264,27 @@ export function ThreatDefenseView({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] inline-flex items-center gap-2">
-          {mode === 'ioc' ? <KeyRound className="w-5 h-5 text-[#F59E0B]" /> : <ShieldAlert className="w-5 h-5 text-[#F97316]" />}
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F2F8] inline-flex items-center gap-2">
+          {mode === 'ioc' ? <KeyRound className="w-5 h-5 text-[#F59E0B]" /> : <ShieldAlert className="w-5 h-5 text-[#FCA5A5]" />}
           <span>{mode === 'ioc' ? 'Malicious IOC Intelligence' : 'Malware, Ransomware & Brute Force Defense'}</span>
         </h1>
-        <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
           Quarantine hashes, block C2 relays, and track brute-force authentication anomalies
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className={`${card} p-5`}>
-          <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Quarantined Payloads</div>
+          <div className="text-xs text-slate-500 dark:text-[#948FA8]">Quarantined Payloads</div>
           <div className="font-mono text-2xl font-bold text-[#10B981] mt-1 tabular-nums">9</div>
         </div>
         <div className={`${card} p-5`}>
-          <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Active Ransomware</div>
+          <div className="text-xs text-slate-500 dark:text-[#948FA8]">Active Ransomware</div>
           <div className="font-mono text-2xl font-bold text-[#10B981] mt-1 tabular-nums">0</div>
         </div>
         <div className={`${card} p-5`}>
-          <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Brute Force Blocked</div>
-          <div className="font-mono text-2xl font-bold text-[#F97316] mt-1 tabular-nums">177</div>
+          <div className="text-xs text-slate-500 dark:text-[#948FA8]">Brute Force Blocked</div>
+          <div className="font-mono text-2xl font-bold text-[#FCA5A5] mt-1 tabular-nums">177</div>
         </div>
       </div>
 
@@ -294,9 +294,9 @@ export function ThreatDefenseView({
           value={newIoc}
           onChange={(e) => setNewIoc(e.target.value)}
           placeholder="Add SHA-256 hash, C2 IP, or malicious domain..."
-          className="flex-1 rounded-lg border border-slate-200 dark:border-[#232B35] bg-white dark:bg-[#14191F] px-3.5 py-2 font-mono text-xs text-slate-900 dark:text-[#F3F4F6]"
+          className="flex-1 rounded-lg border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] px-3.5 py-2 font-mono text-xs text-slate-900 dark:text-[#F3F2F8]"
         />
-        <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#0B0E11] text-xs font-semibold cursor-pointer">
+        <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold cursor-pointer">
           <Plus className="w-3.5 h-3.5" />
           <span>Add IOC</span>
         </button>
@@ -304,7 +304,7 @@ export function ThreatDefenseView({
 
       <section className={`${card} overflow-hidden`}>
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-200 dark:border-[#232B35] text-slate-500 dark:text-[#9CA3AF]">
+          <thead className="border-b border-slate-200 dark:border-[#262238] text-slate-500 dark:text-[#948FA8]">
             <tr>
               <th className="px-5 py-3 font-medium">Type</th>
               <th className="px-5 py-3 font-medium">Indicator</th>
@@ -313,12 +313,12 @@ export function ThreatDefenseView({
               <th className="px-5 py-3 font-medium text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-[#232B35]/70">
+          <tbody className="divide-y divide-slate-100 dark:divide-[#262238]/70">
             {iocs.map((ioc) => (
               <tr key={ioc.id}>
-                <td className="px-5 py-3 font-mono text-slate-500 dark:text-[#9CA3AF]">{ioc.type}</td>
-                <td className="px-5 py-3 font-mono font-semibold text-slate-900 dark:text-[#F3F4F6] break-all">{ioc.value}</td>
-                <td className="px-5 py-3 text-slate-600 dark:text-[#9CA3AF]">{ioc.family}</td>
+                <td className="px-5 py-3 font-mono text-slate-500 dark:text-[#948FA8]">{ioc.type}</td>
+                <td className="px-5 py-3 font-mono font-semibold text-slate-900 dark:text-[#F3F2F8] break-all">{ioc.value}</td>
+                <td className="px-5 py-3 text-slate-600 dark:text-[#948FA8]">{ioc.family}</td>
                 <td className="px-5 py-3 text-[#F59E0B] font-medium">{ioc.status}</td>
                 <td className="px-5 py-3 text-right">
                   <button
@@ -327,7 +327,7 @@ export function ThreatDefenseView({
                       setIocs((prev) => prev.filter((x) => x.id !== ioc.id));
                       onToast(`Removed IOC ${ioc.value}`, 'warning');
                     }}
-                    className="p-1.5 rounded text-[#9CA3AF] hover:text-[#F97316] cursor-pointer"
+                    className="p-1.5 rounded text-[#948FA8] hover:text-[#FCA5A5] cursor-pointer"
                     aria-label="Delete IOC"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -352,24 +352,24 @@ export function EmailMonitoringView({ onToast }: { onToast: (msg: string, tone?:
   const emailPie = [
     { name: 'Clean (DMARC Pass)', value: 942, color: '#10B981' },
     { name: 'Spam / Bulk', value: 84, color: '#F59E0B' },
-    { name: 'Phishing Blocked', value: 19, color: '#F97316' },
+    { name: 'Phishing Blocked', value: 19, color: '#EF4444' },
   ];
 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] inline-flex items-center gap-2">
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F2F8] inline-flex items-center gap-2">
           <Mail className="w-5 h-5 text-[#10B981]" />
           <span>Email Monitoring &amp; Phishing Shield</span>
         </h1>
-        <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
           SPF / DKIM / DMARC posture and quarantined phishing attachments
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <section className={`${card} lg:col-span-5 p-5`}>
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] mb-3">
+          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8] mb-3">
             Mail Traffic Classification (24h)
           </h2>
           <div className="h-52">
@@ -385,25 +385,25 @@ export function EmailMonitoringView({ onToast }: { onToast: (msg: string, tone?:
         </section>
 
         <section className={`${card} lg:col-span-7 overflow-hidden`}>
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-[#232B35] font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-[#262238] font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
             Quarantined Messages ({quarantine.length})
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-[#232B35]/70">
+          <div className="divide-y divide-slate-100 dark:divide-[#262238]/70">
             {quarantine.map((m) => (
               <div key={m.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
-                  <div className="font-semibold text-slate-900 dark:text-[#F3F4F6]">{m.subject}</div>
-                  <div className="font-mono text-[#9CA3AF] mt-0.5">{m.sender} · {m.reason}</div>
+                  <div className="font-semibold text-slate-900 dark:text-[#F3F2F8]">{m.subject}</div>
+                  <div className="font-mono text-[#948FA8] mt-0.5">{m.sender} · {m.reason}</div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono font-bold text-[#F97316] tabular-nums">{m.score}/100</span>
+                  <span className="font-mono font-bold text-[#FCA5A5] tabular-nums">{m.score}/100</span>
                   <button
                     type="button"
                     onClick={() => {
                       setQuarantine((prev) => prev.filter((x) => x.id !== m.id));
                       onToast(`Deleted quarantined email from ${m.sender}`, 'warning');
                     }}
-                    className="px-3 py-1.5 rounded bg-[#F97316]/15 text-[#F97316] font-semibold cursor-pointer"
+                    className="px-3 py-1.5 rounded bg-[#450A0A]/75 text-[#FCA5A5] font-semibold cursor-pointer"
                   >
                     Purge
                   </button>
@@ -436,45 +436,45 @@ export function AnalyticsView() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F4F6]">
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-[#F3F2F8]">
           Security Analytics &amp; SLA Trends
         </h1>
-        <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1">
+        <p className="text-xs text-slate-500 dark:text-[#948FA8] mt-1">
           Weekly threat containment velocity, alert reduction, and Mean Time To Respond (minutes)
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section className={`${card} p-5`}>
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] mb-3">
+          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8] mb-3">
             Threats Blocked vs. Escalated Alerts
           </h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232B35" strokeOpacity={0.45} vertical={false} />
-                <XAxis dataKey="w" tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#262238" strokeOpacity={0.45} vertical={false} />
+                <XAxis dataKey="w" tick={{ fill: '#948FA8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#948FA8', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
-                <Bar dataKey="blocked" fill="#10B981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="alerts" fill="#F97316" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="blocked" fill="#8B5CF6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="alerts" fill="#EF4444" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
         <section className={`${card} p-5`}>
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] mb-3">
+          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8] mb-3">
             Mean Time To Respond (Minutes)
           </h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232B35" strokeOpacity={0.45} vertical={false} />
-                <XAxis dataKey="w" tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#262238" strokeOpacity={0.45} vertical={false} />
+                <XAxis dataKey="w" tick={{ fill: '#948FA8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#948FA8', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
-                <Line type="monotone" dataKey="mttr" stroke="#34D399" strokeWidth={2.5} dot={{ fill: '#10B981', r: 4 }} />
+                <Line type="monotone" dataKey="mttr" stroke="#A78BFA" strokeWidth={2.5} dot={{ fill: '#8B5CF6', r: 4 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>

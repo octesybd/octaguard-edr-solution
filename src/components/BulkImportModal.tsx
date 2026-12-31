@@ -89,13 +89,13 @@ function downloadTemplate(filename: string, content: string, type: string) {
 }
 
 const CAT_COLORS: Record<string, string> = {
-  server: 'text-[#06B6D4]',
+  server: 'text-[#6366F1]',
   workstation: 'text-[#10B981]',
   printer: 'text-[#F59E0B]',
   network_gear: 'text-[#34D399]',
-  mobile: 'text-[#38BDF8]',
+  mobile: 'text-[#818CF8]',
   camera: 'text-[#A78BFA]',
-  rogue: 'text-[#F97316]',
+  rogue: 'text-[#FCA5A5]',
   unknown: 'text-slate-400',
 };
 
@@ -259,16 +259,16 @@ export function BulkImportModal({
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-[#1F2D36] bg-white dark:bg-[#0D1319] shadow-2xl overflow-hidden"
+            className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] shadow-2xl overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-[#1F2D36] flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-[#262238] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <FileSpreadsheet className="w-5 h-5 text-[#10B981]" />
+                <FileSpreadsheet className="w-5 h-5 text-[#8B5CF6] dark:text-[#A78BFA]" />
                 <div>
-                  <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F4F6]">
+                  <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F3F2F8]">
                     Smart Auto-Import &amp; Asset Categorizer
                   </h2>
-                  <p className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                  <p className="text-[11px] text-slate-500 dark:text-[#948FA8]">
                     Drop messy CSV, TSV, Excel (.xlsx/.xls), or JSON · auto-maps headers · auto-chunks batches of 200 · classifies servers, workstations, printers, routers, cameras &amp; rogue devices
                   </p>
                 </div>
@@ -276,7 +276,7 @@ export function BulkImportModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-[#F3F4F6] cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-[#F3F2F8] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -289,13 +289,13 @@ export function BulkImportModal({
                   <select
                     value={effectiveOrgId}
                     onChange={(e) => setOrgId(e.target.value)}
-                    className="rounded-lg border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#05080B] px-3 py-1.5 text-xs text-slate-900 dark:text-[#F3F4F6]"
+                    className="rounded-lg border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] px-3 py-1.5 text-xs text-slate-900 dark:text-[#F3F2F8]"
                   >
                     {organizations.map((o) => (
                       <option key={o.id} value={o.id}>{o.name}</option>
                     ))}
                   </select>
-                  <div className="flex p-0.5 rounded-lg bg-slate-100 dark:bg-[#05080B] border border-slate-200 dark:border-[#232B35]">
+                  <div className="flex p-0.5 rounded-lg bg-slate-100 dark:bg-[#09080F] border border-slate-200 dark:border-[#262238]">
                     {(['csv', 'json', 'xlsx'] as const).map((f) => (
                       <button
                         key={f}
@@ -307,7 +307,7 @@ export function BulkImportModal({
                           setResults(null);
                         }}
                         className={`px-3 py-1 rounded-md font-mono uppercase font-semibold cursor-pointer ${
-                          format === f ? 'bg-[#10B981] text-[#05080B]' : 'text-slate-500 dark:text-[#9CA3AF]'
+                          format === f ? 'bg-[#8B5CF6] text-white' : 'text-slate-500 dark:text-[#948FA8]'
                         }`}
                       >
                         {f}
@@ -320,11 +320,11 @@ export function BulkImportModal({
                   <button
                     type="button"
                     onClick={() => downloadTemplate('octaguard-smart-template.csv', SAMPLE_CSV, 'text/csv')}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#232B35] text-slate-600 dark:text-[#9CA3AF] hover:border-[#10B981] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#262238] text-slate-600 dark:text-[#948FA8] hover:border-[#8B5CF6] cursor-pointer"
                   >
                     <Download className="w-3 h-3" /> CSV Sample
                   </button>
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#10B981]/50 bg-[#10B981]/10 text-[#10B981] hover:bg-[#10B981]/20 font-semibold cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#8B5CF6]/50 bg-[#8B5CF6]/12 text-[#7C3AED] dark:text-[#A78BFA] hover:bg-[#8B5CF6]/20 font-semibold cursor-pointer">
                     <Upload className="w-3.5 h-3.5" /> Upload CSV / Excel / JSON
                     <input type="file" accept=".csv,.tsv,.json,.xlsx,.xls,.txt" onChange={handleFileUpload} className="hidden" />
                   </label>
@@ -332,12 +332,12 @@ export function BulkImportModal({
               </div>
 
               {format === 'xlsx' ? (
-                <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#232B35] bg-slate-50/70 dark:bg-[#05080B]/70 p-6 text-center space-y-1.5">
-                  <FileSpreadsheet className="w-8 h-8 text-[#10B981] mx-auto" />
-                  <div className="font-semibold text-slate-800 dark:text-[#F3F4F6]">
+                <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#262238] bg-slate-50/70 dark:bg-[#09080F]/70 p-6 text-center space-y-1.5">
+                  <FileSpreadsheet className="w-8 h-8 text-[#8B5CF6] dark:text-[#A78BFA] mx-auto" />
+                  <div className="font-semibold text-slate-800 dark:text-[#F3F2F8]">
                     {uploadedName ? `Loaded: ${uploadedName} (${parsed.items.length} rows)` : 'Click "Upload CSV / Excel / JSON" to select an .xlsx or .xls file'}
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
+                  <div className="text-[11px] text-slate-500 dark:text-[#948FA8]">
                     First sheet is read locally in your browser before uploading in safe 200-row batches.
                   </div>
                 </div>
@@ -350,32 +350,32 @@ export function BulkImportModal({
                   }}
                   rows={6}
                   spellCheck={false}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#232B35] bg-slate-50 dark:bg-[#05080B] p-3 font-mono text-[11.5px] text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:ring-2 focus:ring-[#10B981]/30"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] p-3 font-mono text-[11.5px] text-slate-900 dark:text-[#F3F2F8] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30"
                 />
               )}
 
               {/* Auto-mapped headers & category preview */}
               {!parsed.error && parsed.items.length > 0 && (
-                <div className="rounded-xl border border-slate-200 dark:border-[#1F2D36] bg-slate-50/80 dark:bg-[#05080B]/70 p-3.5 space-y-2.5">
+                <div className="rounded-xl border border-slate-200 dark:border-[#262238] bg-slate-50/80 dark:bg-[#09080F]/70 p-3.5 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#10B981] dark:text-[#34D399]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#7C3AED] dark:text-[#A78BFA]">
                       <Sparkles className="w-3.5 h-3.5" />
                       Auto-mapped {mappedEntries.length} column(s) · {parsed.items.length} row(s)
                       {totalBatches > 1 ? ` · ${totalBatches} auto-chunks` : ''}
                     </span>
-                    <label className="inline-flex items-center gap-2 text-[11px] text-slate-600 dark:text-[#9CA3AF] cursor-pointer">
+                    <label className="inline-flex items-center gap-2 text-[11px] text-slate-600 dark:text-[#948FA8] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={routeInfra}
                         onChange={(e) => setRouteInfra(e.target.checked)}
-                        className="accent-[#10B981]"
+                        className="accent-[#8B5CF6]"
                       />
                       <span>Route printers, routers, cameras &amp; rogue hosts to Network Scanner</span>
                     </label>
                   </div>
 
                   {mappedEntries.length > 0 && (
-                    <div className="text-[11px] font-mono text-slate-600 dark:text-[#9CA3AF]">
+                    <div className="text-[11px] font-mono text-slate-600 dark:text-[#948FA8]">
                       {mappedEntries.map(([src, dst]) => `${src} → ${dst}`).join('  ·  ')}
                     </div>
                   )}
@@ -391,7 +391,7 @@ export function BulkImportModal({
               )}
 
               {parsed.error && (
-                <div className="rounded-lg border border-[#F97316]/40 bg-[#F97316]/10 px-3 py-2 text-[#F97316] inline-flex items-center gap-2">
+                <div className="rounded-lg border border-[#EF4444]/40 bg-[#FEF2F2] dark:bg-[#450A0A]/80 px-3 py-2 text-[#DC2626] dark:text-[#FCA5A5] inline-flex items-center gap-2">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   <span>{parsed.error}</span>
                 </div>
@@ -399,13 +399,13 @@ export function BulkImportModal({
 
               {progress && busy && (
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#34D399]">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#7C3AED] dark:text-[#A78BFA]">
                     <span>Importing batch {progress.batch} of {progress.totalBatches}</span>
                     <span>{progress.processed} / {progress.total}</span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#232B35] overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#262238] overflow-hidden">
                     <div
-                      className="h-full bg-[#10B981] transition-all duration-200"
+                      className="h-full bg-[#8B5CF6] transition-all duration-200"
                       style={{ width: `${Math.round((progress.batch / progress.totalBatches) * 100)}%` }}
                     />
                   </div>
@@ -413,9 +413,9 @@ export function BulkImportModal({
               )}
 
               {results && (
-                <div className="rounded-xl border border-slate-200 dark:border-[#1F2D36] overflow-x-auto">
+                <div className="rounded-xl border border-slate-200 dark:border-[#262238] overflow-x-auto">
                   <table className="w-full text-left text-[11px]">
-                    <thead className="bg-slate-50 dark:bg-[#05080B] text-slate-500 dark:text-[#9CA3AF]">
+                    <thead className="bg-slate-50 dark:bg-[#09080F] text-slate-500 dark:text-[#948FA8]">
                       <tr>
                         <th className="px-3 py-2">#</th>
                         <th className="px-3 py-2">Hostname</th>
@@ -426,7 +426,7 @@ export function BulkImportModal({
                         <th className="px-3 py-2">Detail</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-[#1F2D36]">
+                    <tbody className="divide-y divide-slate-100 dark:divide-[#262238]">
                       {results.slice(0, 150).map((r) => (
                         <tr key={r.index}>
                           <td className="px-3 py-2 font-mono">{r.index}</td>
@@ -443,13 +443,13 @@ export function BulkImportModal({
                                   ? 'text-[#10B981]'
                                   : r.status === 'duplicate'
                                     ? 'text-[#F59E0B]'
-                                    : 'text-[#F97316]'
+                                    : 'text-[#FCA5A5]'
                               }
                             >
                               {r.status}
                             </span>
                           </td>
-                          <td className="px-3 py-2 text-slate-500 dark:text-[#9CA3AF]">{r.reason ?? 'Added'}</td>
+                          <td className="px-3 py-2 text-slate-500 dark:text-[#948FA8]">{r.reason ?? 'Added'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -458,11 +458,11 @@ export function BulkImportModal({
               )}
             </div>
 
-            <div className="px-6 py-3.5 border-t border-slate-200 dark:border-[#1F2D36] bg-slate-50 dark:bg-[#05080B]/70 flex items-center justify-end gap-2">
+            <div className="px-6 py-3.5 border-t border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F]/70 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#232B35] text-xs font-medium text-slate-700 dark:text-[#9CA3AF] cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#262238] text-xs font-medium text-slate-700 dark:text-[#948FA8] cursor-pointer"
               >
                 Close
               </button>
@@ -470,7 +470,7 @@ export function BulkImportModal({
                 type="button"
                 disabled={busy || Boolean(parsed.error) || parsed.items.length === 0}
                 onClick={() => void handleSubmit()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#05080B] text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>
