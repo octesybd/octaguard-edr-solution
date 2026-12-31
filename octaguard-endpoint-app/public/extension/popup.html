@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OctaGuard Web Shield</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">Octa<span>Guard</span></div>
+      <div id="status-dot" class="dot"></div>
+    </header>
+    <p class="subtitle">Zero-Trust Browser Shield v2.0.0</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="label">Protection</span>
+        <strong id="state-text">Active</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Flagged</span>
+        <strong id="blocked-count">0</strong>
+      </div>
+    </div>
+    <label class="field">
+      <span>Control Plane URL</span>
+      <input id="server-url" type="url" placeholder="https://your-octaguard.app" />
+    </label>
+    <label class="field">
+      <span>Endpoint ID</span>
+      <input id="endpoint-id" type="text" placeholder="ep_pwa_..." />
+    </label>
+    <div class="actions">
+      <button id="toggle-btn" class="secondary">Pause Shield</button>
+      <button id="save-btn" class="primary">Save &amp; Sync</button>
+    </div>
+    <div id="hint" class="hint"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

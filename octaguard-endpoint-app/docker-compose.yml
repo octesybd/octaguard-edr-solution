@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: octaguard-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-octaguard}
+      POSTGRES_USER: ${POSTGRES_USER:-octaguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChangeMeStrongDbPass!2026}
+    volumes:
+      - octaguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-octaguard} -d ${POSTGRES_DB:-octaguard}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: octaguard-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      CLEAN_MODE: ${CLEAN_MODE:-true}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      HIDE_DEMO_LOGIN: ${HIDE_DEMO_LOGIN:-true}
+      PERSISTENCE_DRIVER: postgres
+      DATABASE_URL: postgres://${POSTGRES_USER:-octaguard}:${POSTGRES_PASSWORD:-ChangeMeStrongDbPass!2026}@db:5432/${POSTGRES_DB:-octaguard}
+      APP_URL: ${APP_URL:-https://localhost:8443}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      BOOTSTRAP_ORG_NAME: ${BOOTSTRAP_ORG_NAME:-}
+      BOOTSTRAP_ORG_SUBNET: ${BOOTSTRAP_ORG_SUBNET:-192.168.1.0/24}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-}
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      FIREBASE_API_KEY: ${FIREBASE_API_KEY:-}
+    ports:
+      # Optional direct HTTP LAN access (http://<SERVER_IP>:3000)
+      - "${OCTAGUARD_HTTP_PORT:-3000}:3000"
+    volumes:
+      - octaguard_data:/app/data
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: octaguard-caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "${OCTAGUARD_HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  octaguard_pgdata:
+  octaguard_data:
+  caddy_data:
+  caddy_config:

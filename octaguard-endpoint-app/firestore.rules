@@ -1,0 +1,143 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened global primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'octesybd@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserPreference(data) {
+      return data.keys().hasAll(['ownerId', 'theme', 'soundEnabled', 'selectedOrgId', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'theme', 'soundEnabled', 'selectedOrgId', 'updatedAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.theme is string && data.theme in ['dark', 'light']
+        && data.soundEnabled is bool
+        && data.selectedOrgId is string && data.selectedOrgId.size() >= 1 && data.selectedOrgId.size() <= 64
+        && data.selectedOrgId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrgPolicy(data) {
+      return data.keys().hasAll(['orgId', 'ownerId', 'usbDefaultPolicy', 'whiteLabelName', 'accentColor', 'autoIsolateCritical', 'updatedAt'])
+        && data.keys().hasOnly(['orgId', 'ownerId', 'usbDefaultPolicy', 'whiteLabelName', 'accentColor', 'autoIsolateCritical', 'updatedAt'])
+        && data.orgId is string && data.orgId.size() >= 1 && data.orgId.size() <= 64
+        && data.orgId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.usbDefaultPolicy is string && data.usbDefaultPolicy in ['block_all', 'audit_only']
+        && data.whiteLabelName is string && data.whiteLabelName.size() >= 1 && data.whiteLabelName.size() <= 80
+        && data.accentColor is string && data.accentColor in ['emerald', 'cyan', 'sky']
+        && data.autoIsolateCritical is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditSnapshot(data) {
+      return data.keys().hasAll(['orgId', 'ownerId', 'chainHeadHash', 'entryCount', 'securityScore', 'createdAt'])
+        && data.keys().hasOnly(['orgId', 'ownerId', 'chainHeadHash', 'entryCount', 'securityScore', 'createdAt'])
+        && data.orgId is string && data.orgId.size() >= 1 && data.orgId.size() <= 64
+        && data.orgId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.chainHeadHash is string && data.chainHeadHash.size() == 64
+        && data.chainHeadHash.matches('^[a-f0-9]{64}$')
+        && data.entryCount is number && data.entryCount >= 0 && data.entryCount <= 1000000
+        && data.securityScore is number && data.securityScore >= 0 && data.securityScore <= 100
+        && data.createdAt is timestamp;
+    }
+
+    // Bootstrapped admins lookup collection (server/console managed only)
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Per-user console preferences (strictly owner-isolated)
+    match /userPreferences/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPreference(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPreference(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'soundEnabled', 'selectedOrgId', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(userId) && isOwner(userId);
+    }
+
+    // Organization policy settings
+    match /orgPolicies/{policyId} {
+      allow get: if isSignedIn() && isValidId(policyId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerified()
+        && isValidId(policyId)
+        && isValidOrgPolicy(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(policyId)
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && isValidOrgPolicy(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().orgId == existing().orgId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['usbDefaultPolicy', 'whiteLabelName', 'accentColor', 'autoIsolateCritical', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Strictly append-only SHA-256 chain head snapshots (no update or delete allowed)
+    match /auditSnapshots/{snapshotId} {
+      allow get: if isSignedIn() && isValidId(snapshotId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerified()
+        && isValidId(snapshotId)
+        && isValidAuditSnapshot(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Read-only connection health probe
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}

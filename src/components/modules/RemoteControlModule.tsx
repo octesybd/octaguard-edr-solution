@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle,
+  Cpu,
+  FileSearch,
   Laptop,
   Lock,
   Power,
+  RefreshCw,
   RotateCcw,
+  ScanLine,
   ShieldAlert,
   ShieldCheck,
   Terminal,
@@ -13,6 +17,52 @@ import {
 } from 'lucide-react';
 import type { Endpoint, SignedCommandPayload } from '../../types';
 import { apiFetch } from '../../lib/api';
+
+interface EngineStatusSummary {
+  totalHosts: number;
+  sigmaActiveHosts: number;
+  osqueryActiveHosts: number;
+  suricataActiveHosts: number;
+  falcoActiveHosts: number;
+  yaraxActiveHosts: number;
+  clamavActiveHosts: number;
+  vqlActiveHosts: number;
+  totalAlerts: number;
+  criticalAlerts: number;
+}
+
+interface EngineStatusResponse {
+  hosts: Array<{
+    hostname: string;
+    engines: Array<{ name: string; state: string; alertsEmitted: number; detail?: string }>;
+  }>;
+  recentAlerts: Array<{
+    id: string;
+    engine: string;
+    severity: string;
+    hostname: string;
+  }>;
+  summary: EngineStatusSummary;
+}
+
+const VQL_ARTIFACTS = [
+  { id: 'Generic.Client.Info', label: 'Generic.Client.Info (Host Summary)' },
+  { id: 'Windows.System.Services', label: 'Windows.System.Services (Persistence)' },
+  { id: 'Windows.Registry.RunKeys', label: 'Windows.Registry.RunKeys (Autoruns)' },
+  { id: 'Linux.Sys.Crontab', label: 'Linux.Sys.Crontab (Cron Jobs)' },
+  { id: 'Linux.Network.NetstatEnriched', label: 'Linux.Network.NetstatEnriched (Sockets)' },
+  { id: 'MacOS.Launchd.Items', label: 'MacOS.Launchd.Items (LaunchAgents)' },
+] as const;
+
+const UNIFIED_ENGINES = [
+  { key: 'sigma', label: 'Sigma', phase: 'P1', summaryKey: 'sigmaActiveHosts', route: 'MITRE' },
+  { key: 'osquery', label: 'osquery', phase: 'P1', summaryKey: 'osqueryActiveHosts', route: 'Endpoints' },
+  { key: 'suricata', label: 'Suricata', phase: 'P2', summaryKey: 'suricataActiveHosts', route: 'Network' },
+  { key: 'falco', label: 'Falco', phase: 'P2', summaryKey: 'falcoActiveHosts', route: 'MITRE' },
+  { key: 'yarax', label: 'YARA-X', phase: 'P3', summaryKey: 'yaraxActiveHosts', route: 'Malware' },
+  { key: 'clamav', label: 'ClamAV', phase: 'P3', summaryKey: 'clamavActiveHosts', route: 'Malware' },
+  { key: 'vql', label: 'Velociraptor', phase: 'P4', summaryKey: 'vqlActiveHosts', route: 'FIM' },
+] as const;
 
 interface Props {
   endpoints: Endpoint[];
@@ -27,7 +77,10 @@ type ConfirmAction =
   | { kind: 'lock' }
   | { kind: 'isolate' }
   | { kind: 'unisolate' }
-  | { kind: 'kill_process'; pid: number; procName: string };
+  | { kind: 'kill_process'; pid: number; procName: string }
+  | { kind: 'yarax_scan'; scanPath: string }
+  | { kind: 'clamav_scan'; scanPath: string }
+  | { kind: 'vql_triage'; artifactId: string };
 
 export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, onToast }: Props) {
   const [selectedId, setSelectedId] = useState<string>(initialEndpointId ?? endpoints[0]?.id ?? '');
@@ -36,8 +89,28 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
   const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(null);
   const [executing, setExecuting] = useState(false);
   const [lastSigned, setLastSigned] = useState<SignedCommandPayload | null>(null);
+  const [engineStatus, setEngineStatus] = useState<EngineStatusResponse | null>(null);
+  const [loadingEngines, setLoadingEngines] = useState(false);
+  const [scanPath, setScanPath] = useState('/tmp');
+  const [artifactId, setArtifactId] = useState<string>(VQL_ARTIFACTS[0].id);
 
   const endpoint = endpoints.find((e) => e.id === selectedId) ?? endpoints[0] ?? null;
+
+  const loadEngineStatus = useCallback(async () => {
+    setLoadingEngines(true);
+    try {
+      const data = await apiFetch<EngineStatusResponse>('/api/engines/status');
+      setEngineStatus(data);
+    } catch {
+      // Leave previous snapshot intact if telemetry endpoint is temporarily unreachable.
+    } finally {
+      setLoadingEngines(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadEngineStatus();
+  }, [loadEngineStatus]);
 
   const executeAction = async () => {
     if (!endpoint || !confirmAction) return;
@@ -53,7 +126,11 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
             }
           : confirmAction.kind === 'kill_process'
             ? { action: 'kill_process', pid: confirmAction.pid }
-            : { action: confirmAction.kind };
+            : confirmAction.kind === 'yarax_scan' || confirmAction.kind === 'clamav_scan'
+              ? { action: confirmAction.kind, scanPath: confirmAction.scanPath }
+              : confirmAction.kind === 'vql_triage'
+                ? { action: 'vql_triage', artifactId: confirmAction.artifactId }
+                : { action: confirmAction.kind };
 
       const res = await apiFetch<{ signedCommand: SignedCommandPayload }>(`/api/endpoints/${endpoint.id}/action`, {
         method: 'POST',
@@ -62,6 +139,7 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
       setLastSigned(res.signedCommand);
       setConfirmAction(null);
       onRefresh();
+      void loadEngineStatus();
       onToast(`Signed command (${confirmAction.kind}) dispatched to ${endpoint.hostname}`, 'warning');
     } catch (err) {
       onToast(err instanceof Error ? err.message : 'Remote command failed.', 'danger');
@@ -259,6 +337,138 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                 )}
               </div>
 
+              {/* Unified Detection Engines (Phases 1–4) & On-Demand Forensic Triage */}
+              <div className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#262238]">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center">
+                      <Cpu className="w-4 h-4 text-[#8B5CF6] dark:text-[#A78BFA]" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F3F2F8]">
+                        Unified Detection Engines &amp; Forensic Triage
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-[#948FA8]">
+                        Phases 1–4 agent stack · {engineStatus?.summary.totalHosts ?? 0} reporting host(s) ·{' '}
+                        {engineStatus?.summary.totalAlerts ?? 0} alerts ({engineStatus?.summary.criticalAlerts ?? 0} critical)
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void loadEngineStatus()}
+                    disabled={loadingEngines}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] text-[11px] font-medium text-slate-700 dark:text-[#F3F2F8] hover:border-[#8B5CF6]/50 disabled:opacity-60 cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 text-[#8B5CF6] dark:text-[#A78BFA] ${loadingEngines ? 'animate-spin' : ''}`} />
+                    <span>Refresh</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2.5">
+                  {UNIFIED_ENGINES.map((eng) => {
+                    const activeCount = engineStatus?.summary[eng.summaryKey] ?? 0;
+                    const criticalCount =
+                      engineStatus?.recentAlerts.filter(
+                        (a) => a.engine === eng.key && a.severity === 'critical',
+                      ).length ?? 0;
+                    const dotColor =
+                      criticalCount > 0
+                        ? 'bg-[#EF4444]'
+                        : activeCount > 0
+                          ? 'bg-[#10B981]'
+                          : 'bg-[#F59E0B]';
+                    const cardTone =
+                      criticalCount > 0
+                        ? 'border-[#EF4444]/40 bg-[#450A0A]/25'
+                        : activeCount > 0
+                          ? 'border-[#10B981]/30 bg-[#022C22]/20'
+                          : 'border-slate-200 dark:border-[#262238] bg-slate-50/70 dark:bg-[#09080F]';
+
+                    return (
+                      <div
+                        key={eng.key}
+                        className={`rounded-lg border p-2.5 flex flex-col justify-between gap-2 ${cardTone}`}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-mono text-[10px] font-semibold text-[#6366F1] dark:text-[#A78BFA]">
+                            {eng.phase}
+                          </span>
+                          <span className={`w-2 h-2 rounded-full ${dotColor}`} />
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-semibold text-slate-900 dark:text-[#F3F2F8] truncate">
+                            {eng.label}
+                          </div>
+                          <div className="text-[10px] text-slate-500 dark:text-[#948FA8] truncate">
+                            {activeCount > 0 ? `${activeCount} active` : 'Standby'} · {eng.route}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                  <div className="rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] p-3.5 space-y-2.5">
+                    <label className="block text-[11px] font-medium text-slate-600 dark:text-[#948FA8]">
+                      Malware Scan Path (YARA-X / ClamAV INSTREAM)
+                    </label>
+                    <input
+                      type="text"
+                      value={scanPath}
+                      onChange={(e) => setScanPath(e.target.value)}
+                      placeholder="/tmp"
+                      maxLength={240}
+                      className="w-full rounded-lg border border-slate-300 dark:border-[#262238] bg-white dark:bg-[#12101C] px-3 py-1.5 font-mono text-xs text-slate-900 dark:text-[#F3F2F8] focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmAction({ kind: 'yarax_scan', scanPath: scanPath.trim() || '/tmp' })}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <ScanLine className="w-3.5 h-3.5" />
+                        <span>Run YARA-X Scan</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmAction({ kind: 'clamav_scan', scanPath: scanPath.trim() || '/tmp' })}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/15 hover:bg-[#6366F1]/25 text-[#4F46E5] dark:text-[#A78BFA] text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <FileSearch className="w-3.5 h-3.5" />
+                        <span>Run ClamAV Scan</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="rounded-lg border border-slate-200 dark:border-[#262238] bg-slate-50 dark:bg-[#09080F] p-3.5 space-y-2.5">
+                    <label className="block text-[11px] font-medium text-slate-600 dark:text-[#948FA8]">
+                      Allowlisted Velociraptor VQL Artifact
+                    </label>
+                    <select
+                      value={artifactId}
+                      onChange={(e) => setArtifactId(e.target.value)}
+                      className="w-full rounded-lg border border-slate-300 dark:border-[#262238] bg-white dark:bg-[#12101C] px-3 py-1.5 font-mono text-xs text-slate-900 dark:text-[#F3F2F8] focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
+                    >
+                      {VQL_ARTIFACTS.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmAction({ kind: 'vql_triage', artifactId })}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                    >
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>Collect VQL Triage</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               {/* Remote Process Termination */}
               <div className="rounded-xl border border-slate-200 dark:border-[#262238] bg-white dark:bg-[#12101C] overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-slate-200 dark:border-[#262238]">
@@ -321,7 +531,11 @@ export function RemoteControlModule({ endpoints, initialEndpointId, onRefresh, o
                   <span className="font-mono font-semibold text-slate-900 dark:text-white">
                     {confirmAction.kind === 'kill_process'
                       ? `kill_process (${confirmAction.procName} · PID ${confirmAction.pid})`
-                      : confirmAction.kind}
+                      : confirmAction.kind === 'vql_triage'
+                        ? `vql_triage (${confirmAction.artifactId})`
+                        : confirmAction.kind === 'yarax_scan' || confirmAction.kind === 'clamav_scan'
+                          ? `${confirmAction.kind} (${confirmAction.scanPath})`
+                          : confirmAction.kind}
                   </span>{' '}
                   on <span className="font-mono font-semibold">{endpoint.hostname}</span>. This action will be HMAC-SHA256 signed and permanently logged in the audit chain.
                 </p>

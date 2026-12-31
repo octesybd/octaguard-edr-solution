@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#0B0E11"/>
+  <g transform="rotate(0 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#F3F4F6"/></g>
+  <g transform="rotate(45 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#10B981"/></g>
+  <g transform="rotate(90 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#34D399"/></g>
+  <g transform="rotate(135 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#047857"/></g>
+  <g transform="rotate(180 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#34D399"/></g>
+  <g transform="rotate(225 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#10B981"/></g>
+  <g transform="rotate(270 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#34D399"/></g>
+  <g transform="rotate(315 50 50)"><path d="M50 7L71 19L61 36.5L47.5 23L50 7Z" fill="#047857"/></g>
+  <path d="M50 40L57 48L50 60L43 48Z" fill="#34D399"/>
+</svg>

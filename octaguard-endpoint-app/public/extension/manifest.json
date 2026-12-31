@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "OctaGuard Web Shield",
+  "version": "2.0.0",
+  "description": "Real-time phishing protection, domain blocking, and browser endpoint heartbeat agent for OctaGuard by Octesy.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OctaGuard Web Shield"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "octaguard_starter_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

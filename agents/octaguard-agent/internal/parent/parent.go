@@ -3,6 +3,7 @@ package parent
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net"
 	"os"
@@ -16,12 +17,31 @@ import (
 )
 
 type Config struct {
-	ServerURL string
-	OrgID     string
-	Token     string
-	IPCAddr   string
-	QueuePath string
-	HMACKey   string
+	ServerURL     string
+	IngestURL     string
+	OrgID         string
+	EndpointID    string
+	Token         string
+	IPCAddr       string
+	QueuePath     string
+	HMACKey       string
+	SigmaRulesDir string
+	EventFeedPath string
+	OsqueryBin    string
+	OsquerySocket string
+	EnableSigma    bool
+	EnableOsquery  bool
+	SuricataEve    string
+	FalcoLog       string
+	EnableSuricata bool
+	EnableFalco    bool
+	YaraXRulesDir  string
+	EnableYaraX    bool
+	ClamdAddr      string
+	ClamAVScanDir  string
+	EnableClamAV   bool
+	VQLBin         string
+	EnableVQL      bool
 }
 
 // Strict allowlist of privileged actions the parent adapter will ever accept over local IPC.
@@ -39,6 +59,9 @@ var allowedActions = map[string]bool{
 	"isolate":              true,
 	"unisolate":            true,
 	"kill_process":         true,
+	"yarax_scan":           true,
+	"clamav_scan":          true,
+	"vql_triage":           true,
 }
 
 func Run(cfg Config) error {
@@ -74,14 +97,58 @@ func Run(cfg Config) error {
 		if err != nil {
 			return err
 		}
-		cmd := exec.Command(exe,
+		args := []string{
 			"--role=worker",
-			"--server="+cfg.ServerURL,
-			"--org="+cfg.OrgID,
-			"--token="+cfg.Token,
-			"--ipc="+cfg.IPCAddr,
-			"--queue="+cfg.QueuePath,
-		)
+			"--server=" + cfg.ServerURL,
+			"--org=" + cfg.OrgID,
+			"--token=" + cfg.Token,
+			"--ipc=" + cfg.IPCAddr,
+			"--queue=" + cfg.QueuePath,
+			fmt.Sprintf("--enable-sigma=%t", cfg.EnableSigma),
+			fmt.Sprintf("--enable-osquery=%t", cfg.EnableOsquery),
+			fmt.Sprintf("--enable-suricata=%t", cfg.EnableSuricata),
+			fmt.Sprintf("--enable-falco=%t", cfg.EnableFalco),
+			fmt.Sprintf("--enable-yarax=%t", cfg.EnableYaraX),
+			fmt.Sprintf("--enable-clamav=%t", cfg.EnableClamAV),
+			fmt.Sprintf("--enable-vql=%t", cfg.EnableVQL),
+		}
+		if cfg.IngestURL != "" {
+			args = append(args, "--ingest-url="+cfg.IngestURL)
+		}
+		if cfg.EndpointID != "" {
+			args = append(args, "--endpoint="+cfg.EndpointID)
+		}
+		if cfg.SigmaRulesDir != "" {
+			args = append(args, "--sigma-dir="+cfg.SigmaRulesDir)
+		}
+		if cfg.EventFeedPath != "" {
+			args = append(args, "--event-feed="+cfg.EventFeedPath)
+		}
+		if cfg.OsqueryBin != "" {
+			args = append(args, "--osquery-bin="+cfg.OsqueryBin)
+		}
+		if cfg.OsquerySocket != "" {
+			args = append(args, "--osquery-socket="+cfg.OsquerySocket)
+		}
+		if cfg.SuricataEve != "" {
+			args = append(args, "--suricata-eve="+cfg.SuricataEve)
+		}
+		if cfg.FalcoLog != "" {
+			args = append(args, "--falco-log="+cfg.FalcoLog)
+		}
+		if cfg.YaraXRulesDir != "" {
+			args = append(args, "--yarax-rules="+cfg.YaraXRulesDir)
+		}
+		if cfg.ClamdAddr != "" {
+			args = append(args, "--clamd-addr="+cfg.ClamdAddr)
+		}
+		if cfg.ClamAVScanDir != "" {
+			args = append(args, "--clamav-scan-dir="+cfg.ClamAVScanDir)
+		}
+		if cfg.VQLBin != "" {
+			args = append(args, "--vql-bin="+cfg.VQLBin)
+		}
+		cmd := exec.Command(exe, args...)
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
 		// On Linux/macOS, configure SysProcAttr.Credential here to drop UID/GID

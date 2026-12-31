@@ -172,7 +172,7 @@ export interface ThreatFeed {
 export interface TelemetryEvent {
   id: string;
   orgId: string;
-  tag: 'USB INSERTED' | 'USB APPROVED' | 'USB BLOCKED' | 'WEB BLOCKED' | 'CVE ALERT' | 'ROGUE DEVICE' | 'REMOTE ACTION' | 'AGENT SYNC' | 'NETWORK SCAN' | 'ADMIN WARNING' | 'ENDPOINT ADDED' | 'RBAC UPDATE' | 'AUTOMATION' | 'SIEM / STIX' | 'SECURITY AUTH';
+  tag: 'USB INSERTED' | 'USB APPROVED' | 'USB BLOCKED' | 'WEB BLOCKED' | 'CVE ALERT' | 'ROGUE DEVICE' | 'REMOTE ACTION' | 'AGENT SYNC' | 'NETWORK SCAN' | 'ADMIN WARNING' | 'ENDPOINT ADDED' | 'RBAC UPDATE' | 'AUTOMATION' | 'SIEM / STIX' | 'SECURITY AUTH' | 'SIGMA ALERT' | 'OSQUERY DRIFT' | 'SURICATA NIDS' | 'FALCO EBPF' | 'YARAX MATCH' | 'CLAMAV HIT' | 'VQL TRIAGE' | 'ENGINE ALERT';
   severity: Severity | 'info';
   message: string;
   endpointHostname?: string;
