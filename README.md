@@ -124,36 +124,6 @@ flowchart LR
     API -->|"Signed Exports & Alerts"| SIEM
 ```
 
-### Repository Structure
-
-```text
-octaguard/
-├── agents/octaguard-agent/    # Cross-platform privilege-split Go agent (Win / macOS / Linux)
-├── docs/                      # GUIDEBOOK.md, OCTAGUARD_GUIDEBOOK.html & GALLERY.html
-├── public/
-│   ├── extension/             # Manifest V3 Chrome/Edge web-protection extension
-│   ├── octaguard-hero.svg     # Animated Dark Cyber-SOC README hero banner
-│   ├── octaguard-divider.svg  # Cyber HUD circuit section divider
-│   ├── octaguard-footer.svg   # Enriched Cyber-SOC README footer banner
-│   └── screenshots/           # Drop 1.png–10.png here for docs/GALLERY.html
-├── server/
-│   ├── probing.ts             # Strict IPv4 validation & optional TCP/ICMP LAN probes
-│   ├── security.ts            # scrypt, strict passwords, TOTP, HMAC, CEF/Syslog, SSRF guard
-│   └── store.ts               # Multi-tenant store, RBAC lifecycle, sessions & SHA-256 chain
-├── src/
-│   ├── components/            # CommandNavigation, FloatingUtilities, Modals, Logo, Admin
-│   ├── components/modules/    # All 15 lazy-loaded SOC modules
-│   ├── lib/                   # api.ts, audio.ts (Web Audio engine), rbac.ts, firebase.ts
-│   └── App.tsx                # Boot sequence, WS control plane, shortcuts & shell
-├── tests/                     # Vitest unit tests & Playwright E2E regression tests
-├── Dockerfile                 # Multi-stage Node 22 Alpine production container
-├── docker-compose.yml         # Full-stack Postgres + OctaGuard + Caddy HTTPS
-├── railway.json               # Railway cloud deployment configuration
-├── Caddyfile                  # Reverse proxy & automatic TLS termination
-├── firestore.rules            # Tenant-isolated Firestore security rules (optional)
-└── server.ts                  # Unified Express + Vite dev/prod server on port 3000
-```
-
 <img src="./public/octaguard-divider.svg" alt="" width="100%" />
 
 ## `04` // Security Model
